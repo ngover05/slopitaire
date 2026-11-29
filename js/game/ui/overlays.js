@@ -13,6 +13,7 @@ function showOverlay(id, silent) {
   const wasHidden = el.classList.contains('hidden');
   el.classList.remove('hidden');
   stopAutoStep();
+  if (wasHidden) StageBG.ensureLoop();   // the backdrop holds still under overlays
   if (wasHidden && !silent) Sound.sfx.modalOpen?.();
 }
 function hideOverlay(id, silent) {
@@ -30,6 +31,7 @@ function hideOverlay(id, silent) {
   }
   if (id === 'confirmModal' && askResolve) { const r = askResolve; askResolve = null; r(null); }
   scheduleAutoStep(AUTO_STEP_MS);
+  if (wasOpen) StageBG.ensureLoop();     // resume the backdrop once nothing covers it
 }
 function hideAllOverlays() { ['startScreen', 'settingsModal', 'skinsModal', 'gachaModal', 'winModal', 'loseModal', 'confirmModal'].forEach((id) => hideOverlay(id, true)); }
 function overlayOpen() { return ['startScreen', 'settingsModal', 'skinsModal', 'gachaModal', 'winModal', 'loseModal', 'confirmModal'].some((id) => !(OVERLAYS[id] || $('#' + id))?.classList.contains('hidden')); }

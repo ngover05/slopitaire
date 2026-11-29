@@ -27,7 +27,16 @@ const LOW_POWER_DEVICE = (() => {
   } catch (e) { return false; }
 })();
 // lite mode: no backdrop blur or animated glow filters, 1x canvases, a slower backdrop, fewer synth voices
-const perfLite = () => settings.perf === 'lite' || (settings.perf === 'auto' && LOW_POWER_DEVICE);
+// "Auto" also falls back to lite for the rest of the session if StageBG measures a sustained low frame rate.
+let autoLiteTripped = false;
+const autoLite = () => LOW_POWER_DEVICE || autoLiteTripped;
+const perfLite = () => settings.perf === 'lite' || (settings.perf === 'auto' && autoLite());
+function tripAutoLite() {
+  if (autoLiteTripped || settings.perf !== 'auto') return;
+  autoLiteTripped = true;
+  applySettings('perf');
+  if (typeof toast === 'function') toast('Running slowly — switched to lighter graphics (Settings → Graphics quality)', 3600);
+}
 function normalizeSettings(raw) {
   const next = Object.assign({}, DEFAULTS, (raw && typeof raw === 'object') ? raw : {});
   if (!DIFF[next.difficulty]) next.difficulty = 'medium';

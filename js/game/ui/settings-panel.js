@@ -23,7 +23,7 @@ const SCHEMA = [
     { key: 'back', label: 'Card back', type: 'backs', hint: 'Sleeve pattern & emblem on the back of every card (mix & match freely).' },
     { key: 'anim', label: 'Animations', type: 'seg', options: [['normal', 'Normal'], ['fast', 'Fast'], ['off', 'Off']] },
     { key: 'perf', label: 'Graphics quality', type: 'seg', options: [['auto', 'Auto'], ['high', 'High'], ['lite', 'Battery saver']],
-      hint: () => `Battery saver drops blur & glow effects and lightens the music synth for smoother play on phones.${settings.perf === 'auto' ? (LOW_POWER_DEVICE ? ' Auto: using Battery saver on this device.' : ' Auto: using High on this device.') : ''}` },
+      hint: () => `Battery saver drops blur & glow effects and lightens the music synth for smoother play on phones.${settings.perf === 'auto' ? (LOW_POWER_DEVICE ? ' Auto: using Battery saver on this device.' : autoLiteTripped ? ' Auto: switched to Battery saver because the game was running slowly.' : ' Auto: using High on this device.') : ''}` },
     { key: 'petals', label: 'Ambient particles', type: 'toggle', hint: 'Theme-matched petals, coffee steam, mana motes, snowflakes or rain.' },
     { key: 'showStats', label: 'Show time, moves & score', type: 'toggle' },
   ] },

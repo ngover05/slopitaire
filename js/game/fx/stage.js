@@ -25,6 +25,7 @@ const StageBG = (() => {
   // each redraw composites several full-screen layers. The combo timer still updates every frame.
   // Battery saver (perfLite) drops it to ~20 fps on a 1x canvas: the glows are soft, so the lower resolution barely shows.
   const STAGE_FRAME_MS = 1000 / 30, STAGE_FRAME_MS_LITE = 1000 / 20;
+  const STAGE_MAX_PIXELS = 4.2e6;
   const frameMs = () => (perfLite() ? STAGE_FRAME_MS_LITE : STAGE_FRAME_MS);
   let stageAccMs = STAGE_FRAME_MS;
   let timeSec = 0, pulseBoost = 0, pulseRGB = initBase.a;
@@ -201,8 +202,11 @@ const StageBG = (() => {
 
   function resize() {
     if (!cv || !cx) return;
-    dpr = perfLite() ? 1 : Math.min(2, window.devicePixelRatio || 1);
     W = innerWidth; H = innerHeight;
+    // The backdrop is soft glows and thin traces under the cards, so a big HiDPI screen doesn't need it at full
+    // device resolution: cap the backing store at ~4 MP (never below 1x) — redrawing 8+ MP at 30 fps is a real cost.
+    const devDpr = Math.min(2, window.devicePixelRatio || 1);
+    dpr = perfLite() ? 1 : Math.max(1, Math.min(devDpr, Math.sqrt(STAGE_MAX_PIXELS / Math.max(1, W * H))));
     cv.width = Math.max(1, Math.floor(W * dpr));
     cv.height = Math.max(1, Math.floor(H * dpr));
     rebuildStatic(true);
@@ -210,8 +214,11 @@ const StageBG = (() => {
     if (!shouldAnimate()) renderStatic();
   }
 
+  // Every overlay is a full-screen blurred scrim, so animating the backdrop under one only forces the browser to
+  // re-blur the whole screen 30 times a second for a change nobody can see: hold the last frame instead.
+  const coveredByOverlay = () => typeof overlayOpen === 'function' && overlayOpen();
   function shouldAnimate() {
-    return !!(cv && cx && settings.bgFx && settings.anim !== 'off' && !reduceMQ.matches && !document.hidden);
+    return !!(cv && cx && settings.bgFx && settings.anim !== 'off' && !reduceMQ.matches && !document.hidden && !coveredByOverlay());
   }
   function needsComboTick() {
     return !!(G && G.chain > 0 && !G.won && !G.lost && !document.hidden);
@@ -341,6 +348,7 @@ const StageBG = (() => {
     lastWall = now;
     tickCombo(now, dtMs);
     const anim = shouldAnimate();
+    if (anim) watchFrameRate(dtMs);
     if (anim) {
       stageAccMs += dtMs;
       if (stageAccMs >= frameMs() - 1) {
@@ -350,6 +358,23 @@ const StageBG = (() => {
     }
     if (anim || needsComboTick()) raf = requestAnimationFrame(loop);
   }
+
+  // Graphics "Auto": if the game is visibly struggling (a sustained frame rate under ~40 fps while the backdrop
+  // animates), switch this session to the Battery saver path, which drops the costliest effects.
+  const SLOW_WARMUP_MS = 6000, SLOW_WINDOW_MS = 4000, SLOW_AVG_MS = 25;
+  let watchElapsed = 0, winMs = 0, winFrames = 0;
+  function watchFrameRate(dtMs) {
+    if (settings.perf !== 'auto' || perfLite() || typeof tripAutoLite !== 'function') return;
+    if (dtMs <= 0 || dtMs > 250) return;            // a stall from a tab switch / load, not a frame rate
+    watchElapsed += dtMs;
+    if (watchElapsed < SLOW_WARMUP_MS) return;      // sprites, fonts and audio are still decoding at boot
+    winMs += dtMs; winFrames++;
+    if (winMs < SLOW_WINDOW_MS) return;
+    const avg = winMs / winFrames;
+    winMs = 0; winFrames = 0;
+    if (avg > SLOW_AVG_MS) setTimeout(tripAutoLite, 0);
+  }
+  function resetFrameWatch() { watchElapsed = 0; winMs = 0; winFrames = 0; }
 
   function ensureLoop() {
     if (document.hidden) {
@@ -362,6 +387,7 @@ const StageBG = (() => {
     }
     if (!raf) {
       lastWall = Date.now();
+      resetFrameWatch();
       stageAccMs = STAGE_FRAME_MS;
       raf = requestAnimationFrame(loop);
     }
