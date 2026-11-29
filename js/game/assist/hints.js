@@ -86,11 +86,19 @@ function findVariantHints() {
 // The first move of a solver-found winning line, as a hint. The heuristic list below skips "quiet" moves (e.g.
 // shifting Q-J-10 between two kings), so when the only winning line starts with one it would suggest a draw —
 // and in draw-3 a draw regroups the stock for good, which can turn a winnable game into a lost one.
-const HINT_PLAN_NODES = 40000;   // ~35 ms worst case on desktop
-function planHint() {
-  if (G.variant !== 'klondike' || !Solver.plan) return null;
+// The search runs in the analysis worker so it never blocks input. It may pre-empt a loss check (which retries
+// itself), but never a deal search or the autopilot's own plan; then the heuristics are used instead.
+const HINT_PLAN_NODES = 40000;   // per pass; plan() may run a pruned pass and a full pass
+async function planHint() {
+  if (G.variant !== 'klondike' || G.difficulty === 'auto' || !Solver.plan) return null;
+  const bt = Analyzer.busyType();
+  if (bt && bt !== 'analyze') return null;
   let plan = null;
-  try { plan = Solver.plan(solverState(), G.draw, passLimit(), HINT_PLAN_NODES); } catch (e) { return null; }
+  try { plan = await Analyzer.plan(solverState(), G.draw, passLimit(), HINT_PLAN_NODES); } catch (e) { return null; }
+  return plan;
+}
+// Turn the first step of a solver plan into a hint for the current position, or null if it does not apply.
+function planStepHint(plan) {
   const m = plan && plan[0];
   if (!m) return null;
   const top = (p) => p[p.length - 1];
@@ -163,7 +171,8 @@ function clearHints() {
   clearTimeout(hintT);
   board.querySelectorAll('.hint').forEach((el) => el.classList.remove('hint'));
 }
-function hint() {
+let hintSeq = 0;   // drops a pending hint when the button is pressed again
+async function hint() {
   if (!G || G.won || G.lost || busy) return;
   noteActivity();
   const d = DIFF[G.difficulty];
@@ -174,7 +183,18 @@ function hint() {
     Companion.react('hintNone');
     return;
   }
-  const planned = planHint();
+  if (d.hints !== Infinity && G.hintsLeft <= 0) {
+    toast('No hints left this game (｡•́︿•̀｡)');
+    Sound.sfx.invalid();
+    PopupFX?.float(DOM.btnHint, '0 HINTS', { kind: 'warn', important: true });
+    Companion.react('hintNone');
+    return;
+  }
+  const tok = ++hintSeq, game = G, step = gameStepSeq;
+  const plan = await planHint();
+  // the position changed (or the button was pressed again) while the worker searched
+  if (tok !== hintSeq || G !== game || step !== gameStepSeq || G.won || G.lost || busy) return;
+  const planned = planStepHint(plan);
   const list = planned ? [planned] : findHints();
   if (!list.length) {
     Companion.react('noMoves'); Sound.sfx.invalid();
@@ -182,16 +202,7 @@ function hint() {
     toast(d.undo ? 'No moves left… try Undo or a New game' : 'No moves left… time for a New game ✿');
     return;
   }
-  if (d.hints !== Infinity) {
-    if (G.hintsLeft <= 0) {
-      toast('No hints left this game (｡•́︿•̀｡)');
-      Sound.sfx.invalid();
-      PopupFX?.float(DOM.btnHint, '0 HINTS', { kind: 'warn', important: true });
-      Companion.react('hintNone');
-      return;
-    }
-    G.hintsLeft--;
-  }
+  if (d.hints !== Infinity) G.hintsLeft--;
   const h = planned || list[G.hintIdx % list.length];
   if (!planned) G.hintIdx++;
   clearHints();

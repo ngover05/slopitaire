@@ -166,5 +166,6 @@ const Analyzer = (() => {
     });
   }
   const isBusy = () => running;
-  return { run, stop, isBusy, plan, findDeal, vplan, vfindDeal };
+  const busyType = () => (running ? activeType : null);
+  return { run, stop, isBusy, busyType, plan, findDeal, vplan, vfindDeal };
 })();
