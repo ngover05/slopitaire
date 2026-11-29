@@ -807,7 +807,9 @@ function solverFactory() {
       nodes++;
       const start = sp;
       const end = genMovesAt(depth, maxPasses, start, false);
-      if (end > start && (moveBuf[start] & 7) <= 1) return true; // a foundation play is available right now
+      // a foundation play is available right now -- unless it only puts back a card this line pulled off the
+      // foundation (fSum < f0), which would report a deadlock as progress forever
+      if (end > start && (moveBuf[start] & 7) <= 1 && fSum >= f0) return true;
       sp = end;
       ensureFrameCap(fLen);
       frameStart[fLen] = start;

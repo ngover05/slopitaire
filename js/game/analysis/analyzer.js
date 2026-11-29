@@ -165,5 +165,6 @@ const Analyzer = (() => {
       run({ id, type: 'vfindDeal', variant, kind, opt }, (res) => resolve(res && res.id === id ? res : null));
     });
   }
-  return { run, stop, plan, findDeal, vplan, vfindDeal };
+  const isBusy = () => running;
+  return { run, stop, isBusy, plan, findDeal, vplan, vfindDeal };
 })();

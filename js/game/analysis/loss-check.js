@@ -44,17 +44,29 @@ function scheduleCheck() {
   clearTimeout(checkT);
   const mode = settings.detectLoss;
   if (mode === 'off' || !G || G.won || G.lost || !G.started) { Analyzer.stop('analyze'); return; }
-  checkT = setTimeout(() => {
-    if (ver !== stateVer || !G || G.won || G.lost || busy) return;
-    const job = G.variant === 'klondike'
-      ? { id: ver, mode, state: solverState(), draw: G.draw, maxPasses: passLimit(), limit: 250000, ms: 4000 }
-      : { id: ver, mode, variant: G.variant, state: variantState(), opt: variantOpt(), ...ANALYZE_BUDGET[G.variant] };
-    // on phones a multi-second search after every move heats the CPU and slows everything else down
-    if (perfLite()) { job.limit = Math.round(job.limit * 0.4); job.ms = Math.min(job.ms, 1500); }
-    Analyzer.run(job, (r) => {
-      if (!r || r.id !== stateVer || !G || G.won || G.lost || busy || settings.detectLoss !== mode) return;
-      G.analysis = r.result;
-      if ((mode === 'solver' && r.result === 'lose') || (mode === 'stuck' && r.result === 'stuck')) declareLost(mode);
-    });
-  }, 350);
+  checkT = setTimeout(() => runCheck(ver), 350);
+}
+// A check that cannot run now (deal / auto-finish animation, or the worker busy with a hint plan or deal search)
+// or that gets cancelled by another job is retried for the same position. Without the retry a deadlock reached on
+// the last possible move was never re-checked, because no further move comes along to schedule another check.
+function retryCheck(ver, ms) {
+  if (ver !== stateVer) return;
+  clearTimeout(checkT);
+  checkT = setTimeout(() => runCheck(ver), ms);
+}
+function runCheck(ver) {
+  const mode = settings.detectLoss;
+  if (ver !== stateVer || !G || G.won || G.lost || mode === 'off') return;
+  if (busy || Analyzer.isBusy()) { retryCheck(ver, 600); return; }
+  const job = G.variant === 'klondike'
+    ? { id: ver, mode, state: solverState(), draw: G.draw, maxPasses: passLimit(), limit: 250000, ms: 4000 }
+    : { id: ver, mode, variant: G.variant, state: variantState(), opt: variantOpt(), ...ANALYZE_BUDGET[G.variant] };
+  // on phones a multi-second search after every move heats the CPU and slows everything else down
+  if (perfLite()) { job.limit = Math.round(job.limit * 0.4); job.ms = Math.min(job.ms, 1500); }
+  Analyzer.run(job, (r) => {
+    if (ver !== stateVer || !G || G.won || G.lost || settings.detectLoss !== mode) return;
+    if (!r || r.id !== ver || busy) { retryCheck(ver, 1000); return; }
+    G.analysis = r.result;
+    if ((mode === 'solver' && r.result === 'lose') || (mode === 'stuck' && r.result === 'stuck')) declareLost(mode);
+  });
 }
