@@ -83,6 +83,44 @@ function findVariantHints() {
   }
   return out.sort((a, b) => b.pri - a.pri);
 }
+// The first move of a solver-found winning line, as a hint. The heuristic list below skips "quiet" moves (e.g.
+// shifting Q-J-10 between two kings), so when the only winning line starts with one it would suggest a draw —
+// and in draw-3 a draw regroups the stock for good, which can turn a winnable game into a lost one.
+const HINT_PLAN_NODES = 40000;   // ~35 ms worst case on desktop
+function planHint() {
+  if (G.variant !== 'klondike' || !Solver.plan) return null;
+  let plan = null;
+  try { plan = Solver.plan(solverState(), G.draw, passLimit(), HINT_PLAN_NODES); } catch (e) { return null; }
+  const m = plan && plan[0];
+  if (!m) return null;
+  const top = (p) => p[p.length - 1];
+  switch (m[0]) {
+    case 0: {
+      const p = G.tab[m[1]], d = p && p.length && foundTarget(top(p));
+      return d ? { src: { t: 'tab', i: m[1] }, idx: p.length - 1, dst: d } : null;
+    }
+    case 1: {
+      const d = G.waste.length && foundTarget(top(G.waste));
+      return d ? { src: { t: 'waste', i: 0 }, idx: G.waste.length - 1, dst: d } : null;
+    }
+    case 2: {
+      const p = G.tab[m[1]], dst = { t: 'tab', i: m[3] };
+      const seq = p && p[m[2]] && p[m[2]].up && movableFrom(p[m[2]]);
+      return seq && canDrop(seq, dst) ? { src: { t: 'tab', i: m[1] }, idx: m[2], dst } : null;
+    }
+    case 3: {
+      const dst = { t: 'tab', i: m[1] };
+      return G.waste.length && canDrop([top(G.waste)], dst) ? { src: { t: 'waste', i: 0 }, idx: G.waste.length - 1, dst } : null;
+    }
+    case 4: case 5: return { draw: true };
+    case 6: {
+      const fi = G.found.findIndex((p) => p.length && p[0].suit === m[1]), dst = { t: 'tab', i: m[2] };
+      const fp = G.found[fi];
+      return fp && canDrop([top(fp)], dst) ? { src: { t: 'found', i: fi }, idx: fp.length - 1, dst } : null;
+    }
+    default: return null;
+  }
+}
 function findHints() {
   if (G.variant !== 'klondike') return findVariantHints();
   const out = [];
@@ -136,7 +174,8 @@ function hint() {
     Companion.react('hintNone');
     return;
   }
-  const list = findHints();
+  const planned = planHint();
+  const list = planned ? [planned] : findHints();
   if (!list.length) {
     Companion.react('noMoves'); Sound.sfx.invalid();
     PopupFX?.float(DOM.btnHint, 'NO MOVES', { kind: 'warn', important: true });
@@ -153,7 +192,8 @@ function hint() {
     }
     G.hintsLeft--;
   }
-  const h = list[G.hintIdx % list.length]; G.hintIdx++;
+  const h = planned || list[G.hintIdx % list.length];
+  if (!planned) G.hintIdx++;
   clearHints();
   let targetEl = null;
   if (h.draw) {
