@@ -4,7 +4,7 @@
 window.Spotify = (() => {
   const RECENT_KEY = 'slopitaire.spotifyRecent';
   const MAX_RECENT_LINKS = 8;
-  const VALID_TABS = new Set(['now', 'playlists', 'search', 'embed', 'setup']);
+  const VALID_TABS = new Set(['now', 'playlists', 'search', 'embed']);
   const POLL_FAST_MS = 3000;
   const POLL_IDLE_MS = 8000;
   const TICK_MS = 250;
@@ -1689,15 +1689,6 @@ window.Spotify = (() => {
       loadLibrary(false).catch(() => {});
     } else if (tab === 'now' && state.auth.signedIn) {
       pollPlayback().catch(() => {});
-    } else if (tab === 'setup') {
-      maybeFetchServerConfig().then(async () => {
-        const pkce = getPKCE();
-        if (pkce) {
-          const s = await pkce.getState();
-          applyPkceState(s);
-          notify();
-        }
-      }).catch(() => {});
     }
   }
 

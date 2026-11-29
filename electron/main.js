@@ -743,7 +743,7 @@ async function runDesktopSpotifySignIn(opts = {}) {
     ? opts.clientId.trim()
     : cfg.clientId;
   if (!resolvedClientId) {
-    throw new Error('Spotify Client ID is required. Enter your Spotify App Client ID in Setup or set SPOTIFY_CLIENT_ID.');
+    throw new Error('Spotify Client ID is required. Set SPOTIFY_CLIENT_ID.');
   }
 
   const port = opts?.port !== undefined ? normalizeSpotifyPort(opts.port) : cfg.port;
@@ -865,7 +865,7 @@ async function runDesktopSpotifySignIn(opts = {}) {
 
     server.once('error', (err) => {
       if (err && err.code === 'EADDRINUSE') {
-        finish(new Error(`Port ${port} is already in use. Close the conflicting app or change the Spotify port in Setup.`));
+        finish(new Error(`Port ${port} is already in use. Close the conflicting app or change the Spotify port in the app config.`));
         return;
       }
       finish(new Error(`Spotify loopback listener failed: ${err.message}`));
@@ -961,7 +961,7 @@ async function refreshDesktopSpotifyToken() {
       throw new Error('No Spotify refresh token stored. Please sign in again.');
     }
     if (!clientId) {
-      throw new Error('Spotify Client ID is missing. Please configure it in Setup.');
+      throw new Error('Spotify Client ID is missing. Set SPOTIFY_CLIENT_ID.');
     }
 
     const res = await fetch(SPOTIFY_TOKEN_ENDPOINT, {

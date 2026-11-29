@@ -7,7 +7,6 @@ window.SpotifyUI = (() => {
     ['playlists', 'Playlists'],
     ['search', 'Search'],
     ['embed', 'Quick Embed'],
-    ['setup', 'Setup'],
   ];
 
   const escapeHtml = (s) => (
@@ -116,31 +115,6 @@ window.SpotifyUI = (() => {
     } catch (e) { /* ignore popup block */ }
   }
 
-  async function copyText(text) {
-    const str = String(text || '');
-    if (!str) return false;
-    try {
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        await navigator.clipboard.writeText(str);
-        return true;
-      }
-    } catch (e) { /* fallback below */ }
-    try {
-      const ta = document.createElement('textarea');
-      ta.value = str;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.left = '-9999px';
-      ta.style.top = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      const ok = document.execCommand('copy');
-      ta.remove();
-      return !!ok;
-    } catch (e) {
-      return false;
-    }
-  }
 
   let initialized = false;
   let unsubscribe = null;
@@ -172,11 +146,7 @@ window.SpotifyUI = (() => {
   let embedStopBtn = null;
   let embedMeta = null;
   let embedHost = null;
-  let clientIdInput = null;
-  let portField = null;
-  let portInput = null;
-  let saveConfigBtn = null;
-  let setupStatus = null;
+  let btnSignOut = null;
 
   // Persistent Now Playing controls & memo keys
   let nowMode = '';
@@ -198,11 +168,7 @@ window.SpotifyUI = (() => {
   let searchSig = '';
   let embedMetaSig = '';
   let embedErrorMsg = '';
-  let setupSig = '';
-  let lastConfigCid = '';
-  let lastConfigPort = '';
   let searchTimer = null;
-  let copiedResetT = null;
   let wasDrawerOpen = false;
   let playlistRequested = false;
 
@@ -278,6 +244,7 @@ window.SpotifyUI = (() => {
           '<span class="sp-kicker">SPOTIFY // PRISM DECK</span>' +
           '<span id="spModeBadge" class="sp-mode-badge" data-mode="idle">GUEST</span>' +
         '</div>' +
+        '<button type="button" id="spSignOutBtn" class="btn sp-mini-btn sp-stop-btn hidden" title="Disconnect your Spotify account">Disconnect</button>' +
         '<button type="button" id="spDrawerClose" class="sp-close-x" title="Close Spotify Deck (Esc)" aria-label="Close Spotify Deck">✕</button>' +
       '</div>' +
       `<div class="sp-tabs" id="spTabs" role="tablist" aria-label="Spotify sections">${tabsHtml}</div>` +
@@ -309,27 +276,6 @@ window.SpotifyUI = (() => {
           '</div>' +
           '<div class="sp-embed-host" id="spEmbedHost"></div>' +
         '</section>' +
-        '<section class="sp-panel" data-panel="setup" role="tabpanel">' +
-          '<div id="spSetupFormWrap" class="sp-setup-form-wrap">' +
-            '<div class="sp-field">' +
-              '<label class="sp-label" for="spClientIdInput">Spotify Client ID</label>' +
-              '<div class="sp-input-row">' +
-                '<input type="text" id="spClientIdInput" class="sp-input" placeholder="Paste Client ID from developer.spotify.com" autocomplete="off" spellcheck="false">' +
-              '</div>' +
-            '</div>' +
-            '<div class="sp-field hidden" id="spPortField">' +
-              '<label class="sp-label" for="spPortInput">Electron Loopback Port</label>' +
-              '<div class="sp-input-row">' +
-                '<input type="number" id="spPortInput" class="sp-input sp-port-input" min="1024" max="65535" step="1" placeholder="43821">' +
-                '<span class="sp-port-hint">Default: 43821</span>' +
-              '</div>' +
-            '</div>' +
-            '<div class="sp-setup-save-row">' +
-              '<button type="button" id="spSaveConfigBtn" class="btn sp-mini-btn">Save Config</button>' +
-            '</div>' +
-          '</div>' +
-          '<div id="spSetupStatus" class="sp-setup-status"></div>' +
-        '</section>' +
       '</div>';
 
     modeBadge = drawer.querySelector('#spModeBadge');
@@ -353,11 +299,7 @@ window.SpotifyUI = (() => {
     embedStopBtn = drawer.querySelector('#spEmbedStopBtn');
     embedMeta = drawer.querySelector('#spEmbedMeta');
     embedHost = drawer.querySelector('.sp-embed-host');
-    clientIdInput = drawer.querySelector('#spClientIdInput');
-    portField = drawer.querySelector('#spPortField');
-    portInput = drawer.querySelector('#spPortInput');
-    saveConfigBtn = drawer.querySelector('#spSaveConfigBtn');
-    setupStatus = drawer.querySelector('#spSetupStatus');
+    btnSignOut = drawer.querySelector('#spSignOutBtn');
 
     // Mount permanent embed host ONCE; never cleared or replaced afterwards
     callSpotify('mountEmbedHost', embedHost);
@@ -438,38 +380,10 @@ window.SpotifyUI = (() => {
       callSpotify('stopEmbed');
     });
 
-    // Setup config save
-    const commitSetupConfig = async (silentToast = false) => {
-      const clientId = clientIdInput.value.trim();
-      const rawPort = Number(portInput.value);
-      const cfg = { clientId };
-      if (lastState?.auth?.isElectron) {
-        cfg.port = Number.isInteger(rawPort) && rawPort >= 1024 && rawPort <= 65535
-          ? rawPort
-          : (lastState?.auth?.port || 43821);
-      }
-      await callSpotify('setConfig', cfg);
-      if (!silentToast) notifyToast('Spotify config saved ✦');
-    };
-    saveConfigBtn.addEventListener('click', () => {
-      sfxClick();
-      commitSetupConfig(false);
+    btnSignOut.addEventListener('click', () => {
+      ensureAudio();
+      callSpotify('signOut');
     });
-    [clientIdInput, portInput].forEach((inp) => {
-      inp.addEventListener('change', () => {
-        commitSetupConfig(true);
-      });
-      inp.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          sfxClick();
-          commitSetupConfig(false);
-        }
-      });
-    });
-
-    // Expose helper on setupStatus click for saving unsaved clientId right before signIn
-    setupStatus._commitBeforeSignIn = () => commitSetupConfig(true);
   }
 
   function syncDrawerTop() {
@@ -516,8 +430,7 @@ window.SpotifyUI = (() => {
     if (st.auth?.configured || st.auth?.clientId) {
       callSpotify('signIn');
     } else {
-      callSpotify('setActiveTab', 'setup');
-      notifyToast('Add your Spotify Client ID in Setup first ✦');
+      notifyToast('Spotify is not configured — set SPOTIFY_CLIENT_ID');
     }
   }
 
@@ -1444,136 +1357,10 @@ window.SpotifyUI = (() => {
     });
   }
 
-  // ---------- Tab 5: Setup ----------
-  function renderSetup(st) {
-    const auth = st.auth || {};
-    const isElectron = Boolean(auth.isElectron);
-
-    portField.classList.toggle('hidden', !isElectron);
-
-    const nextCid = String(auth.clientId || '');
-    if (nextCid !== lastConfigCid && document.activeElement !== clientIdInput) {
-      lastConfigCid = nextCid;
-      clientIdInput.value = nextCid;
-    }
-
-    const nextPort = String(auth.port || 43821);
-    if (nextPort !== lastConfigPort && document.activeElement !== portInput) {
-      lastConfigPort = nextPort;
-      portInput.value = nextPort;
-    }
-
-    const userName = pickUserName(auth.user);
-    const userEmail = auth.user?.email || '';
-    const product = auth.user?.product || '';
-    const isLocalhost = !isElectron && typeof location !== 'undefined' && location.hostname === 'localhost';
-    const sig = [
-      Boolean(auth.signedIn),
-      Boolean(auth.signingIn),
-      Boolean(auth.configured),
-      isElectron,
-      isLocalhost,
-      auth.redirectUri || '',
-      auth.error || '',
-      userName,
-      userEmail,
-      product,
-    ].join('|');
-
-    if (sig === setupSig) return;
-    setupSig = sig;
-
-    const localhostHost = typeof location !== 'undefined'
-      ? location.host.replace(/^localhost\b/i, '127.0.0.1')
-      : '127.0.0.1';
-    const localhostTipUrl = typeof location !== 'undefined'
-      ? `${location.protocol}//${localhostHost}${location.pathname || '/'}`
-      : 'http://127.0.0.1';
-
-    const localhostTipHtml = isLocalhost
-      ? `<div class="sp-banner sp-tip-banner">Tip: Open <code>${escapeHtml(localhostTipUrl)}</code> instead of <code>localhost</code> — Spotify requires <code>127.0.0.1</code> for HTTP redirect URIs.</div>`
-      : '';
-
-    const errHtml = auth.error
-      ? `<div class="sp-banner is-err">${escapeHtml(auth.error)}</div>`
-      : '';
-
-    const redirectUri = auth.redirectUri || 'http://127.0.0.1:43821/spotify/callback';
-    const redirectBoxHtml =
-      '<div class="sp-redirect-box">' +
-        '<div class="sp-section-head">' +
-          '<span class="sp-label">Redirect URI (add in Spotify Dashboard)</span>' +
-          '<button type="button" class="btn sp-mini-btn" id="spCopyRedirectBtn">📋 Copy Redirect URI</button>' +
-        '</div>' +
-        `<code class="sp-code" id="spRedirectCode">${escapeHtml(redirectUri)}</code>` +
-      '</div>';
-
-    const userCardHtml = auth.signedIn
-      ? '<div class="sp-user-card">' +
-          '<div class="sp-user-meta">' +
-            `<div class="sp-user-name">${escapeHtml(userName || 'Spotify Account')}</div>` +
-            `<div class="sp-muted">${escapeHtml([userEmail, product ? product.toUpperCase() : ''].filter(Boolean).join(' · ') || 'Connected via PKCE')}</div>` +
-          '</div>' +
-          '<button type="button" class="btn sp-stop-btn" id="spSetupSignOut">Disconnect Spotify</button>' +
-        '</div>'
-      : '<div class="sp-user-card">' +
-          '<div class="sp-user-meta">' +
-            '<div class="sp-user-name">Spotify Account PKCE</div>' +
-            `<div class="sp-muted">${auth.configured ? 'Client ID ready — click Connect to sign in.' : 'Enter your Spotify App Client ID above and save.'}</div>` +
-          '</div>' +
-          `<button type="button" class="btn sp-mini-btn sp-green-btn" id="spSetupSignIn" ${auth.signingIn ? 'disabled' : ''}>${auth.signingIn ? 'Connecting…' : 'Connect Spotify'}</button>` +
-        '</div>';
-
-    const stepsHtml =
-      '<ol class="sp-steps">' +
-        '<li>Create an app at <code>developer.spotify.com/dashboard</code> (enable <b>Web API</b> &amp; <b>Web Playback SDK</b>).</li>' +
-        '<li>Copy the Redirect URI above into <b>Settings → Redirect URIs</b> (use <code>127.0.0.1</code>, never <code>localhost</code>).</li>' +
-        '<li>Paste your <b>Client ID</b> above, click <b>Save Config</b>, then click <b>Connect Spotify</b> (no Client Secret needed).</li>' +
-      '</ol>';
-
-    setupStatus.innerHTML = errHtml + localhostTipHtml + userCardHtml + redirectBoxHtml + stepsHtml;
-
-    const copyBtn = setupStatus.querySelector('#spCopyRedirectBtn');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', async () => {
-        sfxClick();
-        const ok = await copyText(redirectUri);
-        if (ok) {
-          copyBtn.textContent = '✓ Copied!';
-          notifyToast('Redirect URI copied ✦');
-          clearTimeout(copiedResetT);
-          copiedResetT = setTimeout(() => {
-            if (copyBtn.isConnected) copyBtn.textContent = '📋 Copy Redirect URI';
-          }, 1800);
-        } else {
-          notifyToast('Select and copy the Redirect URI manually');
-        }
-      });
-    }
-
-    setupStatus.querySelector('#spSetupSignOut')?.addEventListener('click', () => {
-      ensureAudio();
-      callSpotify('signOut');
-    });
-
-    setupStatus.querySelector('#spSetupSignIn')?.addEventListener('click', async () => {
-      sfxClick();
-      const typedCid = clientIdInput.value.trim();
-      if (!typedCid && !auth.configured) {
-        clientIdInput.focus();
-        notifyToast('Paste your Spotify Client ID first ✦');
-        return;
-      }
-      if (typedCid && typedCid !== String(auth.clientId || '').trim() && typeof setupStatus._commitBeforeSignIn === 'function') {
-        if (isElectron) {
-          await setupStatus._commitBeforeSignIn();
-        } else {
-          // Save synchronously into localStorage config before opening OAuth popup in the same user gesture
-          setupStatus._commitBeforeSignIn();
-        }
-      }
-      callSpotify('signIn');
-    });
+  // ---------- Disconnect Button ----------
+  function renderSignOut(st) {
+    if (!btnSignOut) return;
+    btnSignOut.classList.toggle('hidden', !st.auth?.signedIn);
   }
 
   // ---------- Settings Audio Row ----------
@@ -1655,7 +1442,7 @@ window.SpotifyUI = (() => {
     renderPlaylists(state);
     renderSearch(state);
     renderEmbedMeta(state);
-    renderSetup(state);
+    renderSignOut(state);
     refreshSettingsRowIfPresent(state);
   }
 
