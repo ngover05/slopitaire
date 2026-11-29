@@ -413,6 +413,7 @@ function variantSolverFactory() {
   // Lazy depth-first search for the exhaustive checks (analyze / progress). Only the current line of play is held
   // in memory (one frame per depth, moves generated on entry), plus the hashed visited set.
   function dfs(variant, st, opt) {
+    if (variant === 'spider' && st) return spiderDfs(st, opt);
     const E = ENGINES[variant];
     if (!E || !st) return { result: 'unknown', nodes: 0 };
     const limit = opt.limit || 250000, ms = opt.ms || 4000, goal = opt.goal || 'win';
@@ -437,6 +438,238 @@ function variantSolverFactory() {
     }
     return { result: 'lose', nodes };
   }
+
+  // ------------------------------------------------------------ Spider exhaustive search
+  // The same search as dfs() over the SP engine in exhaustive mode (same moves, same 'win' / 'progress' goals),
+  // tuned for the loss checks that run after every move: the position lives in typed arrays and every move is
+  // applied and undone in place, so nothing is allocated per position; positions are keyed by a 64-bit hash
+  // (two 32-bit halves) rebuilt from per-column hashes, and stored in an open-addressing table. Once the stock
+  // is empty no card is ever dealt onto a specific column again, so columns that are just reordered count as one
+  // position (column order still matters while the stock lasts, since each deal hands column k a known card).
+  const SPX = (() => {
+    const CS = 128;                                   // column stride (104 cards max)
+    const SNAP = 56;                                  // per-depth undo record, see apply()
+    const col = new Uint8Array(10 * CS), len = new Int32Array(10), dn = new Int32Array(10);
+    const colH1 = new Int32Array(10), colH2 = new Int32Array(10);
+    const RANK = new Uint8Array(104), SUIT = new Uint8Array(104), SYM = new Uint8Array(104);
+    const SALT1 = new Int32Array(10), SALT2 = new Int32Array(10);
+    for (let i = 0; i < 10; i++) {
+      SALT1[i] = Math.imul(i + 1, 0x9e3779b1);
+      SALT2[i] = Math.imul(i + 7, 0x85ebca6b);
+    }
+    const runStack = new Uint8Array(13 * 16);
+    let stock = new Uint8Array(104), slen = 0, f = 0, rp = 0;
+    let snap = new Int32Array(SNAP * 1024), moveBuf = new Int32Array(8192);
+    let fStart = new Int32Array(1024), fEnd = new Int32Array(1024), fCur = new Int32Array(1024);
+    let seenKeys = new Int32Array(1 << 17), seenMask = (1 << 16) - 1, seenSize = 0;
+    let h1 = 0, h2 = 0;
+    const imul = Math.imul;
+
+    function setSuits(suits) {
+      for (let c = 0; c < 104; c++) {
+        RANK[c] = (c % 13) + 1;
+        SUIT[c] = spiderSuit(c, suits);
+        SYM[c] = suits === 4 ? (c % 52) : suits === 2 ? (c % 26) : (c % 13);
+      }
+    }
+    function colHash(i) {
+      let a = imul(dn[i] + 1, 0x27d4eb2f) ^ 0x243f6a88, b = imul(dn[i] + 3, 0x165667b1) ^ 0x13198a2e;
+      const base = i * CS, n = len[i];
+      for (let k = 0; k < n; k++) {
+        const v = SYM[col[base + k]] + 1;
+        a = imul(a ^ v, 0x85ebca6b); a ^= a >>> 13;
+        b = imul(b + v, 0xc2b2ae35); b ^= b >>> 16;
+      }
+      a = imul(a ^ (a >>> 16), 0x7feb352d); a ^= a >>> 15;
+      b = imul(b ^ (b >>> 15), 0x846ca68b); b ^= b >>> 16;
+      colH1[i] = a; colH2[i] = b;
+    }
+    function posHash() {
+      let a = imul(slen + 1, 0x9e3779b1), b = imul(slen + 5, 0xc2b2ae35);
+      if (slen) {
+        for (let i = 0; i < 10; i++) {
+          let x = colH1[i] ^ SALT1[i], y = colH2[i] ^ SALT2[i];
+          x = imul(x ^ (x >>> 16), 0x85ebca6b); y = imul(y ^ (y >>> 13), 0xc2b2ae35);
+          a = (a + (x ^ (x >>> 15))) | 0; b = (b + (y ^ (y >>> 16))) | 0;
+        }
+      } else {
+        for (let i = 0; i < 10; i++) { a = (a + colH1[i]) | 0; b = (b + colH2[i]) | 0; }
+      }
+      h1 = imul(a ^ (a >>> 16), 0x85ebca6b) ^ (b >>> 7);
+      h2 = imul(b ^ (b >>> 15), 0x27d4eb2f) ^ (a >>> 11);
+      if (!(h1 | h2)) h1 = 1;                         // 0,0 marks an empty slot
+    }
+    // true when the position was new (and is now recorded)
+    function seenInsert() {
+      if (seenSize * 3 >= (seenMask + 1) * 2) {
+        const old = seenKeys, cap = (seenMask + 1) << 1;
+        seenKeys = new Int32Array(cap * 2); seenMask = cap - 1;
+        for (let s = 0; s < old.length; s += 2) {
+          const a = old[s], b = old[s + 1];
+          if (!(a | b)) continue;
+          let k = a & seenMask;
+          while (seenKeys[k * 2] | seenKeys[k * 2 + 1]) k = (k + 1) & seenMask;
+          seenKeys[k * 2] = a; seenKeys[k * 2 + 1] = b;
+        }
+      }
+      let k = h1 & seenMask;
+      for (;;) {
+        const a = seenKeys[k * 2], b = seenKeys[k * 2 + 1];
+        if (!(a | b)) break;
+        if (a === h1 && b === h2) return false;
+        k = (k + 1) & seenMask;
+      }
+      seenKeys[k * 2] = h1; seenKeys[k * 2 + 1] = h2;
+      seenSize++;
+      return true;
+    }
+    function runLen(i) {
+      const n = len[i], d = dn[i];
+      if (!n || d >= n) return 0;
+      const base = i * CS;
+      let run = 1;
+      while (run < n - d) {
+        const a = col[base + n - run], b = col[base + n - run - 1];
+        if (RANK[b] !== RANK[a] + 1 || SUIT[a] !== SUIT[b]) break;
+        run++;
+      }
+      return run;
+    }
+    // SP.settle: lift a finished K..A run off column i, then turn up its new top card. Returns 1 on progress.
+    function settle(i, sb) {
+      let prog = 0;
+      const n = len[i];
+      if (n >= 13 && dn[i] <= n - 13 && RANK[col[i * CS + n - 13]] === 13 && runLen(i) >= 13) {
+        const base = i * CS + n - 13;
+        for (let k = 0; k < 13; k++) runStack[rp++] = col[base + k];
+        len[i] = n - 13;
+        snap[sb + 43 + snap[sb + 42]++] = i;
+        f++;
+        prog = 1;
+      }
+      if (len[i] && dn[i] >= len[i]) { dn[i] = len[i] - 1; prog = 1; }
+      return prog;
+    }
+    // move encoding: -1 = deal a row from the stock; otherwise src | count << 4 | dst << 12
+    function genMoves(start) {
+      if (moveBuf.length < start + 1200) { const nb = new Int32Array(moveBuf.length * 2 + 1200); nb.set(moveBuf); moveBuf = nb; }
+      let sp = start, firstEmpty = -1;
+      for (let i = 0; i < 10; i++) if (!len[i]) { firstEmpty = i; break; }
+      for (let i = 0; i < 10; i++) {
+        const run = runLen(i);
+        if (!run) continue;
+        const n = len[i], topRank = RANK[col[i * CS + n - 1]];
+        for (let j = 0; j < 10; j++) {
+          if (j === i) continue;
+          const q = len[j];
+          if (q) {
+            const need = RANK[col[j * CS + q - 1]] - topRank;
+            if (need >= 1 && need <= run) moveBuf[sp++] = i | (need << 4) | (j << 12);
+          } else if (j === firstEmpty) {
+            for (let m = run; m >= 1; m--) if (m !== n) moveBuf[sp++] = i | (m << 4) | (j << 12);
+          }
+        }
+      }
+      if (slen && firstEmpty < 0) moveBuf[sp++] = -1;
+      return sp;
+    }
+    // Applies mv, saving everything needed to undo it in undo slot d. Returns 1 when the move made progress.
+    function apply(mv, d) {
+      if ((d + 1) * SNAP > snap.length) { const nb = new Int32Array(snap.length * 2); nb.set(snap); snap = nb; }
+      const sb = d * SNAP;
+      for (let i = 0; i < 10; i++) {
+        snap[sb + i] = len[i]; snap[sb + 10 + i] = dn[i];
+        snap[sb + 20 + i] = colH1[i]; snap[sb + 30 + i] = colH2[i];
+      }
+      snap[sb + 40] = slen; snap[sb + 41] = f; snap[sb + 42] = 0; snap[sb + 53] = mv;
+      if (mv < 0) {
+        for (let i = 0; i < 10; i++) col[i * CS + len[i]++] = stock[--slen];
+        for (let i = 0; i < 10; i++) { settle(i, sb); colHash(i); }
+        return 1;
+      }
+      const i = mv & 15, m = (mv >> 4) & 255, j = mv >> 12;
+      const src = i * CS + len[i] - m, dst = j * CS + len[j];
+      for (let k = 0; k < m; k++) col[dst + k] = col[src + k];
+      len[i] -= m; len[j] += m;
+      if (dn[i] > len[i]) dn[i] = len[i];
+      const prog = settle(i, sb) | settle(j, sb);
+      colHash(i); colHash(j);
+      return prog;
+    }
+    function undo(d) {
+      const sb = d * SNAP, mv = snap[sb + 53];
+      for (let r = snap[sb + 42] - 1; r >= 0; r--) {
+        const c = snap[sb + 43 + r], base = c * CS + len[c];
+        for (let k = 12; k >= 0; k--) col[base + k] = runStack[--rp];
+        len[c] += 13;
+      }
+      if (mv >= 0) {
+        const i = mv & 15, m = (mv >> 4) & 255, j = mv >> 12;
+        const src = i * CS + snap[sb + i] - m, dst = j * CS + snap[sb + j];
+        for (let k = 0; k < m; k++) col[src + k] = col[dst + k];
+      }
+      for (let i = 0; i < 10; i++) {
+        len[i] = snap[sb + i]; dn[i] = snap[sb + 10 + i];
+        colH1[i] = snap[sb + 20 + i]; colH2[i] = snap[sb + 30 + i];
+      }
+      slen = snap[sb + 40]; f = snap[sb + 41];
+    }
+    function load(st, suits) {
+      setSuits(suits);
+      for (let i = 0; i < 10; i++) {
+        const p = st.t[i];
+        len[i] = p.length; dn[i] = st.dn[i];
+        for (let k = 0; k < p.length; k++) col[i * CS + k] = p[k];
+        colHash(i);
+      }
+      if (stock.length < st.s.length) stock = new Uint8Array(st.s.length);
+      slen = st.s.length;
+      for (let k = 0; k < slen; k++) stock[k] = st.s[k];
+      f = st.f | 0; rp = 0;
+      if (seenKeys.length > (1 << 19)) { seenKeys = new Int32Array(1 << 17); seenMask = (1 << 16) - 1; }
+      else seenKeys.fill(0);
+      seenSize = 0;
+    }
+    function ensureFrames(d) {
+      if (d < fStart.length) return;
+      const grow = (a) => { const nb = new Int32Array(a.length * 2); nb.set(a); return nb; };
+      fStart = grow(fStart); fEnd = grow(fEnd); fCur = grow(fCur);
+    }
+
+    function run(st, opt) {
+      const limit = opt.limit || 250000, ms = opt.ms || 4000, goal = opt.goal || 'win';
+      const t0 = now();
+      load(st, opt.suits || 4);
+      if (goal === 'win' && f >= 8) return { result: 'win', nodes: 0 };
+      posHash(); seenInsert();
+      let nodes = 0, steps = 0, top = 0;
+      fStart[0] = 0; fEnd[0] = genMoves(0); fCur[0] = 0;
+      for (;;) {
+        if (nodes >= limit || ((++steps & 255) === 0 && now() - t0 > ms)) return { result: 'unknown', nodes };
+        const cur = fCur[top];
+        if (cur >= fEnd[top]) {
+          if (!top) return { result: 'lose', nodes };
+          top--;
+          undo(top);
+          continue;
+        }
+        fCur[top] = cur + 1;
+        const prog = apply(moveBuf[cur], top);
+        if (goal === 'progress' && prog) return { result: 'win', nodes };
+        posHash();
+        if (!seenInsert()) { undo(top); continue; }
+        nodes++;
+        if (goal === 'win' && f >= 8) return { result: 'win', nodes };
+        top++;
+        ensureFrames(top);
+        fStart[top] = fEnd[top - 1];
+        fEnd[top] = genMoves(fStart[top]);
+        fCur[top] = fStart[top];
+      }
+    }
+    return { run };
+  })();
+  function spiderDfs(st, opt) { return SPX.run(st, opt); }
 
   // ------------------------------------------------------------ search
   // Best-first search from st. goal 'win' looks for a finished game; goal 'progress' for any move that sends a card

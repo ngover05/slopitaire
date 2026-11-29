@@ -24,9 +24,10 @@ function variantState() {
 const variantOpt = () => ({ suits: G.suits, maxPasses: passLimit() });
 
 // Background loss checks run after every move. A Spider or FreeCell proof only ever finishes near the end of a
-// game (the space is too big earlier), so they get a smaller budget instead of burning seconds of CPU per move.
+// game (the space is too big earlier), so they get a shorter time budget instead of burning seconds of CPU per
+// move. Spider's typed-array search runs ~400k positions/s, so its node cap sits near what 1.2 s allows.
 const ANALYZE_BUDGET = {
-  spider: { limit: 60000, ms: 1200 }, freecell: { limit: 120000, ms: 2000 },
+  spider: { limit: 400000, ms: 1200 }, freecell: { limit: 120000, ms: 2000 },
   pyramid: { limit: 250000, ms: 3000 }, tripeaks: { limit: 250000, ms: 3000 },
 };
 function solverState() {
