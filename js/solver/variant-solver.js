@@ -414,6 +414,7 @@ function variantSolverFactory() {
   // in memory (one frame per depth, moves generated on entry), plus the hashed visited set.
   function dfs(variant, st, opt) {
     if (variant === 'spider' && st) return spiderDfs(st, opt);
+    if (variant === 'pyramid' && st) { const r = PYX.run(st, opt); if (r) return r; }
     const E = ENGINES[variant];
     if (!E || !st) return { result: 'unknown', nodes: 0 };
     const limit = opt.limit || 250000, ms = opt.ms || 4000, goal = opt.goal || 'win';
@@ -670,6 +671,137 @@ function variantSolverFactory() {
     return { run };
   })();
   function spiderDfs(st, opt) { return SPX.run(st, opt); }
+
+  // ------------------------------------------------------------ Pyramid exhaustive search
+  // The same search as dfs() over the PY engine (same moves in the same order, same 'win' / 'progress' goals), with
+  // the whole position packed into two ints: hi = pyramid mask | pass << 28 (pass only when passes are limited),
+  // lo = removed-talon mask | draw pointer << 24. That key is exact, so the open-addressing visited table has no
+  // collisions, and nothing is allocated per position. Returns null for a layout it cannot pack (dfs() then falls
+  // back to the generic search).
+  const PYX = (() => {
+    const imul = Math.imul, clz = Math.clz32;
+    const COV = new Int32Array(28), PR = new Uint8Array(28), TR = new Uint8Array(32), ex = new Int32Array(28);
+    for (let i = 0; i < 28; i++) { const cv = PYR_COVER[i]; COV[i] = cv.length ? (1 << cv[0]) | (1 << cv[1]) : 0; }
+    let sm = new Int32Array(256), sr = new Int32Array(256), sp = new Int32Array(256), sq = new Int32Array(256);
+    let fEnd = new Int32Array(256), fCur = new Int32Array(256), moveBuf = new Int32Array(4096);
+    let keys = new Int32Array(1 << 17), mask = (1 << 16) - 1, size = 0;
+    let tMask = 0, maxP = Infinity, withPass = false;
+    const WASTE = 28;                                 // stands for the waste top in a move
+
+    const slot = (hi, lo) => {
+      let h = imul(hi ^ (lo >>> 13), 0x9e3779b1) ^ imul(lo ^ (hi >>> 16), 0x85ebca6b);
+      return (h ^ (h >>> 15)) & mask;
+    };
+    // true when the position was new (and is now recorded); lo always has bit 30 set, so 0 marks an empty slot
+    function insert(hi, lo) {
+      if (size * 3 >= (mask + 1) * 2) {
+        const old = keys, cap = (mask + 1) << 1;
+        keys = new Int32Array(cap * 2); mask = cap - 1;
+        for (let s = 0; s < old.length; s += 2) {
+          if (!old[s + 1]) continue;
+          let k = slot(old[s], old[s + 1]);
+          while (keys[k * 2 + 1]) k = (k + 1) & mask;
+          keys[k * 2] = old[s]; keys[k * 2 + 1] = old[s + 1];
+        }
+      }
+      let k = slot(hi, lo);
+      for (;;) {
+        const b = keys[k * 2 + 1];
+        if (!b) break;
+        if (b === lo && keys[k * 2] === hi) return false;
+        k = (k + 1) & mask;
+      }
+      keys[k * 2] = hi; keys[k * 2 + 1] = lo;
+      size++;
+      return true;
+    }
+    const insertAt = (d) => insert(sm[d] | (withPass ? sq[d] << 28 : 0), sr[d] | (sp[d] << 24) | 0x40000000);
+    const wasteTop = (r, ptr) => { const w = ~r & tMask & ((1 << ptr) - 1); return w ? 31 - clz(w) : -1; };
+
+    function ensureDepth(d) {
+      if (d < sm.length) return;
+      const grow = (a) => { const nb = new Int32Array(a.length * 2); nb.set(a); return nb; };
+      sm = grow(sm); sr = grow(sr); sp = grow(sp); sq = grow(sq); fEnd = grow(fEnd); fCur = grow(fCur);
+    }
+    // PY.moves: kings, the waste king, pairs (each with the waste), then draw or redeal. kind | a << 2 | b << 8
+    function genMoves(d, start) {
+      if (moveBuf.length < start + 512) { const nb = new Int32Array(moveBuf.length * 2 + 512); nb.set(moveBuf); moveBuf = nb; }
+      const m = sm[d], r = sr[d], ptr = sp[d];
+      let out = start, ne = 0;
+      for (let i = 27; i >= 0; i--) if (((m >>> i) & 1) && !(m & COV[i])) ex[ne++] = i;
+      const wt = wasteTop(r, ptr), wr = wt >= 0 ? TR[wt] : 0;
+      for (let a = 0; a < ne; a++) if (PR[ex[a]] === 13) moveBuf[out++] = ex[a] << 2;
+      if (wr === 13) moveBuf[out++] = WASTE << 2;
+      for (let a = 0; a < ne; a++) {
+        const ra = PR[ex[a]];
+        for (let b = a + 1; b < ne; b++) if (ra + PR[ex[b]] === 13) moveBuf[out++] = 1 | (ex[a] << 2) | (ex[b] << 8);
+        if (wr && ra + wr === 13) moveBuf[out++] = 1 | (ex[a] << 2) | (WASTE << 8);
+      }
+      if (~r & tMask & ~((1 << ptr) - 1)) moveBuf[out++] = 2;
+      else if (wt >= 0 && sq[d] < maxP) moveBuf[out++] = 3;
+      return out;
+    }
+    // writes the position after mv (played from depth d) into depth d + 1; returns 1 when a card was removed
+    function apply(mv, d) {
+      const c = d + 1;
+      let m = sm[d], r = sr[d], ptr = sp[d], pass = sq[d];
+      const kind = mv & 3;
+      if (kind < 2) {
+        const a = (mv >> 2) & 63;
+        if (a === WASTE) r |= 1 << wasteTop(r, ptr); else m &= ~(1 << a);
+        if (kind === 1) {
+          const b = mv >> 8;
+          if (b === WASTE) r |= 1 << wasteTop(r, ptr); else m &= ~(1 << b);
+        }
+      } else if (kind === 2) {
+        const s = ~r & tMask & ~((1 << ptr) - 1);
+        ptr = 32 - clz(s & -s);                       // just past the lowest stock card still there
+      } else { ptr = 0; pass++; }
+      sm[c] = m; sr[c] = r; sp[c] = ptr; sq[c] = pass;
+      return kind < 2 ? 1 : 0;
+    }
+
+    function run(st, opt) {
+      const talon = st.w.concat(st.s.slice().reverse());
+      maxP = opt.maxPasses == null ? Infinity : opt.maxPasses;
+      withPass = maxP !== Infinity;
+      const pass0 = st.pass || 1;
+      if (talon.length > 24 || (withPass && (maxP > 15 || pass0 > 15))) return null;
+      const limit = opt.limit || 250000, ms = opt.ms || 4000, goal = opt.goal || 'win';
+      const t0 = now();
+      let m0 = 0;
+      for (let i = 0; i < 28; i++) if (st.p[i] >= 0) { m0 |= 1 << i; PR[i] = rankOf(st.p[i]); }
+      for (let k = 0; k < talon.length; k++) TR[k] = rankOf(talon[k]);
+      tMask = (1 << talon.length) - 1;
+      if (keys.length > (1 << 21)) { keys = new Int32Array(1 << 17); mask = (1 << 16) - 1; } else keys.fill(0);
+      size = 0;
+      sm[0] = m0; sr[0] = 0; sp[0] = st.w.length; sq[0] = pass0;
+      if (goal === 'win' && !m0) return { result: 'win', nodes: 0 };
+      insertAt(0);
+      let nodes = 0, steps = 0, top = 0;
+      fCur[0] = 0; fEnd[0] = genMoves(0, 0);
+      for (;;) {
+        if (nodes >= limit || ((++steps & 255) === 0 && now() - t0 > ms)) return { result: 'unknown', nodes };
+        const cur = fCur[top];
+        if (cur >= fEnd[top]) {
+          if (!top) return { result: 'lose', nodes };
+          top--;
+          continue;
+        }
+        fCur[top] = cur + 1;
+        ensureDepth(top + 1);
+        const prog = apply(moveBuf[cur], top);
+        if (goal === 'progress' && prog) return { result: 'win', nodes };
+        if (!insertAt(top + 1)) continue;
+        nodes++;
+        if (goal === 'win' && !sm[top + 1]) return { result: 'win', nodes };
+        top++;
+        fCur[top] = fEnd[top - 1];
+        fEnd[top] = genMoves(top, fCur[top]);
+      }
+    }
+    return { run };
+  })();
 
   // ------------------------------------------------------------ search
   // Best-first search from st. goal 'win' looks for a finished game; goal 'progress' for any move that sends a card
