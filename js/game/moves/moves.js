@@ -89,7 +89,7 @@ function afterMove() {
 }
 
 function undo() {
-  if (!G || busy || G.won) return;
+  if (!G || busy || G.won || reviewing) return;
   if (!DIFF[G.difficulty].undo) {
     toast('No undo in Hard mode~ (｀・ω・´)');
     Sound.sfx.invalid();
@@ -101,6 +101,7 @@ function undo() {
   clearTimeout(autoT); clearHints(); G.hintIdx = 0; G.combo = 0; clearPyrSel();
   if (G.lost) { G.lost = false; board.classList.remove('lost'); }
   restore(G.history.pop());
+  G.line.pop(); G.undos = (G.undos || 0) + 1;
   gameStepSeq++;
   resetAutoPlan();
   const cost = DIFF[G.difficulty].undoCost;

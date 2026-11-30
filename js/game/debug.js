@@ -17,6 +17,7 @@ function installDebugHook() {
       Gacha: typeof Gacha !== 'undefined' ? Gacha : window.Gacha,
       openGachaModal: (...a) => window.openGachaModal?.(...a),
       Account: window.Account, Store,
+      openReview, closeReview, reviewGoTo, get reviewing() { return reviewing; }, diffSnaps, analyzeReview,
     };
   }
 }

@@ -66,6 +66,7 @@ function showLost() {
     }
     addBtn('✿ New Deal', !canUndo, () => { Sound.sfx.click(); newGame(); });
     addBtn('↻ Retry Deal', false, () => { Sound.sfx.click(); newGame({ restart: true }); });
+    if (canReview()) addBtn('🔍 Review Game', false, () => { Sound.sfx.click(); openReview('loseModal'); });
     addBtn('👁 Inspect Board', false, () => { Sound.sfx.click(); hideOverlay('loseModal'); }, 'loseModal');
   }
   showOverlay('loseModal');

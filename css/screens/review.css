@@ -1,0 +1,76 @@
+/* Slopitaire — post-game review bar (#reviewBar) and board marks */
+.review-bar {
+  --rv-best: #4dffb5; --rv-good: #7fd6ff; --rv-inacc: #ffe169; --rv-missed: #ffb638;
+  --rv-blunder: #ff5c6c; --rv-lost: rgba(200, 210, 220, .38); --rv-pending: rgba(200, 210, 220, .16);
+  position: fixed; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); z-index: 8100;   /* above the corner mascot (8000) */
+  transform: translateX(-50%);
+  width: min(860px, calc(100vw - 32px)); box-sizing: border-box;
+  display: grid; gap: 8px; padding: 10px 14px 12px;
+  color: var(--panel-ink); background: var(--panel);
+  border: 1.5px solid var(--hud-border); border-radius: 16px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .06) inset, 0 14px 40px rgba(2, 8, 16, .6);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  font-family: Nunito, system-ui, sans-serif; font-weight: 800; font-size: 13px;
+  animation: rvIn .28s cubic-bezier(.2, 1.2, .36, 1);
+}
+.review-bar.hidden { display: none; }
+@keyframes rvIn { from { opacity: 0; transform: translate(-50%, 14px); } }
+
+.rv-summary, .rv-move, .rv-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.rv-title { font-family: Orbitron, sans-serif; font-weight: 900; font-size: 12px; letter-spacing: .12em; color: var(--accent); }
+.rv-acc b { font-size: 16px; color: var(--glow); }
+.rv-chip {
+  padding: 2px 8px; border-radius: 999px; font: inherit; font-size: 12px; color: inherit;
+  background: var(--chip); border: 1px solid rgba(255, 255, 255, .12);
+}
+button.rv-chip { cursor: pointer; }
+.rv-chip.is-best { color: var(--rv-best); } .rv-chip.is-good { color: var(--rv-good); }
+.rv-chip.is-inacc { color: var(--rv-inacc); } .rv-chip.is-missed { color: var(--rv-missed); }
+.rv-chip.is-blunder { color: var(--rv-blunder); border-color: color-mix(in srgb, var(--rv-blunder) 55%, transparent); }
+
+.rv-progress { position: relative; flex: 1 1 120px; min-width: 100px; height: 16px; border-radius: 8px; overflow: hidden; background: var(--chip); }
+.rv-progress span { position: absolute; inset: 0; transform-origin: left; background: color-mix(in srgb, var(--accent) 45%, transparent); transition: transform .3s; }
+.rv-progress em { position: relative; display: block; text-align: center; font-style: normal; font-size: 11px; line-height: 16px; }
+
+.rv-move { min-height: 26px; }
+.rv-count { opacity: .75; } .rv-count b { opacity: 1; color: var(--ink); }
+.rv-label { font-size: 15px; }
+.rv-time { opacity: .55; font-size: 12px; }
+.rv-suggest { flex-basis: 100%; font-size: 12px; opacity: .85; }
+.rv-suggest b { color: var(--rv-best); }
+.rv-badge { padding: 3px 10px; border-radius: 999px; font-size: 12px; color: #061812; background: var(--rv-good); }
+.rv-badge i { font-style: normal; opacity: .7; }
+.rv-badge.is-best { background: var(--rv-best); } .rv-badge.is-inacc { background: var(--rv-inacc); }
+.rv-badge.is-missed { background: var(--rv-missed); } .rv-badge.is-blunder { background: var(--rv-blunder); color: #fff; }
+.rv-badge.is-lost { background: var(--rv-lost); } .rv-badge.is-pending { background: var(--rv-pending); color: inherit; }
+
+.rv-pips {
+  display: flex; gap: 3px; overflow-x: auto; padding: 4px 1px 6px;
+  scrollbar-width: thin; overscroll-behavior-x: contain;
+}
+.rv-pip {
+  flex: 0 0 10px; height: 18px; padding: 0; border: 0; border-radius: 3px; cursor: pointer;
+  background: var(--rv-pending); transition: transform .12s;
+}
+.rv-pip:hover { transform: scaleY(1.25); }
+.rv-pip.is-best { background: var(--rv-best); } .rv-pip.is-good { background: var(--rv-good); }
+.rv-pip.is-inacc { background: var(--rv-inacc); } .rv-pip.is-missed { background: var(--rv-missed); }
+.rv-pip.is-blunder { background: var(--rv-blunder); } .rv-pip.is-lost { background: var(--rv-lost); }
+.rv-pip.is-cur { outline: 2px solid var(--ink); outline-offset: 1px; transform: scaleY(1.3); }
+
+.rv-controls .btn { min-width: 44px; }
+.rv-controls .btn:disabled { opacity: .35; cursor: default; }
+.rv-exit { margin-left: auto; }
+
+/* the board while reviewing: read-only, with the cards the current move touched outlined */
+.board.reviewing .card { cursor: default; }
+.board.reviewing .card.review-moved .card-face {
+  box-shadow: 0 0 0 3px var(--glow), 0 0 18px color-mix(in srgb, var(--glow) 60%, transparent);
+}
+body.is-reviewing #btnAutoFinish { display: none; }
+
+@media (max-width: 560px) {
+  .review-bar { padding: 8px 10px 10px; gap: 6px; font-size: 12px; }
+  .rv-label { font-size: 13px; }
+  .rv-exit { margin-left: 0; flex: 1 1 100%; }
+}

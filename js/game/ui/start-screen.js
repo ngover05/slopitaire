@@ -49,6 +49,7 @@ function buildStartPickers() {
   window.syncGachaBadges?.();
 }
 function showStart(silent) {
+  closeReview(true);
   buildStartPickers();
   const sv = Store.get('save', null);
   const canContinue = (G && !G.won && G.started) || validSave(sv);

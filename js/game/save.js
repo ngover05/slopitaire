@@ -10,10 +10,12 @@ function saveGame() {
     maxChain: G.maxChain || 0, halfwaySaid: !!G.halfwaySaid, almostSaid: !!G.almostSaid, bestRun: G.bestRun || 0,
     medals: G.medals ? [...G.medals] : [],
     history: G.history.slice(-80),
+    line: G.line, undos: G.undos || 0,
   });
 }
 function loadGame(sv) {
   dealToken++;
+  closeReview(true);
   Analyzer.stop();
   busy = false;
   DOM.shuffleNote.classList.add('hidden');
@@ -26,6 +28,7 @@ function loadGame(sv) {
   restore(sv.state);
   gameStepSeq++; resetAutoPlan();
   G.elapsed = sv.elapsed || 0; G.started = !!sv.started; G.history = sv.history || [];
+  G.line = Array.isArray(sv.line) ? sv.line : G.history.slice(); G.undos = sv.undos || 0;
   G.hintsLeft = sv.hintsLeft === -1 ? Infinity : sv.hintsLeft;
   G.maxChain = sv.maxChain || 0;
   G.medals = new Set(Array.isArray(sv.medals) ? sv.medals : []);

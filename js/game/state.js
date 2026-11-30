@@ -12,7 +12,7 @@ function newState(difficulty, draw, deck, seed, verified, variant = 'klondike', 
     variant, suits, difficulty, draw, deck, seed, verified,
     stock: [], waste: [], found: piles(pc.found), tab: piles(pc.tab), cells: piles(pc.cell), pyr: piles(pc.pyr),
     wasteFan: 0, score: 0, moves: 0, passes: 1, elapsed: 0, started: false, won: false,
-    history: [], hintsLeft: DIFF[difficulty].hints, hintIdx: 0,
+    history: [], line: [], undos: 0, hintsLeft: DIFF[difficulty].hints, hintIdx: 0,
     chain: 0, maxChain: 0, chainUntil: 0, chainDur: 9500, lastMoveAt: 0,
     warnedChain: false, halfwaySaid: false, almostSaid: false, combo: 0, lastFoundT: 0, swaps: {},
     medals: new Set(), dealFirstMoveAt: 0, openerMoves: 0, prevBestScore: prevBest,
@@ -65,6 +65,9 @@ function restore(s) {
   pyrSel = null;
 }
 function pushHistory() {
-  G.history.push(snap());
+  const s = snap();
+  G.history.push(s);
   if (G.history.length > 400) G.history.shift();
+  // the full played line for the post-game review (uncapped; undo pops it too)
+  G.line.push(Object.assign({ t: G.elapsed }, s));
 }

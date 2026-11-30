@@ -14,6 +14,7 @@ function init() {
   bindControls();
   bindCompanionTouch();
   bindKeyboard();
+  bindReview();
 
   // pause the autopilot, music and voice while the page is hidden; save when it goes away
   document.addEventListener('visibilitychange', () => {

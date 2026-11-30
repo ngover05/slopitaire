@@ -4,6 +4,7 @@
 // Esc closes the top modal or Spotify drawer; U / Ctrl+Z undo, H hint, N new game, G gacha, O skins, P Spotify, M mute, Space / D draw
 function bindKeyboard() {
   window.addEventListener('keydown', (e) => {
+    if (reviewing && !overlayOpen() && reviewKey(e)) return;
     if (e.key === 'Escape') {
       if (!$('#confirmModal').classList.contains('hidden')) hideOverlay('confirmModal');
       else if (window.GachaCinematic?.isOpen?.()) window.GachaCinematic.onEscape?.();

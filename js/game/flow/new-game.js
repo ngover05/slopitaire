@@ -18,6 +18,7 @@ function dealLayout() {
 
 async function newGame(opts = {}) {
   const tok = ++dealToken;
+  closeReview(true);
   Analyzer.stop();
   DOM.shuffleNote.classList.add('hidden');
   stopAutoStep(); autoPaused = false;

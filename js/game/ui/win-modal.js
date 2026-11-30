@@ -74,6 +74,7 @@ function showWinModal(opts = {}) {
   ].map(([b, l], i) => `<div class="win-stat" style="--i:${i}"><b>${b}</b><span>${l}</span></div>`).join('');
 
   renderWinGacha(opts);
+  $('#btnWinReview')?.classList.toggle('hidden', !canReview());
   showOverlay('winModal');
   rollWinScore(finalScore);
 }

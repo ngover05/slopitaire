@@ -58,6 +58,15 @@ const DOM = {
   loseProgFill: $('#loseProgFill'),
   loseStats: $('#loseStats'),
   loseActions: $('#loseActions'),
+  reviewBar: $('#reviewBar'),
+  reviewSummary: $('#reviewSummary'),
+  reviewMove: $('#reviewMove'),
+  reviewPips: $('#reviewPips'),
+  btnReviewFirst: $('#btnReviewFirst'),
+  btnReviewPrev: $('#btnReviewPrev'),
+  btnReviewNext: $('#btnReviewNext'),
+  btnReviewLast: $('#btnReviewLast'),
+  btnReviewExit: $('#btnReviewExit'),
 };
 const OVERLAYS = {
   startScreen: DOM.startScreen,
