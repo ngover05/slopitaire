@@ -94,11 +94,16 @@ const Gacha = (() => {
   };
   const clampInt = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
 
+  // Tanner was replaced by Serhan: anything owned for Tanner carries over to the matching Serhan item.
+  const migrateId = (id) => (typeof id === 'string'
+    ? id.replace(/^(skin:|front:|back:)tanner(?=$|:)/, '$1serhan')
+    : id);
+
   function normalize(raw) {
     const src = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
     const unlockedSet = new Set();
     if (Array.isArray(src.unlocked)) {
-      src.unlocked.forEach((id) => {
+      src.unlocked.map(migrateId).forEach((id) => {
         if (typeof id === 'string' && ITEMS_BY_ID.has(id)) unlockedSet.add(id);
       });
     }
@@ -107,7 +112,7 @@ const Gacha = (() => {
       for (let i = 0; i < src.history.length && history.length < MAX_HISTORY; i++) {
         const h = src.history[i];
         if (!h || typeof h !== 'object') continue;
-        const item = ITEMS_BY_ID.get(h.id);
+        const item = ITEMS_BY_ID.get(migrateId(h.id));
         if (!item) continue;
         history.push({
           id: item.id,

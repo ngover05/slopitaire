@@ -10,7 +10,7 @@ const GachaSpotlight = (() => {
     ayame: ['#ff3366', '#fda4af'],
     kira: ['#2ce8a2', '#ffe169'],
     kaede: ['#ffbe55', '#ffe096'],
-    tanner: ['#60a5fa', '#f59e0b'],
+    serhan: ['#60a5fa', '#f59e0b'],
     joel: ['#f472b6', '#fbbf24'],
   };
 

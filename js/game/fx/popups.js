@@ -45,11 +45,8 @@ const PopupFX = (() => {
       'NICE!': 'ARA, NICE! ♡', 'GENIUS!': 'CLEVER~! ♡', 'CLEAN!': 'LOVELY! ✨', 'SO FAST!': 'MY, SO QUICK!',
       'WHOA!': 'ARA ARA~ ♡', 'OOPS!': 'THERE, THERE', 'HELLO!': 'WELCOME~ ♡',
     },
-    tanner: {
-      'UNREAL!': 'AI APPROVED!', "LET'S GO!": 'BEAT FRED!!', 'LOCKED IN!': 'PROMPTED!!', 'CLUTCH!': 'NOT BAD, HMPH',
-      'NICE!': 'HMPH, SOLID!', 'GENIUS!': '200 IQ PROMPT', 'CLEAN!': 'CLEAN OUTPUT!', 'SO FAST!': 'TURBO TOKENS!',
-      'WHOA!': 'ASKING AI…', 'OOPS!': "FRED'S FAULT!", 'HELLO!': 'H-HELLO! ◈',
-    },
+    // Serhan: placeholder popups until his voice lines are written
+    serhan: {},
     joel: {
       'UNREAL!': 'P = NP!! ★', "LET'S GO!": 'YOLO SWAG!', 'LOCKED IN!': 'BIG-O LOCK!', 'CLUTCH!': 'NO MANCHES!',
       'NICE!': '¡QUÉ CHIDO!', 'GENIUS!': 'Q.E.D.!!', 'CLEAN!': 'POLY-TIME!', 'SO FAST!': 'O(1) SPEED!',

@@ -39,6 +39,19 @@ function tripAutoLite() {
 }
 function normalizeSettings(raw) {
   const next = Object.assign({}, DEFAULTS, (raw && typeof raw === 'object') ? raw : {});
+  // Tanner was replaced by Serhan: carry over the partner, outfit, card front/back and voice choice
+  if (next.companion === 'tanner') next.companion = 'serhan';
+  if (next.front === 'tanner') next.front = 'serhan';
+  if (next.back === 'tanner') next.back = 'serhan';
+  ['skins', 'voiceNames'].forEach((f) => {
+    const o = next[f];
+    if (o && typeof o === 'object' && !Array.isArray(o) && Object.prototype.hasOwnProperty.call(o, 'tanner')) {
+      const copy = Object.assign({}, o);
+      if (!Object.prototype.hasOwnProperty.call(copy, 'serhan')) copy.serhan = copy.tanner;
+      delete copy.tanner;
+      next[f] = copy;
+    }
+  });
   if (!DIFF[next.difficulty]) next.difficulty = 'medium';
   if (next.draw !== 1 && next.draw !== 3) next.draw = 1;
   if (!VARIANTS[next.variant]) next.variant = 'klondike';
@@ -90,12 +103,12 @@ function normalizeSettings(raw) {
 const rawBootSettings = Store.get('settings', {});
 let settings = normalizeSettings(rawBootSettings);
 const voiceNameFor = (k) => settings.voiceNames[k || settings.companion] || '';
-const PARTNER_TONES = { kira: 'emerald', mio: 'emerald', ayame: 'danger', yuki: 'violet', tanner: 'amber', joel: 'amber' };
+const PARTNER_TONES = { kira: 'emerald', mio: 'emerald', ayame: 'danger', yuki: 'violet', serhan: 'amber', joel: 'amber' };
 const DECK_TONES = {
   cyber: 'emerald', kira: 'emerald', mio: 'emerald', hearts: 'emerald',
   ayame: 'danger',
   yuki: 'violet', rin: 'violet', stars: 'violet', neko: 'violet',
-  tanner: 'amber', joel: 'amber',
+  serhan: 'amber', joel: 'amber',
 };
 const partnerTone = (k) => PARTNER_TONES[k] || 'amber';
 function skinFor(charKey) {
