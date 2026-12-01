@@ -382,7 +382,7 @@ function makeDeckPicker(kind, map, currentKey, gridClass, optClass, buildThumb) 
     const unlocked = isDeckUnlocked(kind, k);
     const gId = `${kind}:${k}`;
     const gItem = (typeof Gacha !== 'undefined' && Gacha.getItem) ? Gacha.getItem(gId) : null;
-    const craftCost = gItem?.craftCost ?? (kind === 'front' ? 100 : 45);
+    const craftCost = gItem?.craftCost ?? (kind === 'front' ? 300 : 75);
     const active = unlocked && currentKey === k;
 
     const b = document.createElement('button');

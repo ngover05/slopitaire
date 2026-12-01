@@ -166,8 +166,8 @@
     const shards = Math.max(0, Number(state?.shards) || 0);
     const carry = Math.max(0, Number(state?.pointCarry) || 0);
     const perPull = (hasGacha() && Gacha.POINTS_PER_PULL) ? Gacha.POINTS_PER_PULL : 1500;
-    const pitySsrMax = (hasGacha() && Gacha.PITY_SSR) ? Gacha.PITY_SSR : 10;
-    const pitySrMax = (hasGacha() && Gacha.PITY_SR) ? Gacha.PITY_SR : 5;
+    const pitySsrMax = (hasGacha() && Gacha.PITY_SSR) ? Gacha.PITY_SSR : 100;
+    const pitySrMax = (hasGacha() && Gacha.PITY_SR) ? Gacha.PITY_SR : 10;
     const ssrLeft = Math.max(1, pitySsrMax - (Number(state?.pitySsr) || 0));
     const srLeft = Math.max(1, pitySrMax - (Number(state?.pitySr) || 0));
 
@@ -494,8 +494,15 @@
         actionBtn = document.createElement('button');
         actionBtn.type = 'button';
         actionBtn.className = 'btn gacha-item-btn is-craft';
-        actionBtn.disabled = shards < item.craftCost;
-        actionBtn.textContent = `✧ Craft (${item.craftCost})`;
+        if (item.rarity === 'ssr') {
+          // SSR items are pull-only and can never be crafted with shards.
+          actionBtn.disabled = true;
+          actionBtn.textContent = 'Pull only';
+          actionBtn.title = 'SSR items can only be obtained from pulls';
+        } else {
+          actionBtn.disabled = shards < item.craftCost;
+          actionBtn.textContent = `✧ Craft (${item.craftCost})`;
+        }
         actionBtn.onclick = () => {
           Sound.ensure?.();
           const rect = actionBtn.getBoundingClientRect?.();

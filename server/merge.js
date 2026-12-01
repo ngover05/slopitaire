@@ -153,8 +153,9 @@ function sanitizeGacha(raw) {
     pulls: toNonNegInt(raw.pulls),
     shards: toNonNegInt(raw.shards),
     pointCarry: Math.min(1499, toNonNegInt(raw.pointCarry)),
-    pitySsr: Math.min(9, toNonNegInt(raw.pitySsr)),
-    pitySr: Math.min(4, toNonNegInt(raw.pitySr)),
+    // Mirror the client's pity clamps: [0, PITY_SSR - 1] and [0, PITY_SR - 1] (js/game/gacha.js).
+    pitySsr: Math.min(99, toNonNegInt(raw.pitySsr)),
+    pitySr: Math.min(9, toNonNegInt(raw.pitySr)),
     totalPulls: toNonNegInt(raw.totalPulls),
     unlocked,
     history,
