@@ -375,7 +375,7 @@
               `<span class="sc-top">` +
                 `<b class="sc-name">${esc(s.name || sk)}</b>` +
                 `<span class="sc-badge is-lock">🔒 LOCKED</span>` +
-                `<span class="sc-badge is-ssr">SSR</span>` +
+                (gItem?.rarity === 'sr' ? `<span class="sc-badge is-sr">SR</span>` : `<span class="sc-badge is-ssr">SSR</span>`) +
                 (isPreviewing ? `<span class="sc-badge is-prev">PREVIEW</span>` : '') +
               `</span>` +
               `<small class="sc-sub">${esc(s.subtitle || c.title || '')} · Click to preview</small>` +

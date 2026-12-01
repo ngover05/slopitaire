@@ -9,6 +9,9 @@ const Gacha = (() => {
   const CRAFT_COSTS = { ssr: 200, sr: 100, r: 45 };
   const DUPE_SHARDS = { ssr: 100, sr: 40, r: 15 };
   const MAX_HISTORY = 20;
+  // Skin keys in this set roll as SSR; every other outfit (casual, etc.) rolls as SR.
+  const SSR_SKIN_KEYS = new Set(['beach']);
+  const skinRarity = (skinKey) => (SSR_SKIN_KEYS.has(skinKey) ? 'ssr' : 'sr');
 
   const POOL = [];
   const ITEMS_BY_ID = new Map();
@@ -29,17 +32,18 @@ const Gacha = (() => {
           if (skinKey === 'default') return;
           const skin = (c.skins && c.skins[skinKey]) || {};
           const skinName = skin.name || skinKey;
+          const rarity = skinRarity(skinKey);
           addItem({
             id: 'skin:' + girlKey + ':' + skinKey,
             type: 'skin',
-            rarity: 'ssr',
+            rarity,
             key: skinKey,
             girl: girlKey,
             name: c.name + ' · ' + skinName,
             shortName: c.name + ' (' + skinName + ')',
             subtitle: skin.subtitle || c.title || 'Companion Outfit',
-            craftCost: CRAFT_COSTS.ssr,
-            dupeShards: DUPE_SHARDS.ssr,
+            craftCost: CRAFT_COSTS[rarity],
+            dupeShards: DUPE_SHARDS[rarity],
           });
         });
       });

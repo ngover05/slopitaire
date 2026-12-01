@@ -538,6 +538,11 @@ body[data-theme-tone="light"] #skinsStage.is-locked-preview .skins-stage-kicker 
   color: #241400;
   box-shadow: none;
 }
+.sc-badge.is-sr {
+  background: linear-gradient(135deg, #c4b5ff, #8b5cf6);
+  color: #170a33;
+  box-shadow: none;
+}
 .sc-badge.is-prev {
   background: linear-gradient(135deg, #2ce8a2, #38bdf8);
   color: #062116;
