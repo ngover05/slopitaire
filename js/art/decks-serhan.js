@@ -84,7 +84,7 @@
 
   Art.registerFront('serhan', {
     name: 'Serhan',
-    subtitle: 'COMING SOON',
+    subtitle: 'MUSTACHE MAVERICK',
     dark: true,
     bg: 'linear-gradient(180deg, #0d1626 0%, #152540 55%, #0a101d 100%)',
     border: 'rgba(96, 165, 250, .56)',
@@ -96,9 +96,9 @@
     tint: ['#2b131d', '#2b1d0f', '#0f203a', '#0c2336'],
     accent: '#f59e0b',
     portraits: [
-      'images/serhan/placeholder.svg',
-      'images/serhan/placeholder.svg',
-      'images/serhan/placeholder.svg',
+      'images/serhan/default/corner_thinking.webp',
+      'images/serhan/default/corner_smug.webp',
+      'images/serhan/default/corner_hype.webp',
     ],
 
     frame(F, ink, isPip) {

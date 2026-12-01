@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94a3b8" stop-opacity=".55"/><stop offset="1" stop-color="#475569" stop-opacity=".55"/></linearGradient></defs>
-  <circle cx="200" cy="150" r="90" fill="url(#g)"/>
-  <path d="M60 600 C60 380 120 270 200 270 C280 270 340 380 340 600 Z" fill="url(#g)"/>
-  <text x="200" y="175" text-anchor="middle" font-family="sans-serif" font-size="96" font-weight="700" fill="#f8fafc" opacity=".85">?</text>
-  <text x="200" y="450" text-anchor="middle" font-family="sans-serif" font-size="40" font-weight="700" fill="#f8fafc" opacity=".8">SERHAN</text>
-  <text x="200" y="495" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#f8fafc" opacity=".65">art coming soon</text>
-</svg>
