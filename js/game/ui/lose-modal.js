@@ -48,6 +48,7 @@ function showLost() {
     ].map(([b, l], i) => `<div class="win-stat" style="--i:${i}"><b>${b}</b><span>${l}</span></div>`).join('');
   }
 
+  shareResult = { won: false };
   const act = DOM.loseActions;
   if (act) {
     act.innerHTML = '';
@@ -60,6 +61,7 @@ function showLost() {
       b.textContent = label;
       b.onclick = onClick;
       act.appendChild(b);
+      return b;
     };
     if (canUndo) {
       addBtn('↶ Rewind Move', true, () => { Sound.sfx.click(); hideOverlay('loseModal', true); undo(); });
@@ -67,6 +69,7 @@ function showLost() {
     addBtn('✿ New Deal', !canUndo, () => { Sound.sfx.click(); newGame(); });
     addBtn('↻ Retry Deal', false, () => { Sound.sfx.click(); newGame({ restart: true }); });
     if (canReview()) addBtn('🔍 Review Game', false, () => { Sound.sfx.click(); openReview('loseModal'); });
+    const shareBtn = addBtn('📋 Share Result', false, () => shareGame(shareBtn));
     addBtn('👁 Inspect Board', false, () => { Sound.sfx.click(); hideOverlay('loseModal'); }, 'loseModal');
   }
   showOverlay('loseModal');

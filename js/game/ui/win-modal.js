@@ -73,6 +73,9 @@ function showWinModal(opts = {}) {
     [`🔥 ${s.streak}`, `Win Streak (${rate}%)`],
   ].map(([b, l], i) => `<div class="win-stat" style="--i:${i}"><b>${b}</b><span>${l}</span></div>`).join('');
 
+  shareResult = { won: true, grade, finalScore };
+  const shareBtn = $('#btnWinShare');
+  if (shareBtn) { shareBtn.textContent = '📋 Share result'; shareBtn.onclick = () => shareGame(shareBtn); }
   renderWinGacha(opts);
   $('#btnWinReview')?.classList.toggle('hidden', !canReview());
   showOverlay('winModal');
