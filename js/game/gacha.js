@@ -3,11 +3,11 @@
 
 const Gacha = (() => {
   const POINTS_PER_PULL = 1500;
-  const RATES = { ssr: 0.10, sr: 0.30, r: 0.60 };
-  const PITY_SR = 5;
-  const PITY_SSR = 10;
-  const CRAFT_COSTS = { ssr: 200, sr: 100, r: 45 };
-  const DUPE_SHARDS = { ssr: 100, sr: 40, r: 15 };
+  const RATES = { ssr: 0.008, sr: 0.06, r: 0.932 };
+  const PITY_SR = 10;
+  const PITY_SSR = 100;
+  const CRAFT_COSTS = { ssr: 200, sr: 300, r: 75 };
+  const DUPE_SHARDS = { ssr: 100, sr: 25, r: 5 };
   const MAX_HISTORY = 20;
   // Skin keys in this set roll as SSR; every other outfit (casual, etc.) rolls as SR.
   const SSR_SKIN_KEYS = new Set(['beach']);
@@ -296,7 +296,7 @@ const Gacha = (() => {
 
   function rollRarity() {
     if (state.pitySsr >= PITY_SSR - 1) return 'ssr';
-    if (state.pitySr >= PITY_SR - 1) return Math.random() < 0.25 ? 'ssr' : 'sr';
+    if (state.pitySr >= PITY_SR - 1) return 'sr';
     const r = Math.random();
     if (r < RATES.ssr) return 'ssr';
     if (r < RATES.ssr + RATES.sr) return 'sr';
@@ -376,6 +376,8 @@ const Gacha = (() => {
     const item = ITEMS_BY_ID.get(itemId);
     if (!item) return { ok: false, reason: 'unknown' };
     if (unlockedSet.has(item.id)) return { ok: false, reason: 'owned' };
+    // SSR items are pull-only: they can never be crafted with shards.
+    if (item.rarity === 'ssr') return { ok: false, reason: 'not-craftable' };
     if (state.shards < item.craftCost) return { ok: false, reason: 'insufficient' };
 
     state.shards -= item.craftCost;

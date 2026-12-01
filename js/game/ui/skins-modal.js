@@ -358,7 +358,9 @@
           const itemId = `skin:${selectedGirl}:${sk}`;
           const gItem = gachaItemForSkin(selectedGirl, sk);
           const craftCost = gItem?.craftCost ?? defaultCost;
-          const canCraft = typeof Gacha !== 'undefined' && typeof Gacha.craft === 'function' && shards >= craftCost;
+          // Same rule as the rarity badge below: anything not SR is shown (and treated) as SSR, which is pull-only.
+          const isSsr = gItem?.rarity !== 'sr';
+          const canCraft = !isSsr && typeof Gacha !== 'undefined' && typeof Gacha.craft === 'function' && shards >= craftCost;
 
           const card = document.createElement('div');
           card.className = 'skin-card is-locked' + (isPreviewing ? ' is-previewing' : '');
@@ -375,7 +377,7 @@
               `<span class="sc-top">` +
                 `<b class="sc-name">${esc(s.name || sk)}</b>` +
                 `<span class="sc-badge is-lock">🔒 LOCKED</span>` +
-                (gItem?.rarity === 'sr' ? `<span class="sc-badge is-sr">SR</span>` : `<span class="sc-badge is-ssr">SSR</span>`) +
+                (isSsr ? `<span class="sc-badge is-ssr">SSR</span>` : `<span class="sc-badge is-sr">SR</span>`) +
                 (isPreviewing ? `<span class="sc-badge is-prev">PREVIEW</span>` : '') +
               `</span>` +
               `<small class="sc-sub">${esc(s.subtitle || c.title || '')} · Click to preview</small>` +
@@ -404,8 +406,13 @@
           craftBtn.type = 'button';
           craftBtn.className = 'btn sc-act-btn sc-act-craft';
           craftBtn.disabled = !canCraft;
-          craftBtn.title = canCraft ? `Craft with ${craftCost} Shards` : `Need ${craftCost} Shards (have ${shards})`;
-          craftBtn.textContent = `✧ ${craftCost}`;
+          if (isSsr) {
+            craftBtn.title = 'SSR outfits can only be obtained from pulls';
+            craftBtn.textContent = 'Pull only';
+          } else {
+            craftBtn.title = canCraft ? `Craft with ${craftCost} Shards` : `Need ${craftCost} Shards (have ${shards})`;
+            craftBtn.textContent = `✧ ${craftCost}`;
+          }
           craftBtn.onclick = () => {
             Sound.ensure();
             if (typeof Gacha === 'undefined' || !Gacha.craft) return;
