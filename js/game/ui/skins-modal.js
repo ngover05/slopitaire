@@ -96,24 +96,6 @@
       };
     }
 
-    const btnAllCasual = $('#btnSkinsAllCasual');
-    if (btnAllCasual) {
-      btnAllCasual.onclick = () => {
-        Sound.ensure();
-        previewSkin = null;
-        setAllGirlSkins('casual');
-      };
-    }
-
-    const btnAllDefault = $('#btnSkinsAllDefault');
-    if (btnAllDefault) {
-      btnAllDefault.onclick = () => {
-        Sound.ensure();
-        previewSkin = null;
-        setAllGirlSkins('default');
-      };
-    }
-
     const mascotEl = $('#skinsMascot');
     if (mascotEl) {
       mascotEl.onclick = (e) => interactWithPreview(e);
@@ -243,21 +225,7 @@
       });
     }
 
-    // 2. Bulk toggle button states
-    const totalCasual = girls.filter((gk) => !!Cast.get(gk)?.skins?.casual).length;
-    const unlockedCasual = girls.filter((gk) => !!Cast.get(gk)?.skins?.casual && isSkinUnlocked(gk, 'casual')).length;
-    const allCasual = unlockedCasual > 0 && girls.every((gk) => !Cast.get(gk)?.skins?.casual || !isSkinUnlocked(gk, 'casual') || skinFor(gk) === 'casual');
-    const allDefault = girls.every((gk) => skinFor(gk) === 'default');
-    const btnAllCasual = $('#btnSkinsAllCasual');
-    const btnAllDefault = $('#btnSkinsAllDefault');
-    if (btnAllCasual) {
-      btnAllCasual.textContent = `✨ All Casual (${unlockedCasual}/${totalCasual})`;
-      btnAllCasual.disabled = unlockedCasual === 0;
-      btnAllCasual.classList.toggle('on', allCasual);
-    }
-    if (btnAllDefault) {
-      btnAllDefault.classList.toggle('on', allDefault);
-    }
+    // 2. Gacha badges
     window.syncGachaBadges?.();
 
     // 3. Live interactive showcase
