@@ -6,6 +6,10 @@ const Gacha = (() => {
   const RATES = { ssr: 0.008, sr: 0.06, r: 0.932 };
   const PITY_SR = 10;
   const PITY_SSR = 100;
+  // Soft pity: after SOFT_PITY_START pulls without an SSR, the SSR chance grows by a fixed factor each pull,
+  // tuned so it reaches exactly 100% on the hard-pity pull (0.8% × e^(k·30) = 1 → ~×1.175 per pull).
+  const SOFT_PITY_START = 70;
+  const SOFT_PITY_GROWTH = Math.log(1 / RATES.ssr) / (PITY_SSR - SOFT_PITY_START);
   const CRAFT_COSTS = { ssr: 200, sr: 300, r: 75 };
   const DUPE_SHARDS = { ssr: 100, sr: 25, r: 5 };
   const MAX_HISTORY = 20;
@@ -294,12 +298,21 @@ const Gacha = (() => {
     };
   }
 
+  // SSR chance for the next pull, given how many pulls have gone by since the last SSR.
+  function ssrRate(pitySsr = state.pitySsr) {
+    const pullNo = pitySsr + 1;
+    if (pullNo >= PITY_SSR) return 1;
+    if (pullNo <= SOFT_PITY_START) return RATES.ssr;
+    return Math.min(1, RATES.ssr * Math.exp(SOFT_PITY_GROWTH * (pullNo - SOFT_PITY_START)));
+  }
+
   function rollRarity() {
-    if (state.pitySsr >= PITY_SSR - 1) return 'ssr';
-    if (state.pitySr >= PITY_SR - 1) return 'sr';
+    const ssrChance = ssrRate();
     const r = Math.random();
-    if (r < RATES.ssr) return 'ssr';
-    if (r < RATES.ssr + RATES.sr) return 'sr';
+    if (r < ssrChance) return 'ssr';
+    // SR pity only upgrades a pull that missed SSR, so it never steals a pull's SSR chance.
+    if (state.pitySr >= PITY_SR - 1) return 'sr';
+    if (r < ssrChance + RATES.sr) return 'sr';
     return 'r';
   }
 
@@ -457,6 +470,8 @@ const Gacha = (() => {
     RATES,
     PITY_SR,
     PITY_SSR,
+    SOFT_PITY_START,
+    ssrRate,
     CRAFT_COSTS,
     DUPE_SHARDS,
     POOL,
