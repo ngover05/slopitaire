@@ -10,6 +10,9 @@ function solverFactory() {
 
   const imul = Math.imul;
   const now = Date.now;
+  // Draw-3: a waste card is never auto-played, because removing it regroups the stock for the next pass and can
+  // put a needed card out of reach. Set per search from `draw`.
+  let autoWaste = true;
 
   // Precomputed card property tables (zero closure dependencies for Web Worker toString())
   const SUIT = new Uint8Array(52);
@@ -359,10 +362,14 @@ function solverFactory() {
     else if (st.dn[i] >= col.length) st.dn[i] = col.length - 1;
   }
 
+  // A card is safe to auto-play when no card still in play could ever need it as a host: both opposite-colour
+  // foundations hold r-1 (nothing left to sit on it), and the same-colour partner suit holds r-3 (its r-2 card can
+  // always go straight up instead of needing a black r-1 pulled down onto this card).
   function safeAt(base, c) {
     const r = RANK[c];
     if (r <= 2) return true;
     const need = r - 1, fb = base + OFF_F;
+    if (statePool[fb + (SUIT[c] ^ 1)] < r - 3) return false;
     return IS_RED[c] ? (statePool[fb + 2] >= need && statePool[fb + 3] >= need) : (statePool[fb] >= need && statePool[fb + 1] >= need);
   }
 
@@ -390,7 +397,7 @@ function solverFactory() {
         }
       }
       const wlen = statePool[base + OFF_WLEN];
-      if (wlen) {
+      if (wlen && autoWaste) {
         const c = statePool[wb + wlen - 1];
         const s = SUIT[c];
         if (statePool[fb + s] === RANK[c] - 1 && safeAt(base, c)) {
@@ -406,6 +413,7 @@ function solverFactory() {
     const r = RANK[c];
     if (r <= 2) return true;
     const need = r - 1, f = st.f;
+    if (f[SUIT[c] ^ 1] < r - 3) return false;
     return IS_RED[c] ? (f[2] >= need && f[3] >= need) : (f[0] >= need && f[1] >= need);
   }
 
@@ -428,7 +436,7 @@ function solverFactory() {
           moved = true;
         }
       }
-      if (w.length) {
+      if (w.length && autoWaste) {
         const c = w[w.length - 1];
         const s = SUIT[c];
         if (f[s] === RANK[c] - 1 && safeObj(st, c)) {
@@ -704,6 +712,7 @@ function solverFactory() {
 
   /** Same search as solve(), also reporting how many positions it had to explore (a proxy for how tricky the deal is). */
   function rate(deck, draw = 1, limit = 25000, maxPasses = Infinity) {
+    autoWaste = draw === 1;
     seenReset();
     loadDeck(0, deck);
     const limited = maxPasses !== Infinity;
@@ -740,6 +749,7 @@ function solverFactory() {
    * @returns {{result: 'win'|'lose'|'unknown', nodes: number}}  'lose' is only returned when every line was tried.
    */
   function analyze(state, draw = 1, maxPasses = Infinity, limit = 250000, ms = 4000) {
+    autoWaste = draw === 1;
     seenReset();
     loadState(0, state);
     const limited = maxPasses !== Infinity, t0 = now();
@@ -846,6 +856,7 @@ function solverFactory() {
    * @returns {Array<number[]>|null}
    */
   function plan(state, draw = 1, maxPasses = Infinity, limit = 60000) {
+    autoWaste = draw === 1;
     const baseState = Array.isArray(state) ? deal(state) : clone(state);
     for (let i = 0; i < 7; i++) fix(baseState, i);
     const limited = maxPasses !== Infinity;
