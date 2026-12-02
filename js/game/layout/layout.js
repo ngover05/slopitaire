@@ -118,7 +118,8 @@ function layout(opts = {}) {
   const thick = (j) => Math.floor(j / 8) * 0.8;
   G.stock.forEach((c, j) => place(c, sx - thick(j), topY - thick(j), 10 + j, { t: 'stock', i: 0 }, j, inst));
 
-  const n = G.waste.length, fan = G.draw === 3 ? Math.min(G.wasteFan, n, 3) : 1;
+  // draw-3 always fans the top three, so playing one off reveals the card beneath it from the earlier draw
+  const n = G.waste.length, fan = G.draw === 3 ? Math.min(n, 3) : 1;
   const dir = settings.leftHanded ? -1 : 1;
   G.waste.forEach((c, j) => {
     const k = j - (n - fan);

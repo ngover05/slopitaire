@@ -148,13 +148,6 @@ body[data-theme-tone="light"] .gacha-feat-card.rarity-r .gfc-stars { color: #028
 .gfc-name { font: 800 12.5px/1.15 'Chakra Petch', 'Nunito', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gfc-sub { font: 700 10.5px/1.15 'Nunito', sans-serif; opacity: .74; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.gacha-rates-bar {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  margin-bottom: 9px; padding: 4px 10px; border-radius: 8px;
-  background: color-mix(in srgb, var(--chip) 65%, transparent);
-  font: 700 11px/1.2 'Chakra Petch', 'Nunito', sans-serif; opacity: .86;
-}
-
 /* Pull CTA bar with holo glint */
 .gacha-pull-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
 .gacha-pull-btn {

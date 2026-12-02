@@ -75,8 +75,8 @@ function updateHUD() {
     if (DOM.passesIc) DOM.passesIc.textContent = ic;
     DOM.passes.textContent = val;
   }
-  DOM.chipDeal.textContent = `#${G.seed}${G.verified ? ' ✓' : ''}`;
-  DOM.chipDeal.title = G.verified ? 'Deal number — verified winnable' : 'Deal number';
+  DOM.chipDeal.textContent = `#${G.seed}`;
+  DOM.chipDeal.title = 'Deal number';
   DOM.time.textContent = fmtTime(G.elapsed) === '—' ? '0:00' : fmtTime(G.elapsed);
   DOM.btnUndo.disabled = !d.undo || !G.history.length || G.won;
   DOM.btnHint.disabled = d.hints === 0 || G.won || !!G.lost;
@@ -84,3 +84,57 @@ function updateHUD() {
   updateStockSlot();
   syncComboHud(false);
 }
+
+// Centre the combo HUD on the page when it fits between the HUD chips and the action buttons. If it does not fit,
+// try again with icon-only action buttons; failing that, leave it in the normal flow. Phones keep their own layout.
+const fitComboHud = (() => {
+  let queued = false;
+  const gap = 8;
+  function overlaps(bar, combo) {
+    const c = combo.getBoundingClientRect();
+    let left = 0, right = Infinity;
+    for (const el of bar.querySelectorAll('.brand, .hud > *')) {
+      const r = el.getBoundingClientRect();
+      if (r.width && r.bottom > c.top && r.top < c.bottom) left = Math.max(left, r.right);
+    }
+    const acts = bar.querySelector('.actions');
+    if (acts) {
+      const r = acts.getBoundingClientRect();
+      if (r.width && r.bottom > c.top && r.top < c.bottom) right = r.left;
+    }
+    return left + gap > c.left || c.right + gap > right;
+  }
+  function fit() {
+    queued = false;
+    const bar = document.querySelector('.topbar'), combo = DOM.comboHud;
+    if (!bar || !combo) return;
+    bar.classList.remove('combo-centered', 'combo-compact');
+    bar.style.minHeight = '';
+    if (window.innerWidth <= 760 || !combo.offsetWidth) return;
+    // out of the flow the combo no longer props the bar open, so keep the bar tall enough to hold it
+    const cs = getComputedStyle(bar);
+    bar.style.minHeight = `${combo.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderBottomWidth)}px`;
+    bar.classList.add('combo-centered');
+    if (!overlaps(bar, combo)) return;
+    bar.classList.add('combo-compact');
+    if (!overlaps(bar, combo)) return;
+    bar.classList.remove('combo-centered', 'combo-compact');
+    bar.style.minHeight = '';
+  }
+  function queue() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(fit);
+  }
+  window.addEventListener('resize', queue);
+  document.addEventListener('DOMContentLoaded', () => {
+    queue();
+    // chip text, the account label and the Spotify bar all change width at runtime
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(queue);
+      document.querySelectorAll('.topbar .hud > *, .topbar .actions').forEach((el) => ro.observe(el));
+    }
+    document.fonts?.ready?.then(queue);
+  });
+  return queue;
+})();

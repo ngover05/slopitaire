@@ -176,3 +176,12 @@
   56% { transform: translateX(-4px) skewX(-4deg); }
   76% { transform: translateX(3px) skewX(3deg); }
 }
+
+/* Centred on the page whenever the top bar has room (see fitComboHud in hud.js). Centred with inset + auto margins
+   rather than a transform, because the pulse/break animations already drive transform. */
+.topbar.combo-centered .combo-hud {
+  position: absolute; inset: 0; margin: auto;
+  width: fit-content; height: fit-content;
+}
+/* not quite enough room: drop the brand subtitle and the action-button labels (icons and tooltips remain), as the phone layout does */
+.topbar.combo-compact .btn .lbl, .topbar.combo-compact .sub { display: none; }
