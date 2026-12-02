@@ -69,12 +69,15 @@ function onUp(e) {
   const d = drag; drag = null;
   document.body.classList.remove('is-dragging');
   clearGuides();
-  if (!d.started) { tapCard(d.c); return; }
+  // the game can end or change under a held pointer (a background loss check, a new deal, a win): drop nothing
+  const live = G && !busy && !G.won && !G.lost && d.c.pile && d.c.pile.t === d.src.t && d.c.pile.i === d.src.i && d.c.idx === d.idx;
+  if (!d.started) { if (live) tapCard(d.c); return; }
   d.mov.forEach((c) => {
     c.el.classList.remove('dragging');
     c.x += d.dx; c.y += d.dy;
     c._rx = null; c._ry = null; c._rz = null;
   });
+  if (!live) { layout(); return; }
   const dst = e.type === 'pointercancel' ? null : findDrop(d.mov, d.src);
   if (dst) doMove(d.src, d.idx, dst);
   else {

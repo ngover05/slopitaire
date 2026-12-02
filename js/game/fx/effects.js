@@ -150,6 +150,8 @@ const FX = (() => {
   return { burst, supernova, fountain, hearts, celebrate, resize };
 })();
 function sparkleAt(el, rarity) {
+  // callers fire this on a timer; the slot may be gone by then (the variant changed and its slots were rebuilt)
+  if (!el || !el.isConnected) return;
   const r = el.getBoundingClientRect();
   const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
   if (rarity) FX.supernova(cx, cy, rarity);
