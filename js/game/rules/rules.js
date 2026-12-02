@@ -153,15 +153,22 @@ function foundRankOfSuit(s) {
   for (const p of G.found) if (p.length && p[0].suit === s) return p.length;
   return 0;
 }
+// A card is safe to send home when no card still in play could need it as a base: both opposite-colour suits are
+// up to rank-1. Klondike also lets cards come back down off the foundations, so there the same-colour partner suit
+// must be up to rank-3 as well (its rank-2 card can then always go straight home instead of needing this card).
 function safeToFound(c) {
   if (c.rank <= 2) return true;
+  if (G.variant === 'klondike' && foundRankOfSuit(c.suit ^ 1) < c.rank - 3) return false;
   const opp = c.red ? [2, 3] : [0, 1];
   return opp.every((s) => foundRankOfSuit(s) >= c.rank - 1);
 }
 function autoFoundStep(onlySafe) {
   if (G.variant !== 'klondike' && G.variant !== 'freecell') return null;
   const cand = [];
-  if (G.waste.length) cand.push({ c: G.waste[G.waste.length - 1], src: { t: 'waste', i: 0 }, idx: G.waste.length - 1 });
+  // Klondike draw-3: taking a card out of the waste regroups the stock for the next pass, which can put a needed
+  // card out of reach, so automatic play never touches the waste there
+  const wasteOk = !(onlySafe && G.variant === 'klondike' && G.draw !== 1);
+  if (G.waste.length && wasteOk) cand.push({ c: G.waste[G.waste.length - 1], src: { t: 'waste', i: 0 }, idx: G.waste.length - 1 });
   G.tab.forEach((p, i) => { if (p.length) cand.push({ c: p[p.length - 1], src: { t: 'tab', i }, idx: p.length - 1 }); });
   G.cells.forEach((p, i) => { if (p.length) cand.push({ c: p[0], src: { t: 'cell', i }, idx: 0 }); });
   cand.sort((a, b) => a.c.rank - b.c.rank);
