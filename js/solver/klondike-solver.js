@@ -849,20 +849,60 @@ function solverFactory() {
     return { result: 'stuck', nodes };
   }
 
+  function packMove(m) {
+    switch (m[0]) {
+      case 0: return m[1] << 3;
+      case 1: return 1;
+      case 2: return 2 | (m[1] << 3) | (m[2] << 7) | (m[3] << 13);
+      case 3: return 3 | (m[1] << 3);
+      case 4: return 4;
+      case 5: return 5;
+      case 6: return 6 | (m[1] << 3) | (m[2] << 7);
+    }
+    return -1;
+  }
+
+  /**
+   * Replay plan() steps from `state`: the positions each step is played from, so a caller can find where the
+   * live table is along a plan. Returns null if a step is malformed.
+   */
+  function trace(state, steps, draw = 1) {
+    const cur = clone(state);
+    for (let i = 0; i < 7; i++) fix(cur, i);
+    const out = [];
+    for (let i = 0; i < steps.length; i++) {
+      out.push(clone(cur));
+      const pm = packMove(steps[i]);
+      if (pm < 0) return null;
+      applyPackedObj(cur, pm, draw);
+    }
+    return out;
+  }
+
   /**
    * Plan an explicit step-by-step winning sequence from `state` (or a raw 52-card `deck`).
    * Every safe foundation autoplay move is recorded explicitly as `[0, col]` or `[1]` so
    * replaying the returned steps sequentially from `state` never desynchronizes.
+   * `avoid`: positions (same shape as `state`) the line must not pass through, e.g. ones the player just left, so
+   * a fresh plan cannot send them straight back. If no line avoids them, the search runs again without the list.
    * @returns {Array<number[]>|null}
    */
-  function plan(state, draw = 1, maxPasses = Infinity, limit = 60000) {
+  function plan(state, draw = 1, maxPasses = Infinity, limit = 60000, avoid = null) {
     autoWaste = draw === 1;
     const baseState = Array.isArray(state) ? deal(state) : clone(state);
     for (let i = 0; i < 7; i++) fix(baseState, i);
     const limited = maxPasses !== Infinity;
 
-    function search(pruned, nodeBudget) {
+    function search(pruned, nodeBudget, avoidList) {
       seenReset();
+      // avoided positions go into the seen set exactly as the search would store them (after safe autoplay)
+      if (avoidList) {
+        for (const a of avoidList) {
+          loadState(1, a);
+          autoplayAt(1);
+          seenInsertAt(1, limited);
+        }
+      }
       loadState(0, baseState);
       let nodes = 0, aborted = false;
       const chosen = [];
@@ -873,7 +913,8 @@ function solverFactory() {
         if (statePool[fb] + statePool[fb + 1] + statePool[fb + 2] + statePool[fb + 3] === 52) return true;
         if (++nodes > nodeBudget) { aborted = true; return false; }
         if (depth > 1500) return false;
-        if (!seenInsertAt(depth, limited)) return false;
+        // the root is always expanded, even if it equals an avoided position (e.g. one differing only by autoplay)
+        if (!seenInsertAt(depth, limited) && depth > 0) return false;
 
         const end = genMovesAt(depth, maxPasses, sp, pruned);
         const nextDepth = depth + 1;
@@ -906,12 +947,15 @@ function solverFactory() {
     }
 
     const fastBudget = Math.min(limit, 35000);
-    const fast = search(true, fastBudget);
-    if (fast) return fast;
-    return search(false, limit);
+    const run = (avoidList) => search(true, fastBudget, avoidList) || search(false, limit, avoidList);
+    if (avoid && avoid.length) {
+      const line = run(avoid);
+      if (line) return line;
+    }
+    return run(null);
   }
 
-  return { solve, rate, deal, analyze, progress, plan };
+  return { solve, rate, deal, analyze, progress, plan, trace };
 }
 const Solver = solverFactory();
 

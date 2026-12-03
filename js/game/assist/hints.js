@@ -88,14 +88,79 @@ function findVariantHints() {
 // and in draw-3 a draw regroups the stock for good, which can turn a winnable game into a lost one.
 // The search runs in the analysis worker so it never blocks input. It may pre-empt a loss check (which retries
 // itself), but never a deal search or the autopilot's own plan; then the heuristics are used instead.
+//
+// Successive hints must follow ONE line. Planning from scratch on every press let quiet moves ping-pong: from P the
+// first winning line found might start "Q-J-10 from A to B", and from there the first one found might start "back
+// from B to A", since P is still winnable. So:
+//  - the last plan is kept, indexed by the position each step is played from; while the table is on that line the
+//    next step is handed out without searching (one search never repeats a position, so it cannot loop);
+//  - when the player has left the line, the new search must avoid the positions they passed through since their
+//    last real progress, so it cannot steer them straight back (the solver drops the list if nothing else wins).
 const HINT_PLAN_NODES = 40000;   // per pass; plan() may run a pruned pass and a full pass
+const HINT_AVOID_MAX = 120;      // most recent positions passed to the solver as off-limits
+let hintPlan = null;             // { game, steps: Map<position key, plan step> }
+
+// Position key shared by the live table and solver-replayed states (the solver caps face-down counts at length-1).
+function posKey(st) {
+  const dn = st.t.map((col, i) => (col.length ? Math.min(st.dn[i], col.length - 1) : 0));
+  return JSON.stringify([st.t, dn, st.f, st.s, st.w, st.p]);
+}
+// An undo snapshot as a solver state.
+function snapSolverState(s) {
+  const up = new Set(s.up);
+  const f = [0, 0, 0, 0];
+  s.found.forEach((p) => { if (p.length) f[cards[p[0]].suit] = p.length; });
+  return {
+    t: s.tab.map((p) => p.slice()),
+    dn: s.tab.map((p) => { const k = p.findIndex((id) => up.has(id)); return k < 0 ? p.length : k; }),
+    f, s: s.stock.slice(), w: s.waste.slice(), p: s.passes,
+  };
+}
+// Positions the player was in since their last real progress (a card to a foundation or turned face up).
+function recentPositions(cur) {
+  const sum = (a) => a.reduce((x, y) => x + y, 0);
+  const fSum = sum(cur.f), dSum = sum(cur.dn);
+  const out = [];
+  for (let k = G.history.length - 1; k >= 0 && out.length < HINT_AVOID_MAX; k--) {
+    const st = snapSolverState(G.history[k]);
+    if (sum(st.f) !== fSum || sum(st.dn) !== dSum) break;
+    out.push(st);
+  }
+  return out;
+}
+function rememberPlan(game, from, plan) {
+  const states = Solver.trace ? Solver.trace(from, plan, game.draw) : null;
+  if (!states) { hintPlan = null; return; }
+  const steps = new Map();
+  states.forEach((st, i) => {
+    const key = posKey(st);
+    if (!steps.has(key)) steps.set(key, plan[i]);
+    // the solver's recycle step also draws; the game recycles on one click and draws on the next
+    if (plan[i][0] === 5) {
+      const mid = { t: st.t, dn: st.dn, f: st.f, s: st.w.slice().reverse(), w: [], p: st.p + 1 };
+      const mk = posKey(mid);
+      if (!steps.has(mk)) steps.set(mk, [4]);
+    }
+  });
+  hintPlan = { game, steps };
+}
+// The solver's next move for the current position as a hint, or null (then the heuristics are used).
 async function planHint() {
   if (G.variant !== 'klondike' || G.difficulty === 'auto' || !Solver.plan) return null;
+  const game = G, cur = solverState();
+  if (hintPlan && hintPlan.game === game) {
+    const step = hintPlan.steps.get(posKey(cur));
+    const h = step && planStepHint([step]);
+    if (h) return h;
+  }
   const bt = Analyzer.busyType();
   if (bt && bt !== 'analyze') return null;
   let plan = null;
-  try { plan = await Analyzer.plan(solverState(), G.draw, passLimit(), HINT_PLAN_NODES); } catch (e) { return null; }
-  return plan;
+  try { plan = await Analyzer.plan(cur, game.draw, passLimit(), HINT_PLAN_NODES, recentPositions(cur)); } catch (e) { return null; }
+  if (!Array.isArray(plan) || !plan.length) return null;
+  rememberPlan(game, cur, plan);
+  // the caller drops the hint if the table changed during the search; the plan is kept, indexed by position
+  return game === G ? planStepHint(plan) : null;
 }
 // Turn the first step of a solver plan into a hint for the current position, or null if it does not apply.
 function planStepHint(plan) {
@@ -191,10 +256,9 @@ async function hint() {
     return;
   }
   const tok = ++hintSeq, game = G, step = gameStepSeq;
-  const plan = await planHint();
+  const planned = await planHint();
   // the position changed (or the button was pressed again) while the worker searched
   if (tok !== hintSeq || G !== game || step !== gameStepSeq || G.won || G.lost || busy) return;
-  const planned = planStepHint(plan);
   const list = planned ? [planned] : findHints();
   if (!list.length) {
     Companion.react('noMoves'); Sound.sfx.invalid();

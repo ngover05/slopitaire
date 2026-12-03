@@ -64,7 +64,7 @@ const Analyzer = (() => {
         onmessage = (e) => {
           const j = e.data;
           if (j.type === 'plan') {
-            const plan = Solver.plan ? Solver.plan(j.st, j.draw, j.maxPasses, j.limit) : null;
+            const plan = Solver.plan ? Solver.plan(j.st, j.draw, j.maxPasses, j.limit, j.avoid) : null;
             postMessage({ id: j.id, plan });
           } else if (j.type === 'findDeal') {
             postMessage(findDeal(j));
@@ -125,7 +125,7 @@ const Analyzer = (() => {
       }, 0);
     } else if (job.type === 'plan') {
       setTimeout(() => {
-        const plan = Solver.plan ? Solver.plan(job.st, job.draw, job.maxPasses, job.limit) : null;
+        const plan = Solver.plan ? Solver.plan(job.st, job.draw, job.maxPasses, job.limit, job.avoid) : null;
         settle({ id: job.id, plan });
       }, 0);
     } else if (job.type === 'findDeal') {
@@ -137,10 +137,10 @@ const Analyzer = (() => {
       }, 0);
     }
   }
-  function plan(st, draw, maxPasses, limit) {
+  function plan(st, draw, maxPasses, limit, avoid = null) {
     const id = ++seqId;
     return new Promise((resolve) => {
-      run({ id, type: 'plan', st, draw, maxPasses, limit }, (res) => {
+      run({ id, type: 'plan', st, draw, maxPasses, limit, avoid }, (res) => {
         resolve(res && res.id === id ? res.plan : null);
       });
     });
