@@ -7,10 +7,10 @@
       ["Root access granted. Name is Kira—stay close.", "ルートアクセス承認。アタシがキラだ…遅れるなよ。", "Root access granted. Name is Kira, stay close."],
       ["Already traced twelve moves ahead. Ready to run? ⚡", "すでに十二手先までトレース済みだ。走る準備はいいか？", "Already traced twelve moves ahead. Ready to run?"],
       ["Stay inside my signal aura and nothing touches you. ◈", "アタシのシグナルオーラの中にいろ…誰も手出しはできない。", "Stay inside my signal aura and nothing touches you."],
-      ["Visor synced, emerald circuits hot. Good pick choosing me. ✦", "バイザー同期、エメラルド回路オンライン。アタシを選ぶとは目が高いね。", "Visor synced, emerald circuits hot. Good pick choosing me."],
+      ["Visor synced, emerald circuits hot. Good pick choosing me. ✦", "バイザー同期、エメラルド回路オンライン。アタシを選ぶとは目が高いね。", "Visor synced, emerald circuits hot. Good pick choosing me.", ['default', 'casual', 'beach']],
       ["Phantom netrunner on deck—let us crack this table wide open.", "ファントムネットランナー着任だ…この盤面、鮮やかにハックしてやろう。", "Phantom netrunner on deck, let us crack this table wide open."],
       ["You feel that static in the air? That is winning momentum. ⚡", "空気の帯電を感じるか？それが勝利へのモメンタムだ。", "You feel that static in the air? That is winning momentum."],
-      ["Gloves tightened, signal clean. Show me your execution.", "グローブよし、シグナル良好。アンタの鮮やかな手際を見せてみな。", "Gloves tightened, signal clean. Show me your execution."],
+      ["Gloves tightened, signal clean. Show me your execution.", "グローブよし、シグナル良好。アンタの鮮やかな手際を見せてみな。", "Gloves tightened, signal clean. Show me your execution.", ['default', 'casual']],
     ],
     start: [
       ["Jacking in. Keep your tempo crisp and follow the trace. ⚡", "ジャックイン完了。テンポを研ぎ澄ませてトレースに乗れ。", "Jacking in. Keep your tempo crisp and follow the trace."],
@@ -18,7 +18,7 @@
       ["Emerald aura online. Make every single click count.", "エメラルドオーラ展開。ワンクリックも無駄にするなよ。", "Emerald aura online. Make every single click count."],
       ["Grid live, packets flowing—let us own this stage. ✦", "グリッド稼働、パケット巡回中…このステージ、アタシたちが頂く。", "Grid live, packets flowing, let us own this stage."],
       ["No wasted motion. Cool head, sharp hands—go.", "無駄な動きはいらない。クールな頭と鋭い指先でいけ。", "No wasted motion. Cool head, sharp hands, go."],
-      ["Visor HUD locked onto all seven lanes. Move out. ⚡", "バイザーが七つのレーンすべてを捕捉した。作戦開始だ。", "Visor display locked onto all seven lanes. Move out."],
+      ["Visor HUD locked onto all seven lanes. Move out. ⚡", "バイザーが七つのレーンすべてを捕捉した。作戦開始だ。", "Visor display locked onto all seven lanes. Move out.", ['default', 'casual', 'beach']],
       ["I have your six—slice this deck apart cleanly.", "背中はアタシが預かる…クールに山札を解体してみせろ。", "I have your six, slice this deck apart cleanly."],
     ],
     startEasy: [
@@ -27,7 +27,7 @@
       ["Backdoor wide open on this shuffle. Farm a massive combo.", "裏口が最初から開いてる配りだ。特大コンボを稼いでいけ。", "Backdoor wide open on this shuffle. Farm a massive combo."],
       ["Security level minimal—let us speedrun this chart with style. ✦", "セキュリティは最小限…スタイリッシュにスピードランといこうか。", "Security level minimal, let us speedrun this chart with style."],
       ["Every lock on this board already has a matching key.", "この盤面のロックには全部キーが揃ってる。迷わず抜けていけ。", "Every lock on this board already has a matching key."],
-      ["Smooth emerald greenlights across my visor—take it down.", "バイザーはオールグリーンだ。涼しい顔で落としてみせな。", "Smooth emerald greenlights across my visor, take it down."],
+      ["Smooth emerald greenlights across my visor—take it down.", "バイザーはオールグリーンだ。涼しい顔で落としてみせな。", "Smooth emerald greenlights across my visor, take it down.", ['default', 'casual', 'beach']],
     ],
     restart: [
       ["Flushing cache and spinning up a fresh instance. ⚡", "キャッシュを破棄して新しいインスタンスを立ち上げるぞ。", "Flushing cache and spinning up a fresh instance."],
@@ -42,7 +42,7 @@
       ["Back on the grid? Good—things were too quiet without you. ⚡", "グリッドに戻ったか。いいタイミングだ、少し退屈してたところさ。", "Back on the grid? Good, things were too quiet without you."],
       ["Signal handshake verified. Resuming right from your last packet.", "ハンドシェイク完了。最後のパケットからそのまま再開するぞ。", "Signal handshake verified. Resuming right from your last packet."],
       ["Heh, knew you would jack back in soon. Ready to finish? ✦", "ふっ、すぐ再接続すると思ってたよ。ケリをつけにいこうか。", "Heh, knew you would jack back in soon. Ready to finish?"],
-      ["Visor woke up the instant your cursor moved. Let us roll.", "カーソルが動いた瞬間にバイザーが反応したよ。始めるぞ。", "Visor woke up the instant your cursor moved. Let us roll."],
+      ["Visor woke up the instant your cursor moved. Let us roll.", "カーソルが動いた瞬間にバイザーが反応したよ。始めるぞ。", "Visor woke up the instant your cursor moved. Let us roll.", ['default', 'casual', 'beach']],
       ["Aura synced back to your pulse—pick up the trace.", "アンタの波形に再同期完了だ。トレースの続きを走れ。", "Aura synced back to your pulse, pick up the trace."],
     ],
     draw: [
@@ -72,7 +72,7 @@
     pick: [
       ["Target acquired. Where are you routing it?", "ターゲット捕捉。どこへルーティングするつもりだ？", "Target acquired. Where are you routing it?"],
       ["Interesting node selection… show me the link. ◈", "ほう、そのノードを選ぶか…繋ぎ先を見せてみな。", "Interesting node selection, show me the link."],
-      ["Tracing destination paths on my visor…", "バイザー上で接続先ルートをトレース中だ。", "Tracing destination paths on my visor."],
+      ["Tracing destination paths on my visor…", "バイザー上で接続先ルートをトレース中だ。", "Tracing destination paths on my visor.", ['default', 'casual', 'beach']],
       ["Got a lock on that card. Make it clean. ⚡", "そのカードをロックオンしたな。鮮やかに決めろ。", "Got a lock on that card. Make it clean."],
       ["Heh, spotted that vector too, huh?", "ふっ、アンタもそのルートに気づいたか。", "Heh, spotted that vector too, huh?"],
       ["Holding packet… drop it right on the seam. ✦", "パケット保持中…隙間のど真ん中に叩き込め。", "Holding packet, drop it right on the seam."],
@@ -83,7 +83,7 @@
       ["Packet delivered. Flow stays unbroken. ◈", "パケット到達。ストリームの流れがさらに良くなった。", "Packet delivered. Flow stays unbroken."],
       ["Sharp eye. That link opens three downstream angles.", "いい目をしてる。今の一手で下流のルートが三つ開いたぞ。", "Sharp eye. That link opens three downstream angles."],
       ["Effortless. You move like a veteran netrunner. ✦", "涼しい顔で決めるじゃないか…熟練のランナーみたいな手際だ。", "Effortless. You move like a veteran netrunner."],
-      ["Crisp snap—my visor barely had to highlight it.", "小気味いいスナップだ…バイザーで示すまでもなかったな。", "Crisp snap, my visor barely had to highlight it."],
+      ["Crisp snap—my visor barely had to highlight it.", "小気味いいスナップだ…バイザーで示すまでもなかったな。", "Crisp snap, my visor barely had to highlight it.", ['default', 'casual', 'beach']],
       ["Right on the emerald pulse. Keep carving. ⚡", "エメラルドの鼓動にぴったり合ってる。そのまま切り拓け。", "Right on the emerald pulse. Keep carving."],
     ],
     reveal: [
@@ -114,7 +114,7 @@
     combo: [
       ["Multi-packet burst!! Now you are radiating serious aura! ⚡", "マルチパケットバースト！！アンタからも凄いオーラが出てるぞ！", "Multi-packet burst! Now you are radiating serious aura!"],
       ["Overclocked flow—every move linking into the next! 🔥", "オーバークロック状態だな…一手が次の手を自動で呼び込んでる！", "Overclocked flow, every move linking into the next!"],
-      ["Visor telemetry spiking emerald—keep this streak alive! ◈", "バイザーの波形がエメラルドに跳ね上がった…この連続を維持しろ！", "Visor telemetry spiking emerald, keep this streak alive!"],
+      ["Visor telemetry spiking emerald—keep this streak alive! ◈", "バイザーの波形がエメラルドに跳ね上がった…この連続を維持しろ！", "Visor telemetry spiking emerald, keep this streak alive!", ['default', 'casual', 'beach']],
       ["Zero friction, pure phantom momentum! Do not let off! ✦", "摩擦ゼロ、純度百パーセントのモメンタムだ！緩めるなよ！", "Zero friction, pure phantom momentum! Do not let off!"],
       ["Heh, look at those hands fly—total system dominance! ⚡", "ふっ、指先が残像になってるぞ…完全なシステム制圧だ！", "Heh, look at those hands fly, total system dominance!"],
       ["Relentless execution! My signal aura is resonating with yours!", "容赦ない連続処理だな！アタシのオーラまで共鳴して増幅してるぞ！", "Relentless execution! My signal aura is resonating with yours!"],
@@ -142,7 +142,7 @@
       ["Reverting state one tick. Try the sharper branch.", "ステートを一手戻した。もっと鋭い分岐ルートを試せ。", "Reverting state one tick. Try the sharper branch."],
       ["Good instincts—never commit to a suboptimal line. ✦", "いい勘だ…微妙なラインに固執しないのがプロの流儀さ。", "Good instincts, never commit to a suboptimal line."],
       ["Time-stamped backup restored seamlessly. Carry on.", "バックアップからシームレスに復元完了だ。そのまま続けろ。", "Time-stamped backup restored seamlessly. Carry on."],
-      ["State rewound—nobody saw a thing except my visor.", "ステート巻き戻し完了…見たのはアタシのバイザーだけさ。", "State rewound, nobody saw a thing except my visor."],
+      ["State rewound—nobody saw a thing except my visor.", "ステート巻き戻し完了…見たのはアタシのバイザーだけさ。", "State rewound, nobody saw a thing except my visor.", ['default', 'casual', 'beach']],
     ],
     undoBlocked: [
       ["Rollback unavailable—snapshot buffer is empty.", "ロールバック不可だ…スナップショットの履歴が空だぞ。", "Rollback unavailable, snapshot buffer is empty."],
@@ -154,7 +154,7 @@
     ],
     hint: [
       ["Pinging an open exploit on your HUD—check the glow. ◈", "開いている突破口にピングを打った…光ってる箇所を見ろ。", "Pinging an open exploit on your display, check the glow."],
-      ["Highlighted the optimal vector on my visor for you. ⚡", "バイザーが弾き出した最適ルートをハイライトしておいたぞ。", "Highlighted the optimal vector on my visor for you."],
+      ["Highlighted the optimal vector on my visor for you. ⚡", "バイザーが弾き出した最適ルートをハイライトしておいたぞ。", "Highlighted the optimal vector on my visor for you.", ['default', 'casual', 'beach']],
       ["Right there—bridge those two nodes and watch the board open.", "そこだ…その二つのノードを繋げば盤面が一気に開ける。", "Right there, bridge those two nodes and watch the board open."],
       ["Need a quick scan? Try routing that glowing card across. ✦", "スキャン支援が必要か？光ってるカードを横へ流してみな。", "Need a quick scan? Try routing that glowing card across."],
       ["Found a clean vulnerability in that column—take the shot.", "その列に綺麗な脆さを見つけたぞ…迷わず撃ち抜け。", "Found a clean vulnerability in that column, take the shot."],
@@ -164,7 +164,7 @@
       ["Deep scan complete—zero live moves on the columns right now.", "ディープスキャン完了…今の列上に動かせる手はゼロだ。", "Deep scan complete, zero live moves on the columns right now."],
       ["Columns are deadlocked; pull a fresh packet from the stock. ◈", "列がロックされてるな。山札から新しいパケットを引いてみろ。", "Columns are deadlocked; pull a fresh packet from the stock."],
       ["No active vectors visible. Cycle the deck if ports remain.", "有効なルートが見当たらない。ポートが残ってるなら山札を回せ。", "No active vectors visible. Cycle the deck if ports remain."],
-      ["Visor reads flat across all seven lanes—hit the stock or reboot. ⚡", "七レーンすべて反応なしだ…ドローするかクリーンリブートだな。", "Visor reads flat across all seven lanes, hit the stock or reboot."],
+      ["Visor reads flat across all seven lanes—hit the stock or reboot. ⚡", "七レーンすべて反応なしだ…ドローするかクリーンリブートだな。", "Visor reads flat across all seven lanes, hit the stock or reboot.", ['default', 'casual', 'beach']],
       ["Nothing exploitable on the surface; check encrypted stock cards.", "表層に突ける隙はない…未開の山札をチェックしろ。", "Nothing exploitable on the surface; check encrypted stock cards."],
       ["Grid stalled here—need new input data or a fresh seed. ✦", "ここでグリッドが膠着したか…新データを入れるか次へいこう。", "Grid stalled here, need new input data or a fresh seed."],
     ],
@@ -187,7 +187,7 @@
     win: [
       ["SYSTEM PWNED!! Total root clear—unbelievable execution, partner! ⚡", "システム完全制圧！！文句なしのフルクリアだ、最高の相棒だよ！", "System owned! Total root clear, unbelievable execution, partner!"],
       ["Zero traces left behind, 100% vault capture. Legendary run! ★", "痕跡ゼロ、ヴォールト回収率百パーセント…伝説級のランだな！", "Zero traces left behind, one hundred percent capture. Legendary run!"],
-      ["Heh… my visor aura is blazing gold and emerald! You crushed it! ◈", "ふっ…バイザーのオーラが金とエメラルドに輝いてる。完勝だ！", "Heh, my visor aura is blazing gold and emerald! You crushed it!"],
+      ["Heh… my visor aura is blazing gold and emerald! You crushed it! ◈", "ふっ…バイザーのオーラが金とエメラルドに輝いてる。完勝だ！", "Heh, my visor aura is blazing gold and emerald! You crushed it!", ['default', 'casual', 'beach']],
       ["Not many operators can match my tempo—consider me impressed. ✦", "アタシのテンポにここまで並走できる奴はそういない…見直したよ。", "Not many operators can match my tempo, consider me impressed."],
       ["Cleanest exploit on the leaderboard! Ready to run another breach? ⚡", "リーダーボードでも最上位の鮮やかさだ！もう一本ハックするか？", "Cleanest exploit on the leaderboard! Ready to run another breach?"],
       ["Flawless victory logged to permanent storage. Take a bow, ace.", "完全勝利を永久ストレージに記録した。胸を張れ、エース。", "Flawless victory logged to permanent storage. Take a bow, ace."],
@@ -204,25 +204,25 @@
     idle: [
       ["…Calculating twelve branches in your head too? Take your shot. ◈", "…アンタも頭の中で十二通りの分岐を読んでるのか？悪くない。", "Calculating twelve branches in your head too? Take your shot."],
       ["Signal holding steady in standby… emerald aura humming quietly. ✦", "シグナルはスタンバイで安定中…エメラルドのオーラが静かに鳴ってる。", "Signal holding steady in standby, emerald aura humming quietly."],
-      ["Adjusting my visor tint while you map the endgame.", "アンタが終盤のルートを組んでる間に、バイザーの感度を調整しとくよ。", "Adjusting my visor tint while you map the endgame."],
+      ["Adjusting my visor tint while you map the endgame.", "アンタが終盤のルートを組んでる間に、バイザーの感度を調整しとくよ。", "Adjusting my visor tint while you map the endgame.", ['default', 'casual', 'beach']],
       ["Silence before a decisive exploit is always my favorite part. ⚡", "鮮やかな突破の直前に訪れるこの静寂…アタシは嫌いじゃないぜ。", "Silence before a decisive exploit is always my favorite part."],
       ["Need me to ping a node, or are you cooking up something slick?", "ノードにピングを打とうか？それとも特上の手を仕込んでるところか？", "Need me to ping a node, or are you cooking up something slick?"],
       ["Still synced on your channel—move whenever the angle clicks. ◈", "チャンネルは同期したままだ…角度が見えた瞬間に動け。", "Still synced on your channel, move whenever the angle clicks."],
       ["Cool operators never rush blind. Read the whole matrix first.", "クールなランナーは闇雲に急がない。まずはマトリクス全体を読め。", "Cool operators never rush blind. Read the whole matrix first."],
     ],
     pet: [
-      ["H-hey—watch the cyber-visor! …Tch, fine, five seconds only.", "お、おい…バイザーに当たるだろ！…ちっ、五秒だけだからな。", "Hey, watch the cyber-visor! Fine, five seconds only."],
+      ["H-hey—watch the cyber-visor! …Tch, fine, five seconds only.", "お、おい…バイザーに当たるだろ！…ちっ、五秒だけだからな。", "Hey, watch the cyber-visor! Fine, five seconds only.", ['default', 'casual', 'beach']],
       ["Wha—trying to mess up my wolf-cut?! …You got nerve, partner. ✦", "なっ…ウルフカットが崩れるだろ！？…まったく、度胸のある奴だ。", "Trying to mess up my wolf-cut?! You got nerve, partner."],
       ["My aura spiked gold for a second there—d-do not read into it! ⚡", "今オーラが金色に跳ねたって？べ、別に深い意味なんかねえよ！", "My aura spiked gold for a second there, do not read into it!"],
       ["Hmph… lucky for you I actually trust your hands. Keep it chill. ◈", "ふん…アンタの手だから許してるんだ。調子に乗るんじゃないぞ。", "Lucky for you I actually trust your hands. Keep it chill."],
-      ["Static shock?! N-no, that was just my jacket circuits warming up…", "静電気か！？い、いや違う、ジャケットの回路が少し熱を持っただけだ…！", "Static shock?! No, that was just my jacket circuits warming up!"],
+      ["Static shock?! N-no, that was just my jacket circuits warming up…", "静電気か！？い、いや違う、ジャケットの回路が少し熱を持っただけだ…！", "Static shock?! No, that was just my jacket circuits warming up!", ['default', 'casual', 'beach']],
       ["…Okay, alright, that actually resets stress levels pretty well. ✦", "…ま、悪くないな。意外とノイズキャンセリング効果があるらしい。", "Okay, alright, that actually resets stress levels pretty well."],
       ["Tell anyone the phantom netrunner let you headpat her and you are muted.", "アタシが頭を撫でさせたなんて外でバラしたら、即ミュートだからな。", "Tell anyone the phantom netrunner let you headpat her and you are muted."],
     ],
     settings: [
       ["Tweaking your rig config? Clean ergonomics equal faster clears. ◈", "リグのコンフィグ調整か？環境を詰めるのは高速クリアの基本だな。", "Tweaking your rig config? Clean ergonomics equal faster clears."],
       ["Calibrating audio and HUD overlays—dial it to razor precision. ⚡", "オーディオと表示レイヤーの較正だな…カミソリ並みに合わせろ。", "Calibrating audio and display overlays, dial it to razor precision."],
-      ["Everything in my visor looks crisp—set your preferences how you roll.", "バイザーの表示はクリアだ。アンタが一番走りやすい設定にしな。", "Everything in my visor looks crisp, set your preferences how you roll."],
+      ["Everything in my visor looks crisp—set your preferences how you roll.", "バイザーの表示はクリアだ。アンタが一番走りやすい設定にしな。", "Everything in my visor looks crisp, set your preferences how you roll.", ['default', 'casual', 'beach']],
       ["Checking system parameters? Keep my channel unmuted, partner. ✦", "システムパラメータの確認か？アタシの通信回線は開けとけよ、相棒。", "Checking system parameters? Keep my channel unmuted, partner."],
       ["Optimizing frame pacing and sound mix… pro move.", "フレームとサウンドの最適化か…玄人好みの調整じゃないか。", "Optimizing frame pacing and sound mix, pro move."],
       ["Config saved cleanly to local storage. Ready to dive back in?", "コンフィグ保存完了だ。いつでもグリッドへ再突入できるぞ。", "Config saved cleanly to local storage. Ready to dive back in?"],
@@ -231,7 +231,7 @@
       ["5x SURGE online. Signal aura expanding around the board. ⚡", "ファイブコンボ、サージ起動。シグナルオーラが盤面に広がったぞ。", "Five combo surge online. Signal aura expanding around the board."],
       ["Five clean splices! Bandwidth opening up nicely. ◈", "五連続クリーン接続だ！いい具合に帯域が開いてきたな。", "Five clean splices! Bandwidth opening up nicely."],
       ["SURGE protocol active—keep feeding packets into the stream!", "サージプロトコル稼働…このままストリームへパケットを流し込め！", "Surge protocol active, keep feeding packets into the stream!"],
-      ["5x Combo! Visor readout climbing into the emerald zone. ✦", "ファイブコンボ！バイザーの数値がエメラルド域へ乗ったぞ。", "Five combo! Visor readout climbing into the emerald zone."],
+      ["5x Combo! Visor readout climbing into the emerald zone. ✦", "ファイブコンボ！バイザーの数値がエメラルド域へ乗ったぞ。", "Five combo! Visor readout climbing into the emerald zone.", ['default', 'casual', 'beach']],
       ["Smooth five-hit sequence. You found the rhythm seam.", "滑らかな五連撃だ…完全に盤面の継ぎ目を見切ったな。", "Smooth five-hit sequence. You found the rhythm seam."],
       ["Voltage rising at 5x—push the clock speed higher! ⚡", "ファイブコンボで電圧上昇中だ…さらにクロックを上げていけ！", "Voltage rising at five combo, push the clock speed higher!"],
     ],
@@ -239,13 +239,13 @@
       ["10x BOOST!! Overclocking signal aura to stage two! ⚡", "テンコンボ、ブースト！！シグナルオーラを第二段階へ引き上げるぞ！", "Ten combo boost! Overclocking signal aura to stage two!"],
       ["Ten straight exploits! Firewall cannot keep pace with you! 🔥", "十連続エクスプロイト！ファイアウォールの反応が追いついてないぞ！", "Ten straight exploits! Firewall cannot keep pace with you!"],
       ["BOOST engaged—your input stream is razor-clean! ◈", "ブースト接続完了…アンタの入力ストリーム、恐ろしく冴えてるな！", "Boost engaged, your input stream is razor-clean!"],
-      ["10x Combo! Emerald circuits on my jacket are flaring bright! ✦", "テンコンボ達成！ジャケットのエメラルド回路が眩しく発光してるぜ！", "Ten combo! Emerald circuits on my jacket are flaring bright!"],
+      ["10x Combo! Emerald circuits on my jacket are flaring bright! ✦", "テンコンボ達成！ジャケットのエメラルド回路が眩しく発光してるぜ！", "Ten combo! Emerald circuits on my jacket are flaring bright!", ['default', 'casual', 'beach']],
       ["Double-digit streak—pure phantom velocity! Keep riding it!", "二桁ストリーク突入…まさにファントムの速度だ、乗りこなせ！", "Double-digit streak, pure phantom velocity! Keep riding it!"],
       ["Ten nodes cracked back-to-back! Nobody stops this momentum! ⚡", "十ノード連続突破！このモメンタムはもう誰にも止められないぞ！", "Ten nodes cracked back-to-back! Nobody stops this momentum!"],
     ],
     chain20: [
       ["20x BLITZ!! Full phantom overclock—the whole grid is bending to you!! ⚡", "トゥエンティコンボ、ブリッツ！！フルオーバークロック、盤面が屈服してるぞ！！", "Twenty combo blitz! Full phantom overclock, the whole grid is bending to you!"],
-      ["TWENTY COMBO!! My visor telemetry just hit golden peak aura!! 🔥", "にじゅっコンボ！！バイザーの計測値が黄金のピークオーラを叩き出した！！", "Twenty combo! My visor telemetry just hit golden peak aura!"],
+      ["TWENTY COMBO!! My visor telemetry just hit golden peak aura!! 🔥", "にじゅっコンボ！！バイザーの計測値が黄金のピークオーラを叩き出した！！", "Twenty combo! My visor telemetry just hit golden peak aura!", ['default', 'casual', 'beach']],
       ["BLITZ VELOCITY!! Twenty zero-latency strikes in a row—unreal!! ◈", "ブリッツ速度到達！！遅延ゼロの二十連撃だ、人間業じゃないぞ！！", "Blitz velocity! Twenty zero-latency strikes in a row, unreal!"],
       ["20x streak! Every security layer is disintegrating on contact! ★", "にじゅう連続！触れた端からセキュリティ層が蒸発していくじゃないか！", "Twenty streak! Every security layer is disintegrating on contact!"],
       ["Insane 20x throughput!! You are rewriting the whole system live! ✦", "凄まじいスループットだ！！リアルタイムでシステムを書き換えてるぞ！", "Insane twenty throughput! You are rewriting the whole system live!"],
@@ -253,7 +253,7 @@
     ],
     chain30: [
       ["30x APEX!! GOD-TIER AURA UNLEASHED—YOU OWN THE ENTIRE NETWORK!! ⚡", "サーティコンボ、エイペックス！！神域のオーラ解放、全ネットワーク制圧だ！！", "Thirty combo apex! God-tier aura unleashed, you own the entire network!"],
-      ["APEX SINGULARITY!! Thirty combos—my visor cannot even cap this reading!! 🔥", "エイペックス特異点突破！！さんじゅっコンボ、バイザーの計測上限を振り切ったぞ！！", "Apex singularity! Thirty combos, my visor cannot even cap this reading!"],
+      ["APEX SINGULARITY!! Thirty combos—my visor cannot even cap this reading!! 🔥", "エイペックス特異点突破！！さんじゅっコンボ、バイザーの計測上限を振り切ったぞ！！", "Apex singularity! Thirty combos, my visor cannot even cap this reading!", ['default', 'casual', 'beach']],
       ["30+ STREAK!! Emerald and gold lightning everywhere—pure legend!! ★", "サーティオーバー！！エメラルドと黄金の閃光が走ってる、生ける伝説だ！！", "Thirty plus streak! Emerald and gold lightning everywhere, pure legend!"],
       ["UNTOUCHABLE APEX!! Zero resistance left across the Prism core!! ◈", "アンタッチャブル・エイペックス！！プリズムコアに抵抗できる壁はもうゼロだ！！", "Untouchable apex! Zero resistance left across the Prism core!"],
       ["THIRTY COMBO!! Heh—even I am getting chills standing in your aura!! ⚡", "さんじゅう連続！！ふっ、隣にいるアタシまで背筋が痺れるほどのオーラだ！！", "Thirty combo! Even I am getting chills standing in your aura!"],
@@ -286,7 +286,7 @@
     ],
     fastPlay: [
       ["Sub-second inputs?! Your hands are running on fiber-optic reflexes! ⚡", "コンマ秒の入力速度か！？アンタの神経、光ファイバーでできてるのか！", "Sub-second inputs?! Your hands are running on fiber-optic reflexes!"],
-      ["Blistering APM—even my HUD tracker is leaving afterimages! 🔥", "凄まじい入力速度だ…バイザーのトラッカーに残像が出てるぞ！", "Blistering speed, even my display tracker is leaving afterimages!"],
+      ["Blistering APM—even my HUD tracker is leaving afterimages! 🔥", "凄まじい入力速度だ…バイザーのトラッカーに残像が出てるぞ！", "Blistering speed, even my display tracker is leaving afterimages!", ['default', 'casual', 'beach']],
       ["Zero think-time lag! You already solved this branch in advance! ◈", "思考ラグゼロか！数手前からこの分岐を完全に読み切ってたな！", "Zero think-time lag! You already solved this branch in advance!"],
       ["Heh, pure speedrunner aura—slicing cards faster than the clock ticks! ✦", "ふっ、完璧なスピードランナーのオーラだ…時計より速く捌いてるぜ！", "Pure speedrunner aura, slicing cards faster than the clock ticks!"],
       ["Overclocked fingers!! Keep firing while the seam is wide open! ⚡", "指先までオーバークロックしてるな！！隙間が開いてるうちに撃ち抜け！", "Overclocked fingers! Keep firing while the seam is wide open!"],
@@ -314,7 +314,7 @@
       ["Midpoint checksum green! Downhill cascade from here, partner. ✦", "中間チェックサムはオールグリーン！ここからは一気に下り坂だぞ。", "Midpoint checksum green! Downhill cascade from here, partner."],
       ["Fifty percent uploaded—firewall integrity is cracking fast!", "アップロード五十パーセント到達…敵の防御壁が音を立てて崩れてるぞ！", "Fifty percent uploaded, firewall integrity is cracking fast!"],
       ["Twenty-six locked, twenty-six left in the wild. Finish the trace. ⚡", "二十六枚ロック完了、残るは同数だ。最後までトレースを走り抜け。", "Twenty-six locked, twenty-six left in the wild. Finish the trace."],
-      ["Solid midpoint split—my visor predicts a clean full clear! ★", "理想的な折り返しタイムだ…バイザーの予測もフルクリア濃厚だぜ！", "Solid midpoint split, my visor predicts a clean full clear!"],
+      ["Solid midpoint split—my visor predicts a clean full clear! ★", "理想的な折り返しタイムだ…バイザーの予測もフルクリア濃厚だぜ！", "Solid midpoint split, my visor predicts a clean full clear!", ['default', 'casual', 'beach']],
     ],
     almostWon: [
       ["44+ nodes banked—root access is inches away, breach it!! ⚡", "四十四ノード以上を格納完了…ルート奪取まであと数ミリだ、撃ち抜け！！", "Forty-four plus nodes banked, root access is inches away, breach it!"],
@@ -327,7 +327,7 @@
     musicChange: [
       ["Swapping synth frequency—nice, this bassline hits clean. ♪", "シンセの周波数を切り替えたか…いいじゃないか、ベースが効いてる。", "Swapping synth frequency, nice, this bassline hits clean."],
       ["New netrun soundtrack loaded! Fits my emerald aura like a glove. ⚡", "新しいネットラン用トラックだな！アタシのオーラに抜群に馴染むぜ。", "New netrun soundtrack loaded! Fits my emerald aura like a glove."],
-      ["Crisp BPM shift—syncing visor telemetry to the new beat. ◈", "キレのいいテンポ変更だ…バイザーの波形も新しいビートに同期したぞ。", "Crisp tempo shift, syncing visor telemetry to the new beat."],
+      ["Crisp BPM shift—syncing visor telemetry to the new beat. ◈", "キレのいいテンポ変更だ…バイザーの波形も新しいビートに同期したぞ。", "Crisp tempo shift, syncing visor telemetry to the new beat.", ['default', 'casual', 'beach']],
       ["Good ear, partner. Coding and card-sharking need killer audio. ✦", "いい耳をしてるな、相棒。鮮やかなハックには極上の音が欠かせない。", "Good ear, partner. Hacking and card-sharking need killer audio."],
       ["Fresh carrier wave locked in—let the rhythm drive your hands.", "新しい搬送波をロックオン完了…このビートに指先を乗せていけ。", "Fresh carrier wave locked in, let the rhythm drive your hands."],
       ["Sleek track choice! Static cleared, focus sharpened. ♪", "渋い選曲じゃないか！ノイズが消えて集中力が一段研ぎ澄まされたぞ。", "Sleek track choice! Static cleared, focus sharpened."],
@@ -337,15 +337,15 @@
       ["Switched the HUD skin? Clean contrast, zero eye strain. ⚡", "スキンを切り替えたか？コントラストが明快で視認性バツグンだな。", "Switched the display skin? Clean contrast, zero eye strain."],
       ["Fresh environment render—same unstoppable aura from us. ✦", "環境のレンダリングが変わっても、アタシたちの無敵のオーラは不変だ。", "Fresh environment render, same unstoppable aura from us."],
       ["Slick aesthetic upgrade. You definitely know how to style a rig.", "スタイリッシュな外装変更じゃないか。リグの魅せ方を心得てるな。", "Slick aesthetic upgrade. You definitely know how to style a rig."],
-      ["Recalibrated visor optics for the new lighting—crystal sharp! ◈", "新しい照明に合わせてバイザー光学系を再調整した…視界良好だ！", "Recalibrated visor optics for the new lighting, crystal sharp!"],
+      ["Recalibrated visor optics for the new lighting—crystal sharp! ◈", "新しい照明に合わせてバイザー光学系を再調整した…視界良好だ！", "Recalibrated visor optics for the new lighting, crystal sharp!", ['default', 'casual', 'beach']],
       ["New grid atmosphere locked in. Now let us dominate the cards. ⚡", "新しいグリッド空間をロック完了。さあ、盤面を支配しに戻るぞ。", "New grid atmosphere locked in. Now let us dominate the cards."],
     ],
     touchHead: [
-      ["H-hey, watch the cyber-visor—okay fine, one headpat, rookie.", "お、おい、サイバーバイザーに気をつけろ…ちっ、一回だけだぞ、ルーキー。", "Hey, watch the cyber-visor, okay fine, one headpat, rookie."],
+      ["H-hey, watch the cyber-visor—okay fine, one headpat, rookie.", "お、おい、サイバーバイザーに気をつけろ…ちっ、一回だけだぞ、ルーキー。", "Hey, watch the cyber-visor, okay fine, one headpat, rookie.", ['default', 'casual', 'beach']],
       ["Patting the Aura Netrunner on the head? Bold privilege escalation… ◈", "ファントムランナーの頭を撫でるとはな…ずいぶん大胆な権限昇格だ。", "Patting the Aura Netrunner on the head? Bold privilege escalation."],
       ["Tch… careful with the emerald streaks, I actually styled this wolf-cut. ⚡", "ちっ…エメラルドのメッシュが乱れるだろ、ウルフカット整えてきたんだぞ。", "Careful with the emerald streaks, I actually styled this wolf-cut."],
       ["…Huh. Did not expect your hand to calm down my neural static like that. ✦", "…ふぅん、アンタの手、意外とニューラルノイズを鎮める効果があるらしい。", "Did not expect your hand to calm down my neural static like that."],
-      ["Visor HUD just flashed an embarrassing amber blush icon—ignore that!", "バイザーに妙な照れアイコンが出たがバグだ、今すぐ忘れろ！", "Visor display just flashed an amber icon, ignore that!"],
+      ["Visor HUD just flashed an embarrassing amber blush icon—ignore that!", "バイザーに妙な照れアイコンが出たがバグだ、今すぐ忘れろ！", "Visor display just flashed an amber icon, ignore that!", ['default', 'casual', 'beach']],
       ["Alright, alright, root headpat access granted for three more seconds. ◈", "はいはい、あと三秒だけルート権限でのヘッドパットを許可してやるよ。", "Alright, root headpat access granted for three more seconds."],
       ["Mess up my silver hair any more and you are running extra combos! ⚡", "これ以上銀髪をくしゃくしゃにしたら、追加で特大コンボ稼いでもらうぞ！", "Mess up my silver hair any more and you are running extra combos!"],
     ],
@@ -359,27 +359,27 @@
       ["Fine, boop logged to session cache. Now eyes back on the grid! ⚡", "よし、今のツンはキャッシュに記録した。さあグリッドへ視線を戻せ！", "Boop logged to session cache. Now eyes back on the grid!"],
     ],
     touchHands: [
-      ["Clean dap, partner! *clack* Fingerless gloves synced—let us own this run! ⚡", "いいグータッチだ相棒！グローブ同期完了、このラン完全に頂くぞ！", "Clean dap, partner! Gloves synced, let us own this run!"],
+      ["Clean dap, partner! *clack* Fingerless gloves synced—let us own this run! ⚡", "いいグータッチだ相棒！グローブ同期完了、このラン完全に頂くぞ！", "Clean dap, partner! Gloves synced, let us own this run!", ['default', 'casual']],
       ["Data-link handshake verified. Stay inside my emerald aura and strike fast! ◈", "データリンクの握手を確認。エメラルドのオーラの中で最速を叩き出せ！", "Data-link handshake verified. Stay inside my emerald aura and strike fast!"],
       ["High-five? Heck yeah—*snap*—zero latency between us! ✦", "ハイタッチか？上等だ、パチンッ！アタシたちの間にラグはゼロだな！", "High-five? Zero latency between us!"],
-      ["Heh, grabbing my gloved hand? Good grip—steady operators win big. ★", "ふっ、グローブ越しに手を握るか…いい握力だ、肝が据わってるぜ。", "Grabbing my gloved hand? Good grip, steady operators win big."],
+      ["Heh, grabbing my gloved hand? Good grip—steady operators win big. ★", "ふっ、グローブ越しに手を握るか…いい握力だ、肝が据わってるぜ。", "Grabbing my gloved hand? Good grip, steady operators win big.", ['default', 'casual']],
       ["Fist-bump accepted. Consider yourself whitelisted on my private network. ⚡", "フィストバンプ承認だ。アンタをアタシの専用網にホワイトリスト登録しとくよ。", "Fist-bump accepted. Consider yourself whitelisted on my network."],
       ["Signal transfer 100% through our palms—feel that voltage surge? ◈", "掌経由でシグナル百パーセント転送…電圧が跳ね上がるのを感じるだろ？", "Signal transfer one hundred percent through our palms, feel that surge?"],
       ["Solid link, runner. Together there is no encryption we cannot crack! ✦", "頼もしいリンクだ、ランナー。二人ならどんな盤面の暗号も砕けるぜ！", "Solid link, runner. Together there is no encryption we cannot crack!"],
     ],
     touchTorso: [
       ["Trying to bypass my firewall directly? Bold move, partner… ⚡", "ファイアウォールを正面突破しようってのか？ずいぶん大胆な手だな、相棒…", "Trying to bypass my firewall directly? Bold move, partner."],
-      ["W-whoa—watch the loosened tie and circuit trim! Voltage spikes there! ◈", "お、おいっ…緩めたネクタイと回路トリムに触るな、電圧が跳ね上がるだろ！", "Whoa, watch the loosened tie and circuit trim! Voltage spikes there!"],
+      ["W-whoa—watch the loosened tie and circuit trim! Voltage spikes there! ◈", "お、おいっ…緩めたネクタイと回路トリムに触るな、電圧が跳ね上がるだろ！", "Whoa, watch the loosened tie and circuit trim! Voltage spikes there!", ['default']],
       ["Direct ping to central core?! Tch… even my pulse jumped a beat! ✦", "コア直撃のピングかよ！？ちっ…さすがに今のは心拍が一拍跳ねたぞ！", "Direct ping to central core?! Even my pulse jumped a beat!"],
-      ["Hey, my techwear jacket has live emerald conduits—careful where you poke! ⚡", "おい、このジャケットには生きたエメラルド回路が走ってるんだ、気をつけろ！", "Hey, my techwear jacket has live emerald conduits, careful where you poke!"],
+      ["Hey, my techwear jacket has live emerald conduits—careful where you poke! ⚡", "おい、このジャケットには生きたエメラルド回路が走ってるんだ、気をつけろ！", "Hey, my techwear jacket has live emerald conduits, careful where you poke!", ['default', 'casual', 'beach']],
       ["…You got serious nerve clicking right over a netrunner’s heart, rookie.", "…ネットランナーの胸元をピンポイントで狙うとは、大した度胸だよルーキー。", "You got serious nerve clicking right over a netrunner heart, rookie."],
       ["Security alert triggered—my ears actually turned warm for a split second! ◈", "セキュリティ警報作動だ…一瞬耳まで熱くなったじゃないか、まったく！", "Security alert triggered, my ears actually turned warm for a second!"],
       ["Hands back on the mouse, slick—save the fearless exploits for the cards! ★", "手元をマウスに戻しな…その大胆不敵なハックはカードの上で魅せてくれ！", "Hands back on the mouse, save the fearless exploits for the cards!"],
     ],
     touchLegs: [
-      ["Whoa, eyes on the HUD, rookie—these boots aren't clickable. ⚡", "おいおい、視線はディスプレイだルーキー…ブーツはクリック対象外だぞ。", "Whoa, eyes on the display, rookie, these boots are not clickable."],
-      ["H-hey!! Low-sector scan blocked! Keep your cursor above my skirt hem! ◈", "こ、こらっ！！下部セクターへのスキャンはブロックだ！裾より上に戻せ！", "Hey! Low-sector scan blocked! Keep your cursor above my skirt hem!"],
-      ["Checking out the cyber thigh-highs? Admire the aura, not the legwear! ✦", "サイバーニーソの観察か？足元じゃなくてアタシのオーラと盤面を見な！", "Checking out the cyber thigh-highs? Admire the aura, not the legwear!"],
+      ["Whoa, eyes on the HUD, rookie—these boots aren't clickable. ⚡", "おいおい、視線はディスプレイだルーキー…ブーツはクリック対象外だぞ。", "Whoa, eyes on the display, rookie, these boots are not clickable.", ['christmas']],
+      ["H-hey!! Low-sector scan blocked! Keep your cursor above my skirt hem! ◈", "こ、こらっ！！下部セクターへのスキャンはブロックだ！裾より上に戻せ！", "Hey! Low-sector scan blocked! Keep your cursor above my skirt hem!", ['default', 'casual', 'christmas']],
+      ["Checking out the cyber thigh-highs? Admire the aura, not the legwear! ✦", "サイバーニーソの観察か？足元じゃなくてアタシのオーラと盤面を見な！", "Checking out the cyber thigh-highs? Admire the aura, not the legwear!", ['default']],
       ["Tch—startled me! Thought a rogue process tripped my ankles! ⚡", "ちっ、驚かせるなよ！足元に不正プロセスでも走ったかと思っただろ！", "Startled me! Thought a rogue process tripped my ankles!"],
       ["Zero loot packets down by my shoes, partner. Scroll your aim north! ★", "靴の周りにレアパケットは落ちてないぜ、相棒。照準を上へ戻しな！", "Zero loot packets down by my shoes, partner. Aim north!"],
       ["Access denied on lower perimeter—eyes back up where the action is! ◈", "下部エリアはアクセス拒否だ…勝負が動いてる上のレーンを見ろ！", "Access denied on lower perimeter, eyes back up where the action is!"],
@@ -504,6 +504,64 @@
       ["Rank counter rolled over. ⚡", "ランクカウンタが一周した。", "Rank counter rolled over."],
     ],
   });
+
+  // Lines about one outfit, said only while that skin is equipped (js/cast/cast.js merges them into the event pools).
+  const OUTFIT = {
+    casual: {
+      themeChange: [
+        ["Street Techwear online. Straps, cargo pockets, zero wasted space. ⚡", "ストリートテックウェア起動。ストラップにカーゴポケット、無駄ゼロだ。", "Street techwear online. Straps, cargo pockets, zero wasted space."],
+        ["Off-shift fit, same aura. These kicks run on pure static. ✦", "オフシフトの服でもオーラは同じだ。このスニーカーは静電気で走るんだよ。", "Off shift fit, same aura. These sneakers run on pure static."],
+      ],
+      touchTorso: [
+        ["Don't yank the jacket straps, rookie—they're load-bearing drip. ◈", "ジャケットのストラップ引っぱるなルーキー…見た目を支える重要パーツなんだよ。", "Don't yank the jacket straps, rookie, they are load bearing style."],
+      ],
+      touchHands: [
+        ["One glove, one bare hand—so I can feel the deck and still look sharp. ⚡", "グローブは片手だけ…カードの感触を確かめつつ、キマって見えるようにな。", "One glove, one bare hand, so I can feel the deck and still look sharp."],
+      ],
+      touchLegs: [
+        ["Chunky soles, max traction. Still not clickable, partner. ★", "厚底でグリップ最大。それでもクリック対象外だぞ、相棒。", "Chunky soles, max traction. Still not clickable, partner."],
+      ],
+      idle: [
+        ["Digging through my cargo pockets for a spare exploit while you think. ◈", "考えてる間、カーゴポケットで予備のエクスプロイトを探しとくよ。", "Digging through my cargo pockets for a spare exploit while you think."],
+      ],
+    },
+    beach: {
+      themeChange: [
+        ["Neon Surf loadout. Laptop's waterproof, jacket glows after dark. ⚡", "ネオンサーフ装備。ラップトップは防水、ジャケットは夜に光るぞ。", "Neon surf loadout. The laptop is waterproof, the jacket glows after dark."],
+        ["Beach netrunning: crop top, bike shorts, and a solid Wi-Fi signal. ✦", "ビーチでネットラン…クロップトップにバイクショーツ、Wi-Fiは良好だ。", "Beach netrunning. Crop top, bike shorts, and a solid wifi signal."],
+      ],
+      touchTorso: [
+        ["Hey—hands off the choker. It doubles as my signal antenna. ◈", "おい、チョーカーに触るな。信号アンテナも兼ねてるんだよ。", "Hey, hands off the choker. It doubles as my signal antenna."],
+      ],
+      touchHands: [
+        ["Careful, rookie—one bump and this laptop takes a swim. ⚡", "気をつけろルーキー…ぶつかったらラップトップが海水浴だ。", "Careful, rookie, one bump and this laptop takes a swim."],
+      ],
+      touchLegs: [
+        ["Tech sandals, sand-rated. Your cursor is not. Scroll north. ★", "テックサンダルは砂浜対応。お前のカーソルは非対応だ。上へ戻せ。", "Tech sandals, sand rated. Your cursor is not. Scroll north."],
+      ],
+      idle: [
+        ["Port-scanning the beach Wi-Fi while you plan. ◈", "お前が考えてる間、ビーチのWi-Fiにポートスキャンかけとくよ。", "Port scanning the beach wifi while you plan."],
+      ],
+    },
+    christmas: {
+      themeChange: [
+        ["Starlight Noel. Visor's offline tonight—the Santa hat runs on vibes. ✦", "スターライトノエル。今夜はバイザーオフ…サンタ帽はノリで動いてる。", "Starlight Noel. The visor is offline tonight, the Santa hat runs on vibes."],
+        ["Fur collar, star patches, combat boots. Festive, but still lethal. ⚡", "ファーの襟に星のワッペン、コンバットブーツ。お祭り仕様でも切れ味は健在だ。", "Fur collar, star patches, combat boots. Festive, but still lethal."],
+      ],
+      touchHead: [
+        ["Tch—patting the Santa hat? Fine. The snowflake badge stays crooked, though. ◈", "ちっ…サンタ帽を撫でるのか？いいさ。雪の結晶バッジは曲がったままだけどな。", "Tch, patting the Santa hat? Fine. The snowflake badge stays crooked, though."],
+      ],
+      touchTorso: [
+        ["Watch the fur collar, rookie. Static builds up fast in there. ⚡", "ファーの襟に気をつけろルーキー。そこは静電気がすぐ溜まるんだ。", "Watch the fur collar, rookie. Static builds up fast in there."],
+      ],
+      touchLegs: [
+        ["Combat boots, red laces, steel toes. Clicking them is a bad idea. ★", "赤い紐のコンバットブーツ、つま先は鋼鉄だ。クリックするのは悪手だぞ。", "Combat boots, red laces, steel toes. Clicking them is a bad idea."],
+      ],
+      idle: [
+        ["No visor tonight—reading the board with my own eyes. Feels retro. ◈", "今夜はバイザーなし…自分の目で盤面を読んでる。レトロな気分だな。", "No visor tonight, reading the board with my own eyes. Feels retro."],
+      ],
+    },
+  };
 
   (window.CastRoster = window.CastRoster || {}).kira = {
     name: 'Kira', title: 'Aura Netrunner', kind: 'girl', voice: { pitch: 0.90, rate: 1.04, slot: 5 },
@@ -671,6 +729,7 @@
       },
     },
     lines: KIRA,
+    outfitLines: OUTFIT,
     moods: {
       hello: 'smug', start: 'wink', startEasy: 'smug', welcome: 'smug',
       draw: 'normal', pick: 'thinking', place: 'normal', reveal: 'wink', clearCol: 'smug', foundation: 'happy',

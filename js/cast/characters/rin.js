@@ -402,20 +402,20 @@
     ],
     touchTorso: [
       ["W-watch where you're clicking, idiot!! ⚡", "ちょ、どこクリックしてんのよ大バカッ！！目ぇ覚ましなさいよ！！", "Watch where you are clicking, idiot!"],
-      ["KYAA—?! T-touching near my jacket zipper?! Penalty times a thousand!! 🔥", "きゃあっ！？ジャケットの胸元突っつくなんて千倍ペナルティよっ！！", "Touching near my jacket zipper?! Penalty times a thousand!"],
+      ["KYAA—?! T-touching near my jacket zipper?! Penalty times a thousand!! 🔥", "きゃあっ！？ジャケットの胸元突っつくなんて千倍ペナルティよっ！！", "Touching near my jacket zipper?! Penalty times a thousand!", ['casual', 'christmas']],
       ["M-my heart is NOT pounding because of you—it is the high BPM!! ♡", "べ、別にあんたのせいで胸が跳ねたわけじゃないわよ、曲のテンポよ！！", "My heart is not pounding because of you, it is the high tempo!"],
-      ["H-hey!! Hands off the ribbon, dummy—are you trying to fluster me?! ⚡", "こ、こらっ！！リボンに触るなバカ！あたしを動揺させる気！？", "Hey! Hands off the ribbon, dummy, are you trying to fluster me?!"],
+      ["H-hey!! Hands off the ribbon, dummy—are you trying to fluster me?! ⚡", "こ、こらっ！！リボンに触るなバカ！あたしを動揺させる気！？", "Hey! Hands off the ribbon, dummy, are you trying to fluster me?!", ['default']],
       ["Uwaa?! One more stray click like that and you owe me ten sodas!! ✦", "うわぁっ！？次そんな変なとこ触ったらジュース十本おごりだからね！！", "One more stray click like that and you owe me ten sodas!"],
       ["S-seriously?! My face just went nuclear red—look at the deck!! ♡", "も、もうっ！！顔が真っ赤になって熱いじゃない、山札見なさいよ！！", "Seriously?! My face just went bright red, look at the deck!"],
       ["B-baka!! Clicking right over my heart without warning is illegal!! ★", "ば、バカッ！！予告なしで心臓の上つつくのはルール違反よっ！！", "Dummy! Clicking right over my heart without warning is illegal!"],
     ],
     touchLegs: [
       ["H-haaah?! Look up at the cards, pervert—penalty points!! ⚡", "はぁぁあっ！？どこ見てんのよ変態っ、減点いちまん点よ！！", "Haaah?! Look up at the cards, penalty points!"],
-      ["NYAAH?! Stay away from my skirt hem or you get a rival kick!! 🔥", "にゃああっ！？スカートの裾に近づいたらライバルキック飛ぶわよ！！", "Stay away from my skirt hem or you get a rival kick!"],
-      ["W-what are you clicking down by my thigh-highs for, dummy?! ✦", "な、なにニーソのあたりクリックしてんのよ大バカ者ーっ！！", "What are you clicking down by my thigh-highs for, dummy?!"],
+      ["NYAAH?! Stay away from my skirt hem or you get a rival kick!! 🔥", "にゃああっ！？スカートの裾に近づいたらライバルキック飛ぶわよ！！", "Stay away from my skirt hem or you get a rival kick!", ['default', 'casual', 'christmas']],
+      ["W-what are you clicking down by my thigh-highs for, dummy?! ✦", "な、なにニーソのあたりクリックしてんのよ大バカ者ーっ！！", "What are you clicking down by my thigh-highs for, dummy?!", ['default', 'casual', 'christmas']],
       ["Eyes UP!! The foundations are at the top of the screen, genius!! ★", "目線は上っ！！組札は画面の一番上にあるんでしょ、しっかりしなさい！", "Eyes up! The foundations are at the top of the screen, genius!"],
       ["Eek—you startled the heck out of me!! Play fair, seriously! ⚡", "ひゃっ…びっくりして飛び上がったじゃない！！正々堂々勝負しなさいよ！", "Eek, you startled the heck out of me! Play fair, seriously!"],
-      ["I swear, if you are admiring my sneakers instead of combos—hmph!! ♪", "まったく、コンボじゃなくて靴ばっかり見てたら承知しないわよっ！", "If you are looking at my sneakers instead of combos, hmph!"],
+      ["I swear, if you are admiring my sneakers instead of combos—hmph!! ♪", "まったく、コンボじゃなくて靴ばっかり見てたら承知しないわよっ！", "If you are looking at my sneakers instead of combos, hmph!", ['casual']],
       ["Z-zero points for cursor aim!! Bring it back above the table!! ♡", "カーソルの狙いがゼロ点よっ！！ほら、テーブルの上に戻しなさい！", "Zero points for cursor aim! Bring it back above the table!"],
     ],
   };
@@ -537,6 +537,64 @@
       ["Even I forget that trick sometimes. Sometimes!", "私でもたまにその技忘れるのよ。たまにね！", "Even I forget that trick sometimes. Sometimes!"],
     ],
   });
+
+  // Lines about one outfit, said only while that skin is equipped (js/cast/cast.js merges them into the event pools).
+  const OUTFIT = {
+    casual: {
+      themeChange: [
+        ["Arcade Varsity! This GAME OVER tee is for YOU, not me! ⚡", "アーケード・バーシティよ！このゲームオーバーTシャツはあんた宛てだからね！", "Arcade varsity! This game over shirt is for you, not me!"],
+        ["H-hey, don't stare! The varsity jacket just looks cool, okay?! ♡", "じ、じろじろ見ないでよ！スタジャンがカッコいいだけなんだから！", "Hey, don't stare! The varsity jacket just looks cool, okay?!"],
+      ],
+      touchTorso: [
+        ["Poking my GAME OVER shirt?! Read it, dummy—that's YOUR fate! 🔥", "ゲームオーバーのTシャツつつくなんて…読みなさいよ、あんたの運命よ！", "Poking my game over shirt?! Read it, dummy, that is your fate!"],
+      ],
+      touchHands: [
+        ["Hmph, grabbing my jacket cuff? …Fine, two seconds, then play! ✦", "ふんっ、ジャケットの袖口つかむなんて…二秒だけよ、そしたらプレイ！", "Hmph, grabbing my jacket cuff? Fine, two seconds, then play!"],
+      ],
+      touchLegs: [
+        ["Hands off the skirt chain! It's for style, not a leash, baka!! ⚡", "スカートのチェーンに触んないで！おしゃれ用よ、リードじゃないのバカ！！", "Hands off the skirt chain! It is for style, not a leash, dummy!"],
+      ],
+      idle: [
+        ["My skirt chain's jingling… hurry up already! ♪", "スカートのチェーンがチャラチャラ鳴ってるわよ…早くしなさいよね！", "My skirt chain is jingling, hurry up already!"],
+      ],
+    },
+    beach: {
+      themeChange: [
+        ["Volleyball Ace on court! Visor on, spike incoming! 🔥", "バレーボールエース参上！サンバイザー装着、スパイクいくわよ！", "Volleyball ace on court! Visor on, spike incoming!"],
+        ["W-what?! It's a sports swimsuit, built for speed—not for you! ♡", "な、なによ！？これは競技用の水着なの、あんたのためじゃないわよ！", "What?! It is a sports swimsuit, built for speed, not for you!"],
+      ],
+      touchHead: [
+        ["Don't knock my visor crooked! I need it to track the ball! ⚡", "サンバイザーずらさないで！ボール追うのに必要なんだから！", "Don't knock my visor crooked! I need it to track the ball!"],
+      ],
+      touchTorso: [
+        ["Nyah?! Hands off the swimsuit—that's a foul, ref!! 🔥", "にゃっ！？水着に触るなんて反則よ、審判ーっ！！", "Nyah?! Hands off the swimsuit, that is a foul, ref!"],
+      ],
+      touchLegs: [
+        ["Barefoot on hot sand AND you poke me?! Double penalty!! ⚡", "熱い砂の上で裸足なのに、つつくなんて！？ダブルペナルティよ！！", "Barefoot on hot sand and you poke me?! Double penalty!"],
+      ],
+      idle: [
+        ["Fixing my visor… ugh, even the ball's waiting on you! ♪", "サンバイザー直してる間に…ボールまであんた待ちよ！", "Fixing my visor, ugh, even the ball is waiting on you!"],
+      ],
+    },
+    christmas: {
+      themeChange: [
+        ["Jingle Dash! Reindeer hoodie, bells ringing—catch me if you can! ⚡", "ジングルダッシュ！トナカイパーカーでベル全開、追いつけるもんなら追いつきなさい！", "Jingle dash! Reindeer hoodie, bells ringing, catch me if you can!"],
+        ["The antlers are NOT cute! …Okay, maybe a little. ♡", "このツノは可愛くないわよ！…ちょ、ちょっとだけなら可愛いかも。", "The antlers are not cute! Okay, maybe a little."],
+      ],
+      touchHead: [
+        ["Hey! The ears are mine, the antlers are the hoodie's—pat the right one! 🐾", "ちょっと！耳はあたしの、ツノはパーカーの！撫でるなら間違えないでよ！", "Hey! The ears are mine, the antlers are the hoodie's, pat the right one!"],
+      ],
+      touchTorso: [
+        ["Jingle!! You rang my hoodie bells, dummy—now everyone knows! 🔥", "ジングル！！パーカーの鈴鳴らしたわね、バカ…みんなにバレたじゃない！", "Jingle! You rang my hoodie bells, dummy, now everyone knows!"],
+      ],
+      touchLegs: [
+        ["Candy-stripe stockings and fur boots are NOT a target! ⚡", "キャンディ柄のニーソもファーブーツも標的じゃないわよ！", "Candy stripe stockings and fur boots are not a target!"],
+      ],
+      idle: [
+        ["Hands in my fleece pockets… it's cold, hurry and move! ♪", "フリースのポケットに手入れてるけど…寒いんだから早く動かしなさいよ！", "Hands in my fleece pockets, it is cold, hurry and move!"],
+      ],
+    },
+  };
 
   (window.CastRoster = window.CastRoster || {}).rin = {
     name: 'Rin', title: 'Rival Cyber Ace', kind: 'girl', voice: { pitch: 1.08, rate: 1.0, slot: 2 },
@@ -704,6 +762,7 @@
       },
     },
     lines: RIN,
+    outfitLines: OUTFIT,
     moods: {
       pet: 'oops', place: 'wink', foundation: 'oops', combo: 'oops', start: 'wink', hello: 'wink',
       invalid: 'special', idle: 'special', undoBlocked: 'special', hintNone: 'special', clearCol: 'happy', win: 'cheer',

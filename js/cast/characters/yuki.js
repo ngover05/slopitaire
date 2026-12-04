@@ -239,7 +239,7 @@
       ['…!', '…っ！', 'Oh!'],
       ["…That's… not unpleasant.", '…悪くない。', "That's not unpleasant."],
       ['…Tactile input detected?! My cooling fan just spun up… ♡', '…接触入力検知！？冷却ファンが回ってしまうわ…', 'Tactile input detected! My cooling fan just spun up.'],
-      ['Careful… my star hairclips are precision sensors.', '気をつけて…星のヘアピンは精密センサーなの。', 'Careful, my star hairclips are precision sensors.'],
+      ['Careful… my star hairclips are precision sensors.', '気をつけて…星のヘアピンは精密センサーなの。', 'Careful, my star hairclips are precision sensors.', ['default', 'casual', 'beach']],
       ['…Why are you petting your tactical AI? …Continue.', '…なぜ戦術エーアイを撫でるの？…やめないでいいけれど。', 'Why are you petting your tactical A I? Continue.'],
       ['Core temperature rising +2.4 degrees… illogical. ♡', 'コア温度上昇…非論理的な反応が出ているわ。', 'Core temperature rising. Illogical.'],
       ['…Mm. Affection subroutines were not in my manual.', '…ん。こういう反応、マニュアルには載っていなかったわ。', 'Mm. Affection subroutines were not in my manual.'],
@@ -402,16 +402,16 @@
     ],
     touchTorso: [
       ["...?! My pulse sensor just spiked—please mind where you click!", "…っ！？心拍センサーが急上昇しました…クリック位置に注意してください！", "My pulse sensor just spiked, please mind where you click!"],
-      ["Unauthorized contact near central core ribbon! System flustered...! ⚡", "胸部リボン付近への未承認アクセスです！システムに動揺が発生…！", "Unauthorized contact near central ribbon! System flustered!"],
+      ["Unauthorized contact near central core ribbon! System flustered...! ⚡", "胸部リボン付近への未承認アクセスです！システムに動揺が発生…！", "Unauthorized contact near central ribbon! System flustered!", ['default', 'christmas']],
       ["W-warning: heart-rate telemetry jumping off the chart... compose yourself!", "け、警告…心拍テレメトリが計測枠を超えています…落ち着いてください！", "Warning, heart-rate telemetry jumping off the chart, compose yourself!"],
-      ["...Adjusting my uniform tie? State your intent beforehand next time. ♡", "…ネクタイの乱れを直すつもりでしたか？次は事前に申告してください。", "Adjusting my uniform tie? State your intent beforehand next time."],
+      ["...Adjusting my uniform tie? State your intent beforehand next time. ♡", "…ネクタイの乱れを直すつもりでしたか？次は事前に申告してください。", "Adjusting my uniform tie? State your intent beforehand next time.", ['default']],
       ["Internal cooling fans spinning at peak RPM... that startled me! ◈", "内部冷却ファンがフル回転しています…いまのは不意打ちすぎます。", "Internal cooling fans spinning fast, that startled me!"],
       ["...Even an AI tactical unit experiences cardiac acceleration from that.", "…戦術ユニットであっても、そのような接触では鼓動が跳ね上がります。", "Even a tactical unit experiences heart acceleration from that."],
       ["Misclick probability: 3.2%. Teasing probability: 96.8%... honestly! ✨", "誤クリック確率三・二パーセント、からかい確率九十六・八…まったくもう。", "Teasing probability ninety-six point eight percent, honestly!"],
     ],
     touchLegs: [
       ["Low-angle input rejected. Eyes on the tableau.", "ローアングル入力は却下します。視線を盤面へ戻してください。", "Low-angle input rejected. Eyes on the tableau."],
-      ["...?! Boundary violation near skirt hem—redirecting cursor priority!", "…っ！？スカート裾付近への境界違反を検知…カーソル優先度を修正します！", "Boundary violation near skirt hem, redirecting cursor priority!"],
+      ["...?! Boundary violation near skirt hem—redirecting cursor priority!", "…っ！？スカート裾付近への境界違反を検知…カーソル優先度を修正します！", "Boundary violation near skirt hem, redirecting cursor priority!", ['default', 'casual', 'christmas']],
       ["Tactical reprimand issued. There are zero playing cards down here. ◈", "戦術的注意を発令します。足元にカードは一枚も落ちていませんよ。", "Tactical reprimand issued. There are zero playing cards down here."],
       ["...Startle reflex triggered. Please keep inputs above the horizon line!", "…驚愕反射が作動しました。入力は水平ラインより上でお願いします！", "Startle reflex triggered. Please keep inputs above the horizon line!"],
       ["Inspecting footwear mid-match reduces clear efficiency by 18%.", "対局中の足元確認はクリア効率を十八パーセント低下させます。上を見て。", "Inspecting footwear mid-match reduces clear efficiency. Look up."],
@@ -537,6 +537,64 @@
       ["Thirteen wraps to one. Correct.", "十三が一に戻る。正解よ。", "Thirteen wraps to one. Correct."],
     ],
   });
+
+  // Lines about one outfit, said only while that skin is equipped (js/cast/cast.js merges them into the event pools).
+  const OUTFIT = {
+    casual: {
+      themeChange: [
+        ["…Stargazer knit equipped. Thermal comfort: optimal. ◈", "…スターゲイザーニット装備完了。保温性は最適よ。", "Stargazer knit equipped. Thermal comfort, optimal."],
+        ["Off-duty configuration. …Does the sweater suit me?", "非番モードの装いよ。…このセーター、似合っているかしら？", "Off duty configuration. Does the sweater suit me?"],
+      ],
+      touchTorso: [
+        ["…The cable knit is soft. That does not authorize continued contact. ♡", "…ケーブル編みは柔らかいけれど、触り続ける許可は出していません。", "The cable knit is soft. That does not authorize continued contact."],
+      ],
+      touchHands: [
+        ["Sleeves exceed hand length by 4 cm. …Holding my hand through them is acceptable.", "袖が手より四センチ長いの。…袖越しに手を握るのは、許可します。", "Sleeves exceed hand length by four centimeters. Holding my hand through them is acceptable."],
+      ],
+      touchLegs: [
+        ["Sneaker laces: secure. Skirt belt: secure. Your cursor: misaligned. ⚡", "スニーカーの紐、固定済み。スカートのベルトも固定済み。あなたのカーソルは位置ずれ。", "Sneaker laces secure. Skirt belt secure. Your cursor, misaligned."],
+      ],
+      idle: [
+        ["…Counting the stars stitched on my sweater while you compute.", "…あなたが計算している間、セーターの星の刺繍を数えているわ。", "Counting the stars stitched on my sweater while you compute."],
+      ],
+    },
+    beach: {
+      themeChange: [
+        ["Tidal Recon loadout active. Sunglasses stowed, tablet online. ◈", "タイダルリーコン装備。サングラス収納、タブレット起動。", "Tidal recon loadout active. Sunglasses stowed, tablet online."],
+        ["…Swimwear is merely a mission parameter. Stop staring.", "…水着は任務上のパラメータにすぎないわ。じっと見ないで。", "Swimwear is merely a mission parameter. Stop staring."],
+      ],
+      touchHead: [
+        ["Careful. The sunglasses on my head are calibrated for glare. ⚡", "注意して。頭のサングラスは反射光用に調整済みなの。", "Careful. The sunglasses on my head are calibrated for glare."],
+      ],
+      touchTorso: [
+        ["…The overshirt is UV protection, not an invitation. ♡", "…このシャツは紫外線対策よ。触っていい合図ではありません。", "The overshirt is UV protection, not an invitation."],
+      ],
+      touchLegs: [
+        ["Flip-flops register poor traction. Do not make me trip. ◈", "ビーチサンダルはグリップ性能が低いの。転ばせないで。", "Flip flops register poor traction. Do not make me trip."],
+      ],
+      idle: [
+        ["…Logging tide data on my tablet. Take your time.", "…タブレットで潮位データを記録中。ゆっくり考えて。", "Logging tide data on my tablet. Take your time."],
+      ],
+    },
+    christmas: {
+      themeChange: [
+        ["Silent Night protocol. Capelet and snowflakes deployed. ◈", "サイレントナイト・プロトコル。ケープと雪の結晶、展開完了。", "Silent night protocol. Capelet and snowflakes deployed."],
+        ["…Seasonal attire. Is the holly ornament… straight?", "…季節の装いよ。ヒイラギの髪飾り…曲がっていないかしら？", "Seasonal attire. Is the holly ornament straight?"],
+      ],
+      touchHead: [
+        ["…The holly in my hair has real thorns. Pat with caution.", "…髪のヒイラギには本物のトゲがあるの。撫でるなら慎重に。", "The holly in my hair has real thorns. Pat with caution."],
+      ],
+      touchTorso: [
+        ["…Fur trim detected under your cursor. Warmth levels… rising. ♡", "…カーソル下にファーを検知。体温が…上昇中です。", "Fur trim detected under your cursor. Warmth levels rising."],
+      ],
+      touchLegs: [
+        ["Snow boots and white tights: rated for minus twenty. Not for pokes. ⚡", "スノーブーツと白タイツは氷点下二十度対応。ツンツンには非対応です。", "Snow boots and white tights, rated for minus twenty. Not for pokes."],
+      ],
+      idle: [
+        ["…Snowflakes on this dress: twenty-three. I counted twice.", "…このドレスの雪の結晶は二十三個。二回数えたわ。", "Snowflakes on this dress, twenty three. I counted twice."],
+      ],
+    },
+  };
 
   (window.CastRoster = window.CastRoster || {}).yuki = {
     name: 'Yuki', title: 'Prism Tactical AI', kind: 'girl', voice: { pitch: 1.12, rate: 0.95, slot: 0 },
@@ -704,6 +762,7 @@
       },
     },
     lines: YUKI,
+    outfitLines: OUTFIT,
     moods: {
       place: 'normal', draw: 'normal', reveal: 'thinking', foundation: 'wink', combo: 'special', pet: 'special', hello: 'normal', win: 'cheer',
       suitDone: 'cheer', halfway: 'cheer', aceFound: 'cheer', musicChange: 'cheer',

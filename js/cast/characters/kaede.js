@@ -207,7 +207,7 @@
       ["Peaceful quiet like this feels just like a sunny afternoon parlor~ ✨", "こんな穏やかな静けさ、陽だまりのサロンで過ごしているみたいで心地いいわね。", "Peaceful quiet like this feels just like a sunny afternoon parlor."],
       ["Ufufu~ admiring the cards, or admiring Onee-san? Either is welcome~ ♡", "うふふ、カードを見つめているの？それともお姉さんかしら？どちらも歓迎よ。", "Ufufu, admiring the cards, or admiring Onee-san? Either is welcome!"],
       ["If your eyes feel tired, rest them a few seconds—the table will wait~ ♪", "もし目が疲れたら数秒閉じて休ませてね…盤面はどこへも逃げないから。", "If your eyes feel tired, rest them a few seconds, the table will wait."],
-      ["Smoothing my knit vest while waiting happily beside you~ ✿", "ニットベストを整えながら、あなたの隣でのんびり待っている時間も好きよ。", "Waiting happily beside you is just as nice as playing!"],
+      ["Smoothing my knit vest while waiting happily beside you~ ✿", "ニットベストを整えながら、あなたの隣でのんびり待っている時間も好きよ。", "Waiting happily beside you is just as nice as playing!", ['default']],
       ["Whenever inspiration strikes, make your move gently, dear~ ♡", "ひらめきが降りてきたら、そっと優しい手つきで動かしてみてね。", "Whenever inspiration strikes, make your move gently, dear."],
     ],
     pet: [
@@ -334,7 +334,7 @@
     ],
     themeChange: [
       ["Ara ara~ redecorating the parlor? These colors feel wonderfully soothing! ♡", "あらあら、お部屋の模様替えね？とっても目に優しくて落ち着く色合いだわ！", "Ara ara, redecorating the parlor? These colors feel wonderfully soothing!"],
-      ["Does Onee-san’s amber ribbon look nice under this new lighting~? ✿", "新しい明かりの下だと、お姉さんの琥珀色のリボンも綺麗に見えるかしら？", "Does my amber ribbon look nice under this new lighting?"],
+      ["Does Onee-san’s amber ribbon look nice under this new lighting~? ✿", "新しい明かりの下だと、お姉さんの琥珀色のリボンも綺麗に見えるかしら？", "Does my amber ribbon look nice under this new lighting?", ['default']],
       ["Fresh scenery refreshes the spirit—wonderful taste, sweetheart! ✨", "景色が変わると気分まで晴れやかになるわね…素敵なセンスよ！", "Fresh scenery refreshes the spirit, wonderful taste, sweetheart!"],
       ["Cozy new atmosphere! Every theme feels warm when we share it~ ♪", "心地いい新しい空気感ね…二人で一緒ならどんな背景でも温かいわ。", "Cozy new atmosphere! Every theme feels warm when we share it."],
       ["Pretty stage glow! Your eyes will stay nice and rested with this look~ ♡", "綺麗なステージの光ね！これなら目も疲れにくくて安心だわ。", "Pretty stage glow! Your eyes will stay nice and rested with this look."],
@@ -369,21 +369,21 @@
     ],
     touchTorso: [
       ["Ara ara~ someone's being a spoiled little troublemaker~ ♡", "あらあら…なんだか甘えん坊ないたずらっ子さんがいるみたいね？", "Ara ara, someone is being a spoiled little troublemaker!"],
-      ["Oh my—poking right near my amber bow?! You startled Onee-san’s heart~! ✿", "まぁっ…琥珀色のリボンのすぐ近くよ！？お姉さんの胸までドキッとしたわ！", "Oh my, poking right near my amber bow?! You startled my heart!"],
-      ["Ufufu, straightening my knit vest, or sneaking a cheeky click, hm~? ✨", "うふふ、ニットベストを整えてくれたの？それとも可愛い悪戯かしら？", "Ufufu, straightening my knit vest, or sneaking a cheeky click?"],
+      ["Oh my—poking right near my amber bow?! You startled Onee-san’s heart~! ✿", "まぁっ…琥珀色のリボンのすぐ近くよ！？お姉さんの胸までドキッとしたわ！", "Oh my, poking right near my amber bow?! You startled my heart!", ['default']],
+      ["Ufufu, straightening my knit vest, or sneaking a cheeky click, hm~? ✨", "うふふ、ニットベストを整えてくれたの？それとも可愛い悪戯かしら？", "Ufufu, straightening my knit vest, or sneaking a cheeky click?", ['default']],
       ["My goodness~ even calm Onee-san blushes when you poke over her heart! ♡", "もう、穏やかなお姉さんだって心臓の上を突かれたら赤くなってしまうわよ？", "My goodness, even I blush when you poke right over my heart!"],
       ["Naughty cursor~! Behave nicely and you get twice the headpats after we win ♪", "めっ、いたずらなカーソルさんね…お利口に勝てたらあとで二倍撫でてあげるわ。", "Behave nicely and you get twice the headpats after we win!"],
-      ["Aah, that tickles my collar~! Take a breath and look at the columns, dear ✿", "あぁん、襟元がくすぐったいわ…ひと息ついて列のほうを見ましょうね。", "That tickles my collar! Take a breath and look at the columns, dear."],
+      ["Aah, that tickles my collar~! Take a breath and look at the columns, dear ✿", "あぁん、襟元がくすぐったいわ…ひと息ついて列のほうを見ましょうね。", "That tickles my collar! Take a breath and look at the columns, dear.", ['default', 'casual', 'christmas']],
       ["Feeling lonely mid-match? You only have to ask for a hug politely~ ♡", "対局中に寂しくなったの？素直に言ってくれればいつでもハグしてあげるわよ。", "Feeling lonely mid-match? You only have to ask politely!"],
     ],
     touchLegs: [
       ["My, my~ eyes up here with Onee-san, okay? ♪", "あらあら…目線はお姉さんの瞳のほうへ戻しましょうね、いい？", "My, my, eyes up here with Onee-san, okay?"],
-      ["Oh dear—careful around my pleated skirt hem, little rascal~! ✿", "まぁっ、プリーツスカートの裾の近くはだめよ、いたずらっ子さんね！", "Oh dear, careful around my pleated skirt hem, little rascal!"],
-      ["Ufufu~ checking if my penny loafers are polished? Eyes back on the felt ♡", "うふふ、ローファーが綺麗か見ていたの？カードはテーブルの上にあるわよ。", "Ufufu, checking my loafers? Eyes back on the felt, sweetheart."],
+      ["Oh dear—careful around my pleated skirt hem, little rascal~! ✿", "まぁっ、プリーツスカートの裾の近くはだめよ、いたずらっ子さんね！", "Oh dear, careful around my pleated skirt hem, little rascal!", ['default', 'casual']],
+      ["Ufufu~ checking if my penny loafers are polished? Eyes back on the felt ♡", "うふふ、ローファーが綺麗か見ていたの？カードはテーブルの上にあるわよ。", "Ufufu, checking my loafers? Eyes back on the felt, sweetheart.", ['default']],
       ["Startled me slightly, dear! Keep your cursor cozy up near the cards~ ✨", "少しびっくりしたわ…カーソルは上のカードの近くで遊ばせてあげてね。", "Startled me slightly, dear! Keep your cursor up near the cards."],
       ["Ara~ wandering eyes? Focus nicely now so Onee-san can praise your win! ♡", "あら、よそ見かしら？ちゃんと集中できたら勝ったあとたっぷり褒めてあげるわ。", "Wandering eyes? Focus nicely now so I can praise your win!"],
       ["Gently scolding with a smile—up, up to the foundations, sweetheart~ ♪", "にっこり優しく注意するわね…ほら、上の組札をしっかり目指しましょう。", "Gently scolding with a smile, up to the foundations, sweetheart!"],
-      ["No hidden Aces down by my stockings, I promise~ ufufu! ✿", "ストッキングの近くにはエースは隠れていないわよ…うふふ、上を見てね。", "No hidden Aces down here, I promise, ufufu!"],
+      ["No hidden Aces down by my stockings, I promise~ ufufu! ✿", "ストッキングの近くにはエースは隠れていないわよ…うふふ、上を見てね。", "No hidden Aces down here, I promise, ufufu!", ['default', 'casual', 'christmas']],
     ],
   };
 
@@ -504,6 +504,64 @@
       ["Round and round, like stirring tea~ ♪", "くるくる、紅茶をかき混ぜるみたいね。", "Round and round, like stirring tea."],
     ],
   });
+
+  // Lines about one outfit, said only while that skin is equipped (js/cast/cast.js merges them into the event pools).
+  const OUTFIT = {
+    casual: {
+      themeChange: [
+        ["Autumn Cafe~ a cozy cardigan and a warm latte feeling. ✿", "オータムカフェよ…ふんわりカーディガンに、あったかいラテの気分ね。", "Autumn cafe, a cozy cardigan and a warm latte feeling."],
+        ["Does Onee-san's plaid skirt suit the season, dear? ♡", "お姉さんのチェックのスカート、季節に合っているかしら？", "Does my plaid skirt suit the season, dear?"],
+      ],
+      touchTorso: [
+        ["Ara~ admiring my little gold necklace? It was a gift, ufufu. ✨", "あら、金のネックレスが気になるの？大切な贈り物なのよ、うふふ。", "Ara, admiring my little gold necklace? It was a gift, ufufu."],
+      ],
+      touchHands: [
+        ["Hands cold? Here, tuck them into my cardigan sleeves with mine~ ♡", "手が冷たいの？ほら、お姉さんのカーディガンの袖に一緒に入れましょう。", "Hands cold? Here, tuck them into my cardigan sleeves with mine."],
+      ],
+      touchLegs: [
+        ["My ankle boots crunch on fallen leaves so nicely~ but eyes up, dear. ✿", "このショートブーツで落ち葉を踏むと気持ちいいのよ…でも目線は上にね。", "My ankle boots crunch on fallen leaves so nicely, but eyes up, dear."],
+      ],
+      idle: [
+        ["Hands in my cardigan pockets, waiting warmly beside you~ ♪", "カーディガンのポケットに手を入れて、あなたの隣でのんびり待っているわね。", "Hands in my cardigan pockets, waiting warmly beside you."],
+      ],
+    },
+    beach: {
+      themeChange: [
+        ["Seaside day~ sun hat, picnic basket, and plenty of sunscreen! ✿", "海辺の日よ…麦わら帽子にピクニックバスケット、日焼け止めもたっぷりね。", "Seaside day, sun hat, picnic basket, and plenty of sunscreen!"],
+        ["Ufufu~ a swimsuit and a crochet cover-up. Is Onee-san too bold? ♡", "うふふ、水着にかぎ編みの羽織りよ。お姉さん、ちょっと大胆すぎたかしら？", "Ufufu, a swimsuit and a crochet cover up. Am I too bold?"],
+      ],
+      touchHead: [
+        ["Careful, sweetheart~ this wide straw hat catches every breeze. ✿", "気をつけてね、この大きな麦わら帽子はすぐ風に飛ばされちゃうの。", "Careful, sweetheart, this wide straw hat catches every breeze."],
+      ],
+      touchHands: [
+        ["Hold still~ let Onee-san put some sunscreen on your hands. ♡", "じっとしてて…お姉さんが手に日焼け止めを塗ってあげるわ。", "Hold still, let me put some sunscreen on your hands."],
+      ],
+      touchTorso: [
+        ["Ara ara~ tugging my crochet cardigan? It's the only shade I've got~ ✨", "あらあら、かぎ編みのカーディガンを引っぱるの？私の唯一の日よけなのよ。", "Ara ara, tugging my crochet cardigan? It is the only shade I have got."],
+      ],
+      touchLegs: [
+        ["Sandy sandals and sun-warmed toes~ the cards are up top, dear. ✿", "砂だらけのサンダルに温まったつま先…カードは上のほうよ。", "Sandy sandals and sun warmed toes. The cards are up top, dear."],
+      ],
+    },
+    christmas: {
+      themeChange: [
+        ["Yule Blossom~ a festive kimono with holly embroidery. Pretty, isn't it? ✿", "ユールブロッサムよ…ヒイラギ刺繍の晴れ着、きれいでしょう？", "Yule blossom, a festive kimono with holly embroidery. Pretty, isn't it?"],
+        ["The fur stole is so warm~ come closer and share it with Onee-san. ♡", "ファーのストール、とっても温かいの…近くに来て、お姉さんと一緒に入りましょう。", "The fur stole is so warm, come closer and share it with me."],
+      ],
+      touchTorso: [
+        ["Oh my~ careful with the obi bow, it took Onee-san ages to tie! ✨", "まぁ…帯のリボンには気をつけて、結ぶのにすごく時間がかかったのよ！", "Oh my, careful with the obi bow, it took me ages to tie!"],
+      ],
+      touchHands: [
+        ["Tuck your hands into my kimono sleeves~ they're nice and roomy. ♡", "お姉さんの着物の袂に手を入れて…ゆったりしていて温かいわよ。", "Tuck your hands into my kimono sleeves, they are nice and roomy."],
+      ],
+      touchLegs: [
+        ["A kimono with snow boots~ a little unusual, but very warm. Eyes up, dear ✿", "着物にスノーブーツ…ちょっと珍しいけど、とっても温かいのよ。目線は上にね。", "A kimono with snow boots, a little unusual, but very warm. Eyes up, dear."],
+      ],
+      idle: [
+        ["Smoothing the folds of my kimono while you think~ no hurry. ♪", "考えている間、着物のしわを整えているわね…急がなくていいのよ。", "Smoothing the folds of my kimono while you think, no hurry."],
+      ],
+    },
+  };
 
   (window.CastRoster = window.CastRoster || {}).kaede = {
     name: 'Kaede', title: 'Warm Onee-san', kind: 'girl', voice: { pitch: 0.93, rate: 0.91, slot: 6 },
@@ -671,6 +729,7 @@
       },
     },
     lines: KAEDE,
+    outfitLines: OUTFIT,
     moods: {
       hello: 'happy', start: 'happy', startEasy: 'wink', welcome: 'special', restart: 'happy',
       draw: 'normal', pick: 'thinking', place: 'happy', reveal: 'wink', clearCol: 'happy', foundation: 'happy',

@@ -5,9 +5,9 @@
   const MIO = {
     hello: [
       ["U-um… I am Mio… nice to meet you… ♡", "あ、あの…みおです…よろしくお願いします…！", "Um, I am Mio, nice to meet you!"],
-      ["M-my headphones are tuned to your rhythm… ♡", "わ、わたしのヘッドホン、あなたのリズムに合わせました…！", "My headphones are tuned to your rhythm!"],
+      ["M-my headphones are tuned to your rhythm… ♡", "わ、わたしのヘッドホン、あなたのリズムに合わせました…！", "My headphones are tuned to your rhythm!", ['default', 'casual', 'beach']],
       ["Oh! Y-you picked me? I will cheer my very best! ✿", "えっ、わたしでいいんですか…？せいいっぱい応援しますね！", "Oh! You picked me? I will cheer my very best!"],
-      ["I brought my lucky clover hairpin for us today… ♪", "きょうは幸運のクローバーのヘアピンをつけてきました…！", "I brought my lucky clover hairpin for us today!"],
+      ["I brought my lucky clover hairpin for us today… ♪", "きょうは幸運のクローバーのヘアピンをつけてきました…！", "I brought my lucky clover hairpin for us today!", ['default', 'casual', 'beach']],
       ["S-staying quietly by your side makes me really happy… ♡", "あなたのそばにそっと寄り添えるだけで、うれしいです…！", "Staying quietly by your side makes me really happy!"],
       ["Testing… one, two… c-can you hear my voice okay? ♪", "マイクテスト…あ、あの、わたしの声、ちゃんと届いてますか…？", "Testing, one, two, can you hear my voice okay?"],
       ["L-let us weave a gentle soundscape together… ✨", "ふたりで、やさしい音の景色をつむいでいきましょうね…！", "Let us weave a gentle soundscape together!"],
@@ -26,7 +26,7 @@
       ["I peeked softly… every card has a cozy home here! ✿", "そっと覗いてみたんですけど…ちゃんと解ける優しい並びです！", "I peeked softly, every card has a cozy home here!"],
       ["A calm warm-up arrangement… no need to feel nervous! ♪", "おだやかなウォームアップですね…緊張しなくて大丈夫ですよ！", "A calm warm-up arrangement, no need to feel nervous!"],
       ["The harmony on this table feels crystal clear! ✨", "このテーブル、すごく澄んだハーモニーが聞こえます…！", "The harmony on this table feels crystal clear!"],
-      ["U-um, my clover pin is tingling… smooth clear ahead! ♡", "クローバーのピンがきらきらしてます…順調にいけそうです！", "Um, my clover pin is tingling, smooth clear ahead!"],
+      ["U-um, my clover pin is tingling… smooth clear ahead! ♡", "クローバーのピンがきらきらしてます…順調にいけそうです！", "Um, my clover pin is tingling, smooth clear ahead!", ['default', 'casual', 'beach']],
       ["Nice and peaceful… let us build a sweet combo together! ♪", "やさしい流れですね…すてきなコンボを育てていきましょう！", "Nice and peaceful, let us build a sweet combo together!"],
     ],
     restart: [
@@ -125,7 +125,7 @@
       ["W-wow… Ace to King, like a finished symphony movement! ♪", "わぁ…エースからキングまで、交響曲の一楽章みたいですね！", "Wow, Ace to King, like a finished symphony movement!"],
       ["Clapping softly—pata pata~ That was amazing! ♡", "ぱちぱちぱち…！すごくきれいで感動しちゃいました！", "Clapping softly, that was amazing!"],
       ["One suit tucked safely away! Three melodies left to weave! ✨", "ひとつのスートが完成ですね！残りの音色もつむぎましょう！", "One suit tucked safely away! Three melodies left to weave!"],
-      ["My clover hairpin feels extra lucky watching that! ✿", "クローバーのピンも喜んでます…ほんとうにお見事です！", "My clover hairpin feels extra lucky watching that!"],
+      ["My clover hairpin feels extra lucky watching that! ✿", "クローバーのピンも喜んでます…ほんとうにお見事です！", "My clover hairpin feels extra lucky watching that!", ['default', 'casual', 'beach']],
       ["S-so radiant! You completed the whole suit! ♡", "まぶしいくらい完璧です…スート達成おめでとうございます！", "So radiant! You completed the whole suit!"],
     ],
     invalid: [
@@ -196,7 +196,7 @@
     lost: [
       ["U-um… please do not feel down… I am right here with you… ♡", "あ、あの…落ち込まないでくださいね…わたしがそばにいますから…", "Um, please do not feel down, I am right here with you."],
       ["Even a quiet ending teaches us the next melody… ✿", "静かに終わった曲も、きっと次のきれいな音につながりますよ…", "Even a quiet ending teaches us the next melody."],
-      ["Want to share one side of my headphones and rest a moment? ♪", "ヘッドホンの片方、どうぞ…すこしだけ一緒に休みませんか？", "Want to share one side of my headphones and rest a moment?"],
+      ["Want to share one side of my headphones and rest a moment? ♪", "ヘッドホンの片方、どうぞ…すこしだけ一緒に休みませんか？", "Want to share one side of my headphones and rest a moment?", ['default', 'casual', 'beach']],
       ["You tried so sincerely… that means everything to me! ♡", "あなたが真剣に向き合っていたこと、わたしはちゃんと知っています！", "You tried so sincerely, that means everything to me!"],
       ["Take a gentle breath… our next stage will bloom brightly! ✨", "ゆっくり息を吸って…つぎのステージできっと花開きますよ！", "Take a gentle breath, our next stage will bloom brightly!"],
       ["I will never stop cheering for you, win or lose! ✿", "勝っても負けても、わたしはずっとあなたの味方ですからね…！", "I will never stop cheering for you, win or lose!"],
@@ -204,19 +204,19 @@
     idle: [
       ["*softly humming a lo-fi melody…* Oh! D-did you hear me?! ♪", "ふふーん、んふふ…あっ！き、聞こえてましたか…！？", "Humming softly... Oh! Did you hear me?!"],
       ["U-um… take all the time you like, this quiet is cozy too… ♡", "あの…ゆっくりでいいですよ、この静かな時間も心地いいですから…", "Um, take all the time you like, this quiet is cozy too."],
-      ["*fidgeting with her clover hairpin while watching you think* ✿", "考え事している横顔…なんだか落ち着きますね…えへへ…", "Watching you think quietly feels really peaceful, hehe."],
+      ["*fidgeting with her clover hairpin while watching you think* ✿", "考え事している横顔…なんだか落ち着きますね…えへへ…", "Watching you think quietly feels really peaceful, hehe.", ['default', 'casual', 'beach']],
       ["If you get tired, you can lean back and listen to the rain beats… ♪", "もし疲れたら、背もたれに預けて音に身を任せてくださいね…", "If you get tired, you can lean back and listen to the beat."],
-      ["I-is my cardigan sleeve in your way? Oh, good… ♡", "カーディガンの袖、邪魔になっていませんか…？よかったです…", "Is my cardigan sleeve in your way? Oh, good!"],
+      ["I-is my cardigan sleeve in your way? Oh, good… ♡", "カーディガンの袖、邪魔になっていませんか…？よかったです…", "Is my cardigan sleeve in your way? Oh, good!", ['default', 'beach']],
       ["Just sharing the same quiet room with you feels nice… ✨", "こうして同じ空間にいるだけで、なんだかしあわせです…", "Just sharing the same quiet room with you feels nice."],
       ["Still pondering the chords? I am waiting patiently right here! ♪", "次の和音を考え中ですか…？ここで静かに待っていますね！", "Still pondering the chords? I am waiting patiently right here!"],
     ],
     pet: [
       ["Hyaa?! U-um… patting my head makes my face turn so warm…! ♡", "ひゃあっ！？あ、あの…頭なでられると、顔がすごく熱くなります…！", "Hyaa?! Um, patting my head makes my face turn so warm!"],
-      ["C-careful of my clover hairpin… ehehe, actually, do not stop… ✿", "クローバーのピンに気をつけて…えへへ、やっぱりもっと撫でてください…", "Careful of my clover hairpin, hehe, actually do not stop!"],
-      ["M-my heartbeat is louder than my headphones right now…! ♡", "ヘッドホンの音より、わたしの鼓動のほうが大きくなっちゃいます…！", "My heartbeat is louder than my headphones right now!"],
+      ["C-careful of my clover hairpin… ehehe, actually, do not stop… ✿", "クローバーのピンに気をつけて…えへへ、やっぱりもっと撫でてください…", "Careful of my clover hairpin, hehe, actually do not stop!", ['default', 'casual', 'beach']],
+      ["M-my heartbeat is louder than my headphones right now…! ♡", "ヘッドホンの音より、わたしの鼓動のほうが大きくなっちゃいます…！", "My heartbeat is louder than my headphones right now!", ['default', 'casual', 'beach']],
       ["Eep…! Y-your hand is so gentle and warm… ✨", "ふぁっ…！あなたの手、すごくやさしくてあたたかいです…", "Eep! Your hand is so gentle and warm!"],
       ["I-if you spoil me like that, I might forget how to speak… ♡", "そ、そんなに甘やかされたら、声が出なくなっちゃいますよぉ…！", "If you spoil me like that, I might forget how to speak!"],
-      ["*blushing behind her sleeves* …Th-thank you… I liked that… ✿", "お袖で顔を隠しちゃいますけど…あ、ありがとうございます、うれしいです…", "Thank you, that really made me happy!"],
+      ["*blushing behind her sleeves* …Th-thank you… I liked that… ✿", "お袖で顔を隠しちゃいますけど…あ、ありがとうございます、うれしいです…", "Thank you, that really made me happy!", ['default', 'beach', 'christmas']],
       ["Uuu… my ears feel all tingly~! ♪", "うぅ…耳までじんじんしてきちゃいました…！", "Uuu, my ears feel all tingly!"],
     ],
     settings: [
@@ -246,7 +246,7 @@
     chain20: [
       ["20x BLITZ?! W-whoa, I forgot to be shy—THAT IS INCREDIBLE!! ⚡", "トゥエンティコンボ、ブリッツ！？は、恥ずかしいのも忘れて見とれちゃいます！", "Twenty combo blitz?! Whoa, I forgot to be shy, that is incredible!"],
       ["TWENTY COMBO! Our soundscape turned into a dazzling concert! ★", "にじゅっコンボです！ちいさな音楽室が大コンサートになりました！", "Twenty combo! Our soundscape turned into a dazzling concert!"],
-      ["BLITZ speed!! M-my headphones are vibrating with pure joy! ♪", "ブリッツの勢いです！ヘッドホンが喜びでふるえていますよ！", "Blitz speed! My headphones are vibrating with pure joy!"],
+      ["BLITZ speed!! M-my headphones are vibrating with pure joy! ♪", "ブリッツの勢いです！ヘッドホンが喜びでふるえていますよ！", "Blitz speed! My headphones are vibrating with pure joy!", ['default', 'casual', 'beach']],
       ["20x streak! You are conducting a miracle on this board! ✨", "にじゅう連続！まるで奇跡の指揮者さんみたいにかっこいいです！", "Twenty streak! You are conducting a miracle on this board!"],
       ["S-so bright!! Twenty harmonious moves without stopping! ♡", "まぶしいですっ！二十回も止まらずに音をつなぐなんてすごすぎます！", "So bright! Twenty harmonious moves without stopping!"],
       ["BLITZ rush! I am waving both hands cheering for you!! ✿", "ブリッツラッシュ！両手をぶんぶん振って応援しちゃいます！", "Blitz rush! I am waving both hands cheering for you!"],
@@ -296,7 +296,7 @@
       ["G-gasp…! Right before the beat faded! You saved it!! ⚡", "はっ…！音が消えるぎりぎり寸前でつなぎましたね！すごいです！", "Gasp! Right before the beat faded! You saved it!"],
       ["M-my heart nearly skipped a beat—what a brave save! ♡", "し、心臓が止まるかと思いました…なんて頼もしいリカバリーですか！", "My heart nearly skipped a beat, what a brave save!"],
       ["Phew~!! Kept the melody alive at the very last instant! ♪", "ふぅぅ…！最後のひと雫のところでメロディを守り抜きましたね！", "Phew! Kept the melody alive at the very last instant!"],
-      ["I-I was squeezing my cardigan sleeves so tight—yay!! ✿", "思わずカーディガンの袖をぎゅって握っちゃいました…よかったぁ！", "I was squeezing my cardigan sleeves so tight, yay!"],
+      ["I-I was squeezing my cardigan sleeves so tight—yay!! ✿", "思わずカーディガンの袖をぎゅって握っちゃいました…よかったぁ！", "I was squeezing my cardigan sleeves so tight, yay!", ['default', 'beach']],
       ["Miracle pickup on the final tick! Our song keeps going! ✨", "残りわずかの奇跡ですね！ふたりの曲がまだ続いていきます！", "Miracle pickup on the final tick! Our song keeps going!"],
       ["Th-that was so close… thank goodness your reflexes shone! ♡", "す、すれすれでしたね…あなたの反射神経に助けられました！", "That was so close, thank goodness your reflexes shone!"],
     ],
@@ -325,7 +325,7 @@
       ["So close to victory—let us play the sweetest ending note! ★", "勝利まであと一歩…いちばんやさしい終わりの音を鳴らしましょう！", "So close to victory, let us play the sweetest ending note!"],
     ],
     musicChange: [
-      ["O-oh! A new track in my headphones… I really love this sound! ♪", "あっ！ヘッドホンから新しい曲が…この音色、わたし大好きです！", "Oh! A new track in my headphones, I really love this sound!"],
+      ["O-oh! A new track in my headphones… I really love this sound! ♪", "あっ！ヘッドホンから新しい曲が…この音色、わたし大好きです！", "Oh! A new track in my headphones, I really love this sound!", ['default', 'casual', 'beach']],
       ["Changing the soundtrack changes the whole mood so softly~ ♡", "BGMが変わると、お部屋の空気までやさしく塗り替わりますね…！", "Changing the soundtrack changes the whole mood so softly!"],
       ["Ooh, let me listen closely… *nods head to the new beat* ✿", "わぁ、じっくり聴かせてくださいね…うん、すてきなリズムです！", "Ooh, let me listen closely, what a lovely beat!"],
       ["Thank you for picking music for us! My ears are super happy! ✨", "ふたりのために曲を選んでくれてありがとうございます…耳が幸せです！", "Thank you for picking music for us! My ears are super happy!"],
@@ -334,16 +334,16 @@
     ],
     themeChange: [
       ["W-whoa… the stage lights shifted so gracefully! Pretty~! ✨", "わ、わぁ…ステージの明かりがきれいに変わりましたね…すてき！", "Whoa, the stage lights shifted so gracefully! Pretty!"],
-      ["U-um… does my mint ribbon still match this new atmosphere? ♡", "あの…新しい雰囲気にも、わたしのミントのリボン似合っていますか…？", "Um, does my mint ribbon still match this new atmosphere?"],
+      ["U-um… does my mint ribbon still match this new atmosphere? ♡", "あの…新しい雰囲気にも、わたしのミントのリボン似合っていますか…？", "Um, does my mint ribbon still match this new atmosphere?", ['default']],
       ["New color palette! It feels like stepping into a cozy dream! ✿", "新しい色合いですね！やさしい夢のなかにいるみたいです…！", "New color palette! It feels like stepping into a cozy dream!"],
       ["So soft on the eyes… you have wonderful aesthetic taste! ♪", "目にやさしい光ですね…あなたのセンス、とってもすてきです！", "So soft on the eyes, you have wonderful aesthetic taste!"],
       ["Fresh stage scenery! My heart feels refreshed too! ✨", "景色が変わって、気持ちまで新しく澄みわたりました！", "Fresh stage scenery! My heart feels refreshed too!"],
       ["Every look feels special as long as I get to stand here with you… ♡", "どんな景色でも、あなたの隣にいられたら特別なステージです…！", "Every look feels special as long as I get to stand here with you!"],
     ],
     touchHead: [
-      ["U-um... careful of my headphones... ehehe, your hand is so gentle... ♡", "あ、あの…ヘッドホンに気をつけて…えへへ、すごくやさしい手ですね…", "Um, careful of my headphones, hehe, your hand is so gentle!"],
+      ["U-um... careful of my headphones... ehehe, your hand is so gentle... ♡", "あ、あの…ヘッドホンに気をつけて…えへへ、すごくやさしい手ですね…", "Um, careful of my headphones, hehe, your hand is so gentle!", ['default', 'casual', 'beach']],
       ["Hyaa… patting my head makes me melt like warm snow… ✿", "ひゃぁ…頭をなでなでされると、春の雪みたいに溶けちゃいそうです…", "Patting my head makes me melt like warm snow!"],
-      ["M-my clover hairpin feels extra lucky when you stroke my hair… ♡", "髪を撫でてもらうと、クローバーのピンまでうれしそうに揺れます…！", "My clover hairpin feels extra lucky when you stroke my hair!"],
+      ["M-my clover hairpin feels extra lucky when you stroke my hair… ♡", "髪を撫でてもらうと、クローバーのピンまでうれしそうに揺れます…！", "My clover hairpin feels extra lucky when you stroke my hair!", ['default', 'casual', 'beach']],
       ["Uuu… I am closing my eyes because it feels too comforting… ♪", "うぅ…あんまり心地よくて、自然と目を閉じちゃいますね…", "I am closing my eyes because it feels too comforting!"],
       ["Y-you really think I did good cheering? Ehehe, thank you… ✨", "おうえん頑張ったご褒美ですか…？えへへ、ありがとうございます…！", "You really think I did good cheering? Hehe, thank you!"],
       ["S-so warm… my mint bob is going to get all fluffed up… ♡", "ぽかぽかします…ミント色のボブがふわふわになっちゃいますね…！", "So warm, my mint bob is going to get all fluffed up!"],
@@ -359,7 +359,7 @@
       ["M-my honey-amber eyes went wide from surprise—you got me! ✿", "びっくりして目がまんまるになっちゃいました…いたずらっ子さんですね…！", "My eyes went wide from surprise, you got me!"],
     ],
     touchHands: [
-      ["O-oh… holding my hand through my cardigan sleeve… so warm… ♡", "あっ…カーディガンの萌え袖ごしに手をつないでくれるんですか…あったかい…", "Oh, holding my hand through my cardigan sleeve, so warm!"],
+      ["O-oh… holding my hand through my cardigan sleeve… so warm… ♡", "あっ…カーディガンの萌え袖ごしに手をつないでくれるんですか…あったかい…", "Oh, holding my hand through my cardigan sleeve, so warm!", ['default', 'beach']],
       ["A-a tiny high-five? Okay… *soft pat* …y-yay, we synced! ♪", "ち、ちいさなハイタッチですか？いきますよ…ぱちっ…えへへ、合いましたね！", "A tiny high-five? Okay, yay, we synced!"],
       ["U-um… your fingers are so steady, holding them gives me courage! ✿", "あなたの指先、すごく頼もしくて…触れていると勇気がわいてきます！", "Your fingers are so steady, holding them gives me courage!"],
       ["S-squeezing gently back… let us do our very best on this deal! ♡", "そっと握り返しますね…この局もいっしょにがんばりましょう…！", "Squeezing gently back, let us do our very best on this deal!"],
@@ -368,21 +368,21 @@
       ["Warm palm link… my jitters disappeared completely! ♡", "手のひらが重なったら、ドキドキが安心に変わりました…ありがとう…！", "Warm palm link, my jitters disappeared completely!"],
     ],
     touchTorso: [
-      ["Eep—?! U-um, right near my mint ribbon makes my heart race so fast…!! ♡", "ひゃうっ！？ミントのリボンの近くは…心臓が早鐘みたいになっちゃいますっ！！", "Eep?! Right near my mint ribbon makes my heart race so fast!"],
+      ["Eep—?! U-um, right near my mint ribbon makes my heart race so fast…!! ♡", "ひゃうっ！？ミントのリボンの近くは…心臓が早鐘みたいになっちゃいますっ！！", "Eep?! Right near my mint ribbon makes my heart race so fast!", ['default']],
       ["H-hyaa!! You can probably hear my heartbeat over the BGM now…! ⚡", "ひゃあっ！！いまのドキドキ、BGMより大きく聞こえちゃいそうです…！", "Hyaa! You can probably hear my heartbeat over the music now!"],
-      ["U-um, is my cardigan crooked? P-please warn me before poking there! ✿", "あ、あの、カーディガン曲がってましたか…？急に触られるとびっくりします…！", "Um, is my cardigan crooked? Please warn me before poking there!"],
+      ["U-um, is my cardigan crooked? P-please warn me before poking there! ✿", "あ、あの、カーディガン曲がってましたか…？急に触られるとびっくりします…！", "Um, is my cardigan crooked? Please warn me before poking there!", ['default', 'beach']],
       ["M-my breath caught in my throat…! Too sudden, my face is steaming! ♡", "い、息が止まるかと思いました…！急にそこは、顔から湯気が出ちゃいます！", "My breath caught in my throat! Too sudden, my face is steaming!"],
-      ["*clutches headphones shyly* P-please be gentle with timid Mio…! ♪", "ヘッドホンぎゅってしちゃいます…臆病なみおをびっくりさせないでくださいね…！", "Please be gentle with timid Mio!"],
+      ["*clutches headphones shyly* P-please be gentle with timid Mio…! ♪", "ヘッドホンぎゅってしちゃいます…臆病なみおをびっくりさせないでくださいね…！", "Please be gentle with timid Mio!", ['default', 'casual', 'beach']],
       ["A-ah… poking right over my heart? It is beating super fast for you… ✨", "あっ…胸のまん中、すごく速くトクトクしてるの、伝わっちゃいましたか…？", "Poking right over my heart? It is beating super fast!"],
       ["Uuu~! Teasing me mid-song makes me forget all my words…! ♡", "うぅぅ…曲の途中でそんなふうにからかわれたら、言葉が出なくなります…！", "Teasing me mid-song makes me forget all my words!"],
     ],
     touchLegs: [
       ["Hyaa—?! P-please look at the deck instead…!! ⚡", "ひゃあぁっ！？そ、そこじゃなくて山札のほうを見てくださぁいっ！！", "Hyaa?! Please look at the deck instead!"],
-      ["E-eek!! Holding down my navy skirt—th-the breeze did not do that!! ✿", "きゃんっ！！スカート押さえちゃいます…いまの風じゃありませんよね！？", "Eek! Holding down my navy skirt, the breeze did not do that!"],
-      ["U-um…! My loafers and socks are super ordinary, please look up…! ♡", "あ、あのっ…靴もソックスも普通ですから、目線を上げてくださいね…！", "Um! My loafers and socks are super ordinary, please look up!"],
+      ["E-eek!! Holding down my navy skirt—th-the breeze did not do that!! ✿", "きゃんっ！！スカート押さえちゃいます…いまの風じゃありませんよね！？", "Eek! Holding down my navy skirt, the breeze did not do that!", ['default']],
+      ["U-um…! My loafers and socks are super ordinary, please look up…! ♡", "あ、あのっ…靴もソックスも普通ですから、目線を上げてくださいね…！", "Um! My loafers and socks are super ordinary, please look up!", ['default']],
       ["W-wah! You made me jump like a startled kitten just now…! ✨", "わわっ！びっくりした子猫みたいに飛び跳ねちゃいましたよぉ…！", "Wah! You made me jump like a startled kitten just now!"],
       ["P-playing cards are way up above my knees, I promise…! ♪", "トランプは膝よりずっと上のテーブルに並んでいますよぉ…！", "Playing cards are way up above my knees, I promise!"],
-      ["Uuu… hiding behind my sleeves if you keep clicking down there…! ♡", "うぅ…足元ばっかりクリックされたら、お袖に隠れちゃいますからね…！", "Hiding behind my sleeves if you keep clicking down there!"],
+      ["Uuu… hiding behind my sleeves if you keep clicking down there…! ♡", "うぅ…足元ばっかりクリックされたら、お袖に隠れちゃいますからね…！", "Hiding behind my sleeves if you keep clicking down there!", ['default', 'beach', 'christmas']],
       ["S-so embarrassing…! Let us go back to gentle card harmony, please! ✿", "は、恥ずかしすぎます…！やさしいカードのハーモニーに戻りましょう…！", "So embarrassing! Let us go back to gentle card harmony, please!"],
     ],
   };
@@ -504,6 +504,64 @@
       ["Round and round… ✿", "くるくる…", "Round and round."],
     ],
   });
+
+  // Lines about one outfit, said only while that skin is equipped (js/cast/cast.js merges them into the event pools).
+  const OUTFIT = {
+    casual: {
+      themeChange: [
+        ["U-um… the clover pinafore… does it look okay on me? ♡", "あ、あの…クローバーのジャンパースカート、似合ってますか…？", "Um, the clover pinafore, does it look okay on me?"],
+        ["Puffy sleeves make me feel a little braver today… ✿", "ふんわり袖だと、今日はちょっとだけ勇気が出る気がします…", "Puffy sleeves make me feel a little braver today."],
+      ],
+      touchTorso: [
+        ["Eep! Th-the pinafore pocket only has guitar picks in it…! ♪", "ひゃっ！ポ、ポケットにはピックしか入ってませんよ…！", "Eep! The pinafore pocket only has guitar picks in it!"],
+      ],
+      touchHands: [
+        ["Your hand on my puff sleeve… so gentle… ♡", "ふんわり袖の上から…やさしい手ですね…", "Your hand on my puff sleeve, so gentle."],
+      ],
+      touchLegs: [
+        ["U-um…! The lace socks were a gift… please don't stare…! ✿", "あ、あの…レースの靴下はもらいものなんです…じっと見ないで…！", "Um! The lace socks were a gift, please don't stare!"],
+      ],
+      idle: [
+        ["Smoothing my pinafore while you think… no rush… ♪", "考えてる間、スカートを整えてますね…急がなくて大丈夫です…", "Smoothing my pinafore while you think, no rush."],
+      ],
+    },
+    beach: {
+      themeChange: [
+        ["S-swimsuit… with my cardigan over it, so it's not too embarrassing… ♡", "み、水着です…カーディガン羽織ってるから、そんなに恥ずかしくない…はず…", "A swimsuit, with my cardigan over it, so it is not too embarrassing."],
+        ["Listen… the seashell plays the ocean, like a tiny speaker… ♪", "聞いてください…貝殻から波の音がします、小さなスピーカーみたい…", "Listen, the seashell plays the ocean, like a tiny speaker."],
+      ],
+      touchHead: [
+        ["Eep! My sun hat almost flew off… th-thank you for catching it… ✿", "ひゃっ！麦わら帽子が飛びそうでした…お、押さえてくれてありがとう…", "Eep! My sun hat almost flew off, thank you for catching it."],
+      ],
+      touchTorso: [
+        ["U-um…! The swimsuit frills are delicate… please be gentle…! ♡", "あ、あの…水着のフリル、繊細なので…やさしくしてください…！", "Um! The swimsuit frills are delicate, please be gentle!"],
+      ],
+      touchLegs: [
+        ["H-hyaa! Sand in my flip-flops and now this…! ✿", "ひゃあっ！サンダルに砂が入ってるのに…いまのでもっとびっくりです…！", "Hyaa! Sand in my flip flops and now this!"],
+      ],
+      idle: [
+        ["Holding the seashell to my ear while you think… ♪", "考えてる間、貝殻を耳に当ててますね…", "Holding the seashell to my ear while you think."],
+      ],
+    },
+    christmas: {
+      themeChange: [
+        ["H-Hearthside Eve… the sweater is so warm I might fall asleep… ♡", "ハースサイド・イブ…セーターが温かくて眠くなっちゃいそうです…", "Hearthside eve, the sweater is so warm I might fall asleep."],
+        ["N-no headphones tonight… I want to hear the snow with you… ✿", "今夜はヘッドホンなしです…あなたと雪の音を聞きたくて…", "No headphones tonight, I want to hear the snow with you."],
+      ],
+      touchHead: [
+        ["The holly bow in my hair… do you like it…? ♡", "髪のヒイラギのリボン…気に入ってもらえましたか…？", "The holly bow in my hair, do you like it?"],
+      ],
+      touchTorso: [
+        ["Eep! My scarf pompom bounced…! Th-that tickled…! ♪", "ひゃっ！マフラーのポンポンが跳ねました…く、くすぐったいです…！", "Eep! My scarf pompom bounced! That tickled!"],
+      ],
+      touchLegs: [
+        ["U-um, fuzzy boots and tights… they're just to stay warm, please look up…! ✿", "あ、あの…もこもこブーツもタイツも防寒用なので…上を見てください…！", "Um, fuzzy boots and tights, they are just to stay warm, please look up!"],
+      ],
+      idle: [
+        ["Hiding my nose in my scarf… take your time… ♡", "マフラーに鼻をうずめて待ってますね…ゆっくりで大丈夫です…", "Hiding my nose in my scarf, take your time."],
+      ],
+    },
+  };
 
   (window.CastRoster = window.CastRoster || {}).mio = {
     name: 'Mio', title: 'Shy Soundscape', kind: 'girl', voice: { pitch: 1.18, rate: 0.92, slot: 3 },
@@ -671,6 +729,7 @@
       },
     },
     lines: MIO,
+    outfitLines: OUTFIT,
     moods: {
       hello: 'oops', start: 'normal', startEasy: 'happy', welcome: 'special', draw: 'normal', pick: 'thinking',
       place: 'happy', reveal: 'special', clearCol: 'happy', foundation: 'happy', combo: 'cheer',

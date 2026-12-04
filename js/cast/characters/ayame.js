@@ -370,7 +370,7 @@
     touchTorso: [
       ["Right over my heart? Now I really won't let you go~ ♡", "心臓の真上に触れるなんて…もう本当にあなたを帰せなくなるわよ？", "Right over my heart? Now I really will not let you go!"],
       ["Aaah~♡ Feel how wildly my chest pounds for you and you alone!", "あぁっ…わかるでしょう？私の胸、あなただけのためにこんなに激しく鳴っているの！", "Feel how wildly my heart pounds for you and you alone!"],
-      ["Tugging my scarlet sailor ribbon? Bold darling… testing my restraint~? ✦", "胸元の緋色のリボンを引くなんて大胆ね…私の理性を試しているのかしら？", "Tugging my scarlet ribbon? Bold darling, testing my restraint?"],
+      ["Tugging my scarlet sailor ribbon? Bold darling… testing my restraint~? ✦", "胸元の緋色のリボンを引くなんて大胆ね…私の理性を試しているのかしら？", "Tugging my scarlet ribbon? Bold darling, testing my restraint?", ['default']],
       ["Ufufu~ claiming my heart directly? It belonged to you from frame one~ ♡", "うふふ、心臓を直接奪いに来たの？最初からまるごとあなたのものよ。", "Ufufu, claiming my heart directly? It belonged to you from the start!"],
       ["Such a daring click… you are begging to be pampered obsessively, hm~? ◈", "そんな際どい場所をクリックするなんて…私にもっと夢中にされたいのね？", "Such a daring click, you want all of my devotion, hm?"],
       ["My breath hitched deliciously… keep awakening this crimson pulse~ ✨", "甘く息が詰まったわ…もっと私の深紅の鼓動を高鳴らせてちょうだい。", "My breath hitched sweetly, keep awakening this crimson pulse!"],
@@ -378,10 +378,10 @@
     ],
     touchLegs: [
       ["Checking my outfit from head to toe? Good, look ONLY at me~ ♡", "つま先まで隅々見ているの？ええ、いいわ…他の何も見ず私だけを見て。", "Checking my outfit from head to toe? Good, look only at me!"],
-      ["Ufufu~ admiring my charcoal skirt and stockings? Eyes nowhere else, promise? ✦", "うふふ、スカートやストッキングに見惚れていたの？よそ見よりずっと素敵よ。", "Ufufu, admiring my outfit? Keep your eyes nowhere else, promise?"],
+      ["Ufufu~ admiring my charcoal skirt and stockings? Eyes nowhere else, promise? ✦", "うふふ、スカートやストッキングに見惚れていたの？よそ見よりずっと素敵よ。", "Ufufu, admiring my outfit? Keep your eyes nowhere else, promise?", ['default', 'casual']],
       ["Oh my~ bold cursor wandering down low… captivated by every inch of me~? ♡", "あらあら、大胆なカーソルね…私のすべてに魅了されてしまったのかしら？", "Bold cursor wandering down low, captivated by every bit of me?"],
       ["Startled me slightly, darling—though your undivided gaze flatters me endlessly~ ◈", "少し驚いたけれど…あなたの視線を独占できているなら最高の気分だわ。", "Startled me slightly, darling, though your undivided gaze flatters me!"],
-      ["Every pleat and ribbon was chosen strictly to enchant your eyes~ ✨", "スカートのひだもリボンも、すべてあなたの瞳を虜にするためだけにあるのよ。", "Every pleat and ribbon was chosen strictly to enchant your eyes."],
+      ["Every pleat and ribbon was chosen strictly to enchant your eyes~ ✨", "スカートのひだもリボンも、すべてあなたの瞳を虜にするためだけにあるのよ。", "Every pleat and ribbon was chosen strictly to enchant your eyes.", ['default']],
       ["Look all you wish, sweetheart—just remember my crimson eyes above too~ ♡", "好きなだけ眺めていいけれど…上で見つめている私の瞳も忘れないでね？", "Look all you wish, sweetheart, just remember my crimson eyes above too."],
       ["Ufufu~ kneeling at my hem already? Win this board for me first! ★", "うふふ、足元にひざまずくつもり？まずはこの盤面を私のために制してね！", "Ufufu, win this board for me first, darling!"],
     ],
@@ -504,6 +504,64 @@
       ["Back to the beginning… back to me~ ♡", "最初に戻って…私のところに戻ってきて。", "Back to the beginning, back to me."],
     ],
   });
+
+  // Lines about one outfit, said only while that skin is equipped (js/cast/cast.js merges them into the event pools).
+  const OUTFIT = {
+    casual: {
+      themeChange: [
+        ["Gothic Tearoom attire~ lace, velvet, and a cameo of my devotion. ◈", "ゴシックティールームの装いよ…レースにベルベット、そして愛のカメオ。", "Gothic tearoom attire, lace, velvet, and a cameo of my devotion."],
+        ["Do you like the ruffles, darling? I wore every layer for you~ ♡", "このフリル、気に入った？一枚残らずあなたのために重ねたのよ。", "Do you like the ruffles, darling? I wore every layer for you."],
+      ],
+      touchTorso: [
+        ["My cameo brooch? There's a tiny portrait of you inside~ ufufu. ✦", "カメオのブローチ？中にはあなたの小さな肖像画が入っているのよ、うふふ。", "My cameo brooch? There is a tiny portrait of you inside, ufufu."],
+      ],
+      touchHands: [
+        ["Lace cuffs brushing your fingers… shall we stay like this forever~? ♡", "レースの袖口があなたの指に触れているわ…ずっとこのままでいましょう？", "Lace cuffs brushing your fingers, shall we stay like this forever?"],
+      ],
+      touchLegs: [
+        ["Three tiers of ruffles, and your cursor finds all of them~ how attentive. ◈", "三段のフリルを全部見つけるなんて…なんて熱心なのかしら。", "Three tiers of ruffles, and your cursor finds all of them, how attentive."],
+      ],
+      idle: [
+        ["Smoothing my lace collar while I watch only you~ ✨", "レースの襟を整えながら、あなただけを見つめているわ…", "Smoothing my lace collar while I watch only you."],
+      ],
+    },
+    beach: {
+      themeChange: [
+        ["Moonlit Shore~ my parasol keeps off the sun… and other eyes too. ◈", "ムーンリットショア…日傘は日差しも、他の誰かの視線も遮ってくれるの。", "Moonlit shore. My parasol keeps off the sun, and other eyes too."],
+        ["A swimsuit only you get to see, darling~ don't look away. ♡", "あなただけが見られる水着よ…目をそらさないでね。", "A swimsuit only you get to see, darling, don't look away."],
+      ],
+      touchHead: [
+        ["Come under my lace parasol, darling~ there's room for exactly two. ♡", "レースの日傘に入って…ちょうど二人分の広さなの。", "Come under my lace parasol, darling, there is room for exactly two."],
+      ],
+      touchTorso: [
+        ["Ufufu~ touching my swimsuit ties? Bold… shall I let you keep going? ✦", "うふふ、水着の紐に触れるなんて大胆ね…続けさせてあげようかしら？", "Ufufu, touching my swimsuit ties? Bold. Shall I let you keep going?"],
+      ],
+      touchLegs: [
+        ["My lace sarong caught your cursor? Then you're tied to me now~ ◈", "レースのパレオにカーソルが絡まったの？なら、もう私と結ばれたわね。", "My lace sarong caught your cursor? Then you are tied to me now."],
+      ],
+      idle: [
+        ["Twirling my parasol… counting the seconds until you look at me again~ ♡", "日傘をくるくる回しながら…あなたがまた私を見るまで数えているわ。", "Twirling my parasol, counting the seconds until you look at me again."],
+      ],
+    },
+    christmas: {
+      themeChange: [
+        ["Yuletide Gala~ velvet and fur, dressed for one guest only: you. ◈", "ユールタイドガラ…ベルベットとファーで、招待客はあなた一人だけ。", "Yuletide gala, velvet and fur, dressed for one guest only, you."],
+        ["See the mistletoe on my dress, darling? You know the rule~ ♡", "ドレスのヤドリギ、見えた？その下でのルール…知っているわよね？", "See the mistletoe on my dress, darling? You know the rule."],
+      ],
+      touchTorso: [
+        ["Reaching for my mistletoe brooch? Ufufu~ I'll take that as a promise. ✦", "ヤドリギのブローチに手を伸ばすなんて…約束ってことでいいのね、うふふ。", "Reaching for my mistletoe brooch? Ufufu, I will take that as a promise."],
+      ],
+      touchFace: [
+        ["Careful of my choker ribbon~ it's tied as tight as our bond. ♡", "首のリボンに気をつけて…私たちの絆と同じくらい固く結んであるの。", "Careful of my choker ribbon, it is tied as tight as our bond."],
+      ],
+      touchLegs: [
+        ["Velvet boots with little heels~ so I can follow you anywhere. ◈", "小さなヒールのベルベットブーツよ…あなたをどこまでも追いかけられるように。", "Velvet boots with little heels, so I can follow you anywhere."],
+      ],
+      idle: [
+        ["Brushing snow from my fur trim… you'll warm me up later, won't you~? ♡", "ファーについた雪を払っているの…あとで温めてくれるわよね？", "Brushing snow from my fur trim. You will warm me up later, won't you?"],
+      ],
+    },
+  };
 
   (window.CastRoster = window.CastRoster || {}).ayame = {
     name: 'Ayame', title: 'Devoted Obsession', kind: 'girl', voice: { pitch: 1.02, rate: 0.93, slot: 4 },
@@ -671,6 +729,7 @@
       },
     },
     lines: AYAME,
+    outfitLines: OUTFIT,
     moods: {
       hello: 'special', start: 'wink', startEasy: 'smug', welcome: 'special', restart: 'wink',
       draw: 'normal', pick: 'thinking', place: 'happy', reveal: 'wink', clearCol: 'smug', foundation: 'happy',

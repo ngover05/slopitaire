@@ -8,7 +8,7 @@
       ["Welcome to the table! Kick off your shoes, relax your feet, and let's play cards! ✦", "テーブルへようこそ！靴を脱いで足をリラックスさせて、さあカードをやろうぜ！", "Welcome to the table! Kick off your shoes, relax your feet, and let us play cards!"],
       ["You picked me?! Maşallah! My mustache literally curled up in pride! ⚡", "俺を選んでくれたのか！？マシャッラー！自慢の口ひげが嬉しさでクルッと跳ねたぜ！", "You picked me?! Mashallah! My mustache literally curled up in pride!"],
       ["Finally, a break from Windows drivers and ETW traces! Deal me something civilized! 🔥", "やっとWindowsドライバとETWトレースから解放されたぜ！まともなカードを配ってくれ！", "Finally, a break from Windows drivers and E T W traces! Deal me something civilized!"],
-      ["Turkish tea poured, mustache waxed, bare feet on the rug—Serhan is ready! ◈", "トルコ紅茶よし、口ひげのワックスよし、ラグの上の素足もよし…セルハン準備万端だ！", "Turkish tea poured, mustache waxed, bare feet on the rug, Serhan is ready!"],
+      ["Turkish tea poured, mustache waxed, bare feet on the rug—Serhan is ready! ◈", "トルコ紅茶よし、口ひげのワックスよし、ラグの上の素足もよし…セルハン準備万端だ！", "Turkish tea poured, mustache waxed, bare feet on the rug, Serhan is ready!", ['casual', 'beach']],
       ["Eyvallah, friend! No BSODs, no Ring 0 crashes—just fifty-two honest cards! ▶", "エイヴァッラー、相棒！ブルースクリーンもリングゼロのクラッシュもなし、正直な五十二枚だけだ！", "Eyvallah, friend! No blue screens, no Ring Zero crashes, just fifty two honest cards!"],
       ["Careful staring at the mustache—it's a Turkish masterpiece and it brings top-tier luck! ♪", "俺の口ひげに見惚れすぎるなよ？トルコの芸術品だし、最高の幸運を運んでくれるんだぜ！", "Careful staring at the mustache, it is a Turkish masterpiece and it brings top tier luck!"],
     ],
@@ -387,11 +387,11 @@
     ],
     touchLegs: [
       ["WHOA—going straight down toward the feet?! Haha, a fellow connoisseur, I see!! ★", "うおっ、真っ直ぐ足元へ向かったな！？ハハ、さては同好の士だな、わかってるじゃねえか！！", "Whoa, going straight down toward the feet?! Haha, a fellow connoisseur, I see!"],
-      ["Eyvallah!! Checking out the footwear—or hoping I'm barefoot in Beach mode?! ✦", "エイヴァッラー！！靴のチェックか、それともビーチモードの素足を期待してるのか！？", "Eyvallah! Checking out the footwear, or hoping I am barefoot in Beach mode?!"],
+      ["Eyvallah!! Checking out the footwear—or hoping I'm barefoot in Beach mode?! ✦", "エイヴァッラー！！靴のチェックか、それともビーチモードの素足を期待してるのか！？", "Eyvallah! Checking out the footwear, or hoping I am barefoot in Beach mode?!", ['default', 'casual', 'christmas']],
       ["Haha, maşallah! Honestly, great feet deserve appreciation—just don't tickle my soles!! ⚡", "ハハ、マシャッラー！正直いい足は愛でるべきだよな…ただ足の裏くすぐるのだけは勘弁な！！", "Haha, mashallah! Honestly, great feet deserve appreciation, just do not tickle my soles!"],
       ["Whoa, eyes up—well, actually, I totally understand looking down there, valla! ♡", "おっと目線は上…いや待て、そっち見たくなる気持ちは俺もめちゃくちゃわかるぜ、ヴァッラー！", "Whoa, eyes up, well, actually, I totally understand looking down there, valla!"],
       ["Careful! Tickle my ankle and I'll kick the whole NT Kernel Logger server off the desk! 🔥", "気をつけろよ！足首くすぐったらNTカーネルロガーのサーバーごと机から蹴り飛ばすぞ！", "Careful! Tickle my ankle and I will kick the whole N T Kernel Logger server off the desk!"],
-      ["Lost cursor down by my shoes? Haha—unlock my Beach skin if you want the full barefoot view! ◈", "靴のあたりでカーソル迷子か？ハハ、素足が見たいならビーチスキンを解放しな！", "Lost cursor down by my shoes? Haha, unlock my Beach skin if you want the full barefoot view!"],
+      ["Lost cursor down by my shoes? Haha—unlock my Beach skin if you want the full barefoot view! ◈", "靴のあたりでカーソル迷子か？ハハ、素足が見たいならビーチスキンを解放しな！", "Lost cursor down by my shoes? Haha, unlock my Beach skin if you want the full barefoot view!", ['default', 'casual', 'christmas']],
       ["Hehe, alright, foot inspection passed! Now scroll back up and clear those cards! ▶", "へへ、よしよし、足元チェック合格だ！さあ上へ戻ってカードを片づけようぜ！", "Hehe, alright, foot inspection passed! Now scroll back up and clear those cards!"],
     ],
   };
@@ -516,6 +516,80 @@
       ["Wrap play!! My mustache twitched—cleanest curve in the game! ✦", "ラッププレイだ！！俺の口ひげも反応したぜ、ゲーム一番の綺麗なカーブだな！", "Wrap play! My mustache twitched, cleanest curve in the game!"],
     ],
   });
+
+  // Lines about one outfit, said only while that skin is equipped (js/cast/cast.js merges them into the event pools).
+  const OUTFIT = {
+    default: {
+      themeChange: [
+        ["Istanbul Gentleman! Burgundy blazer, nazar pin, mustache waxed—classic! ✦", "イスタンブール・ジェントルマン！ボルドーのブレザーにナザールのピン、口ひげもバッチリだ！", "Istanbul gentleman! Burgundy blazer, nazar pin, mustache waxed, classic!"],
+        ["Sharp blazer, polished loafers—dressed for a winning hand, dostum! ★", "キリッとブレザーに磨いたローファー、勝ちに来た格好だぜ相棒！", "Sharp blazer, polished loafers, dressed for a winning hand, dostum!"],
+      ],
+      touchTorso: [
+        ["Careful with the nazar pin—it guards us from bad shuffles, valla! ◈", "ナザールのピンに気をつけろよ、悪いシャッフルから守ってくれてるんだぜ、ヴァッラー！", "Careful with the nazar pin, it guards us from bad shuffles, valla!"],
+      ],
+      touchHands: [
+        ["Firm handshake! A true gentleman never wrinkles his cuffs! ✦", "がっちり握手だ！真の紳士は袖口にシワを作らないんだぜ！", "Firm handshake! A true gentleman never wrinkles his cuffs!"],
+      ],
+      touchLegs: [
+        ["Leather loafers, buffed this morning! Though my feet would love some air… ★", "今朝磨いた革のローファーだ！まあ、足は外の空気を吸いたがってるけどな…", "Leather loafers, buffed this morning! Though my feet would love some air."],
+      ],
+      idle: [
+        ["Straightening my blazer while you think—gentlemen wait in style! ♪", "考えてる間にブレザー整えとくぜ…紳士はスタイリッシュに待つもんだ！", "Straightening my blazer while you think, gentlemen wait in style!"],
+      ],
+    },
+    casual: {
+      themeChange: [
+        ["Tea-House Lounge! Sleeves rolled, sandals on, çay brewing! ✦", "ティーハウス・ラウンジだ！袖まくってサンダル履いて、チャイも淹れたぜ！", "Tea house lounge! Sleeves rolled, sandals on, tea brewing!"],
+        ["Comfy henley, cuffed jeans—relaxed fit, relaxed toes, eyvallah! ♪", "楽なヘンリーネックに裾まくりジーンズ…ゆったり服にゆったりつま先、エイヴァッラー！", "Comfy henley, cuffed jeans, relaxed fit, relaxed toes, eyvallah!"],
+      ],
+      touchHands: [
+        ["Like the braided bracelet? Got it at the Grand Bazaar—haggled hard! ◈", "この編みブレスレット気に入ったか？グランドバザールで値切りまくって買ったんだぜ！", "Like the braided bracelet? Got it at the Grand Bazaar, haggled hard!"],
+      ],
+      touchTorso: [
+        ["Haha, the overshirt's linen—breathes great after three glasses of çay! ★", "ハハ、このシャツはリネンなんだ…チャイ三杯飲んでも涼しいぜ！", "Haha, the overshirt is linen, it breathes great after three glasses of tea!"],
+      ],
+      touchLegs: [
+        ["Leather sandals, dostum—the closest thing to barefoot that's tea-house legal! ✦", "革のサンダルだ相棒…ティーハウスで許される裸足に一番近い履き物さ！", "Leather sandals, dostum, the closest thing to barefoot that is tea house legal!"],
+      ],
+      idle: [
+        ["Wiggling my toes in these sandals while you think—take your time! ♪", "考えてる間、サンダルの中でつま先動かしとくぜ…ゆっくりでいいからな！", "Wiggling my toes in these sandals while you think, take your time!"],
+      ],
+    },
+    beach: {
+      themeChange: [
+        ["Antalya Resort, baby! Shirt open, shorts on, toes in the sand! 🔥", "アンタルヤ・リゾートだぜ！シャツ全開、短パン、つま先は砂の中！", "Antalya resort, baby! Shirt open, shorts on, toes in the sand!"],
+        ["Barefoot at last, maşallah! This is my natural habitat! ✦", "ついに裸足だ、マシャッラー！ここが俺の本来の居場所だぜ！", "Barefoot at last, mashallah! This is my natural habitat!"],
+      ],
+      touchTorso: [
+        ["Mind the sunglasses on my shirt—and the nazar keeps the sunburn away! ◈", "シャツのサングラスに気をつけろよ、日焼けはナザールが防いでくれるんだ！", "Mind the sunglasses on my shirt, and the nazar keeps the sunburn away!"],
+        ["The tile pattern? İznik style, dostum—wearable art! ✦", "このタイル柄か？イズニック風だぜ相棒、着るアートだ！", "The tile pattern? Iznik style, dostum, wearable art!"],
+      ],
+      touchLegs: [
+        ["Haha! Bare feet, warm sand, zero socks—you found paradise, friend! ★", "ハハ！素足に熱い砂、靴下ゼロ…楽園を見つけたな、友よ！", "Haha! Bare feet, warm sand, zero socks, you found paradise, friend!"],
+      ],
+      idle: [
+        ["Burying my feet in the sand while you plan—no rush, valla! ♪", "考えてる間、足を砂に埋めとくぜ…急がなくていいぞ、ヴァッラー！", "Burying my feet in the sand while you plan, no rush, valla!"],
+      ],
+    },
+    christmas: {
+      themeChange: [
+        ["Winter Lounge! Velvet blazer, cozy sweater, and a holly pin for luck! ✦", "ウィンター・ラウンジだ！ベルベットのブレザーに温かいセーター、幸運のヒイラギピンもな！", "Winter lounge! Velvet blazer, cozy sweater, and a holly pin for luck!"],
+        ["Scarf on, shoes on—don't worry, they come off by the fireplace! ★", "マフラーよし、靴よし…心配すんな、暖炉の前ではちゃんと脱ぐからな！", "Scarf on, shoes on, don't worry, they come off by the fireplace!"],
+      ],
+      touchTorso: [
+        ["Feel that velvet? Softer than a freshly groomed mustache, maşallah! ◈", "このベルベットの手触りどうだ？手入れしたての口ひげより柔らかいぜ、マシャッラー！", "Feel that velvet? Softer than a freshly groomed mustache, mashallah!"],
+      ],
+      touchFace: [
+        ["Careful, the scarf's wrapped just right—took me three tries, valla! ✦", "マフラーに気をつけろよ、ちょうどいい巻き方になるまで三回かかったんだ、ヴァッラー！", "Careful, the scarf is wrapped just right, it took me three tries, valla!"],
+      ],
+      touchLegs: [
+        ["Winter shoes, wool socks… my poor toes are hibernating, dostum! ★", "冬の靴にウールの靴下…俺のつま先は冬眠中だぜ、相棒！", "Winter shoes, wool socks, my poor toes are hibernating, dostum!"],
+      ],
+      idle: [
+        ["Warming my hands in these velvet sleeves while you think! ♪", "考えてる間、ベルベットの袖で手を温めとくぜ！", "Warming my hands in these velvet sleeves while you think!"],
+      ],
+    },
+  };
 
   (window.CastRoster = window.CastRoster || {}).serhan = {
     name: 'Serhan', title: 'Mustache Maverick', kind: 'girl', gender: 'male',
@@ -684,6 +758,7 @@
       },
     },
     lines: SERHAN,
+    outfitLines: OUTFIT,
     moods: {
       hello: 'smug', start: 'smug', startEasy: 'wink', welcome: 'happy', restart: 'thinking',
       draw: 'normal', pick: 'thinking', place: 'happy', reveal: 'wink', clearCol: 'cheer', foundation: 'smug',

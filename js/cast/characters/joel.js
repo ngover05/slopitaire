@@ -10,7 +10,7 @@
       ["You picked me?! Qué chido!! Once I win that million-dollar proof prize, tacos are on me! ✦", "俺を選んでくれたのか！？ケチード！！証明の賞金百万ドル取ったらタコスおごるぜ！", "You picked me?! Que chido! Once I win that million dollar proof prize, tacos are on me!"],
       ["Yes, the brown cat hat stays ON during math proofs and solitaire! Pure yolo swag! ◈", "そう、茶色の猫帽子は証明中もソリティア中も脱がねえぜ！これぞヨロスワッグ！", "Yes, the brown cat hat stays on during math proofs and solitaire! Pure yolo swag!"],
       ["If solitaire reduces to 3-SAT, then beating this deal makes us geniuses! Vamos! 🔥", "ソリティアがスリーサットに帰着できるなら、これを解く俺たちは天才だぜ！バモス！", "If solitaire reduces to three sat, then beating this deal makes us geniuses! Vamos!"],
-      ["Joel reporting in! Napkin proofs ready, pink hoodie energy at max—let's vibe! ♪", "ジョエル参上だぜ！ナプキン証明も準備オーケー、ピンクパーカー魂全開でいこう！", "Joel reporting in! Napkin proofs ready, pink hoodie energy at max, let us vibe!"],
+      ["Joel reporting in! Napkin proofs ready, pink hoodie energy at max—let's vibe! ♪", "ジョエル参上だぜ！ナプキン証明も準備オーケー、ピンクパーカー魂全開でいこう！", "Joel reporting in! Napkin proofs ready, pink hoodie energy at max, let us vibe!", ['casual']],
     ],
     start: [
       ["¡Ándale! Fresh deal—time to solve this board in O(n) with maximum yolo swag! ⚡", "アンダレ！新しい配りだぜ！ヨロスワッグ全開のオーエヌでぶち抜くぞ！", "Andale! Fresh deal, time to solve this board in Big O of n with maximum yolo swag!"],
@@ -25,7 +25,7 @@
       ["Ooh, a polynomial-time warm-up! Guaranteed solution, pure yolo swag! ★", "おっ、多項式時間のウォームアップだな！解の存在保証つき、ヨロスワッグ！", "Ooh, a polynomial time warm up! Guaranteed solution, pure yolo swag!"],
       ["Qué chido! A cozy winnable seed—like a proof where every lemma clicks! ✦", "ケチード！ちゃんと解ける優しいシードだ！全補題が一発で噛み合う証明みたいだぜ！", "Que chido! A cozy winnable seed, like a proof where every lemma clicks!"],
       ["Zero deadlocks verified! Even my sketchy napkin verifier signed off on this one! ◈", "詰みなし確認済み！俺の怪しいナプキン検証器もオーケー出したぜ！", "Zero deadlocks verified! Even my sketchy napkin verifier signed off on this one!"],
-      ["Relaxed mode! Feels as comfy as chilling in my light pink hoodie and jeans! 🐾", "リラックスモードだな！薄ピンクのパーカーとジーンズでくつろぐみたいに快適だぜ！", "Relaxed mode! Feels as comfy as chilling in my light pink hoodie and jeans!"],
+      ["Relaxed mode! Feels as comfy as chilling in my light pink hoodie and jeans! 🐾", "リラックスモードだな！薄ピンクのパーカーとジーンズでくつろぐみたいに快適だぜ！", "Relaxed mode! Feels as comfy as chilling in my light pink hoodie and jeans!", ['casual']],
       ["Easy deal?! ¡Órale! Let's speedrun this in O(1) vibes! ⚡", "イージー配りか！？オラレ！オーワンのノリで爆速クリアしちまおうぜ！", "Easy deal?! Orale! Let us speedrun this in Big O of one vibes!"],
       ["A clean training instance—time to flex those heuristics, compa! ▶", "素直な練習問題だぜ！自慢のヒューリスティックを見せつけてやれ、相棒！", "A clean training instance, time to flex those heuristics, compa!"],
     ],
@@ -43,7 +43,7 @@
       ["Welcome home! I didn't touch a single card—my verifier kept the state exact! ◈", "おかえり！カードは一枚も動かしてねえよ、俺の検証器が盤面を完璧に守ったぜ！", "Welcome home! I did not touch a single card, my verifier kept the state exact!"],
       ["You returned! Qué chido! Grab the deck and let's pick up our proof! ⚡", "戻ってきたな！ケチード！さあ山札握って証明の続きをやろうぜ！", "You returned! Que chido! Grab the deck and let us pick up our proof!"],
       ["Miss me? I adjusted my glasses like forty times waiting for you, haha! ✦", "寂しかったか？お前を待つ間、四十回くらいメガネ直してたぜ、ハハ！", "Miss me? I adjusted my glasses like forty times waiting for you, haha!"],
-      ["Back in action! Cat hat's fluffy, snacks are close, let's get rolling! ▶", "復帰戦だな！猫帽子もフワフワ、おやつも近くにある、さあ始めようぜ！", "Back in action! Cat hat is fluffy, snacks are close, let us get rolling!"],
+      ["Back in action! Cat hat's fluffy, snacks are close, let's get rolling! ▶", "復帰戦だな！猫帽子もフワフワ、おやつも近くにある、さあ始めようぜ！", "Back in action! Cat hat is fluffy, snacks are close, let us get rolling!", ['default', 'casual', 'christmas']],
     ],
     draw: [
       ["Flipping from the stock! Come on, deterministic luck, don't fail us! ◈", "山札めくるぜ！頼むぞ決定論的ラック、俺たちを裏切るな！", "Flipping from the stock! Come on, deterministic luck, do not fail us!"],
@@ -119,7 +119,7 @@
       ["Vamos, compa!! Keep that multiplier climbing to infinity!! ★", "バモス相棒！！その倍率を無限大までぶち上げろ！！", "Vamos, compa! Keep that multiplier climbing to infinity!"],
       ["Every move chaining in linear time! Qué chido!! ◈", "全手が線形時間で繋がってるぞ！ケチード！！", "Every move chaining in linear time! Que chido!"],
       ["Yolo swag streak engaged!! Don't stop, don't blink, keep rolling!! ✦", "ヨロスワッグ連鎖発動！！止まるな、まばたきすんな、そのまま行け！！", "Yolo swag streak engaged! Do not stop, do not blink, keep rolling!"],
-      ["Ooh, that rhythm's got me bouncing in my hoodie!! Keep it alive!! ♪", "おおっ、そのリズムでパーカーのまま跳ねちまいそうだぜ！！繋げ繋げ！！", "Ooh, that rhythm has got me bouncing in my hoodie! Keep it alive!"],
+      ["Ooh, that rhythm's got me bouncing in my hoodie!! Keep it alive!! ♪", "おおっ、そのリズムでパーカーのまま跳ねちまいそうだぜ！！繋げ繋げ！！", "Ooh, that rhythm has got me bouncing in my hoodie! Keep it alive!", ['casual']],
     ],
     suitDone: [
       ["ALL THIRTEEN!! Q.E.D.!! One whole suit proven from Ace to King!! ⚡", "十三枚コンプリート！！キューイーディー！！エースからキングまで完全証明だ！！", "All thirteen! Q E D! One whole suit proven from Ace to King!"],
@@ -203,7 +203,7 @@
       ["Counterexample found! Haha—now we know what NOT to do next round! ◈", "反例が見つかったな！ハハ、これで次の局でやっちゃいけない手がわかったぜ！", "Counterexample found! Haha, now we know what not to do next round!"],
       ["Chin up, partner! I've failed like ninety P = NP proofs and I'm still grinning! ★", "元気出せ相棒！俺なんてピーイコールエヌピーの証明に九十回失敗しても笑ってるぜ！", "Chin up, partner! I have failed like ninety P equals N P proofs and I am still grinning!"],
       ["Rough seed! Let's grab a quick breath and run it back—¡ándale! ⚡", "キツいシードだったな！ひと息ついたらすぐリベンジだ、アンダレ！", "Rough seed! Let us grab a quick breath and run it back, andale!"],
-      ["One L can't touch our spirit! My pink hoodie's still cozy and I'm ready! ✦", "一敗くらいじゃ俺たちの心は折れねえ！ピンクパーカーも暖かいし次いくぞ！", "One loss cannot touch our spirit! My pink hoodie is still cozy and I am ready!"],
+      ["One L can't touch our spirit! My pink hoodie's still cozy and I'm ready! ✦", "一敗くらいじゃ俺たちの心は折れねえ！ピンクパーカーも暖かいし次いくぞ！", "One loss cannot touch our spirit! My pink hoodie is still cozy and I am ready!", ['casual']],
       ["Exponential luck got us that time—let's shuffle a fairer board! ▶", "今回は指数レベルの不運だったな！もっとフェアな盤面を配り直そうぜ！", "Exponential luck got us that time, let us shuffle a fairer board!"],
       ["Hey, you fought hard till the end! Ready for round two whenever you are! ♡", "おい、最後までめちゃくちゃ粘ったぞ！いつでも二回戦付き合うからな！", "Hey, you fought hard till the end! Ready for round two whenever you are!"],
     ],
@@ -211,7 +211,7 @@
       ["Psst, compa! Deep in thought, or secretly solving P = NP without me?! ◈", "おい相棒！深く考え中か、それとも俺抜きでピーイコールエヌピー解いてるのか！？", "Psst, compa! Deep in thought, or secretly solving P equals N P without me?!"],
       ["Take your time! I'm just doodling Turing machines on a napkin over here… 🐾", "ゆっくりでいいぜ！俺はこっちでナプキンにチューリングマシン落書きしてるから…", "Take your time! I am just doodling Turing machines on a napkin over here."],
       ["Wait—are you admiring my cool brown cat hat? Totally understandable! ★", "おっ、俺のイケてる茶色い猫帽子に見惚れてるのか？まあ無理もねえよな！", "Wait, are you admiring my cool brown cat hat? Totally understandable!"],
-      ["No rush! Pulling my pink hoodie sleeves comfy while you plot the next step~ ✦", "急がなくていいぜ！お前が作戦練ってる間、ピンクパーカーの袖でのんびり待ってるよ！", "No rush! Getting comfy while you plot the next step."],
+      ["No rush! Pulling my pink hoodie sleeves comfy while you plot the next step~ ✦", "急がなくていいぜ！お前が作戦練ってる間、ピンクパーカーの袖でのんびり待ってるよ！", "No rush! Getting comfy while you plot the next step.", ['casual']],
       ["Earth to genius! My glasses are ready whenever you spot the next link! ⚡", "天才くんおーい！次の繋がりが見えたらいつでも言ってくれ、メガネ準備万端だぜ！", "Earth to genius! My glasses are ready whenever you spot the next link!"],
       ["Hmm… if I wait long enough, does the board solve itself? Nope, still O(2^n)! ▶", "うーん…このまま待ってたら盤面が勝手に解けたりしないか？ダメか、まだ指数時間だな！", "Hmm, if I wait long enough, does the board solve itself? Nope, still exponential!"],
       ["Qué onda? Stretching my arms while the cards nap—poke a lane when ready! ♪", "ケオンダ？カードがお昼寝してる間に背伸びしてるぜ、準備できたら動かしな！", "Que onda? Stretching my arms while the cards nap, poke a lane when ready!"],
@@ -229,7 +229,7 @@
       ["Tweaking parameters?! Ooh, tuning hyperparameters is half of computer science! ◈", "パラメータ調整中か！？おっ、設定チューニングは情報科学の半分だぜ！", "Tweaking parameters?! Ooh, tuning settings is half of computer science!"],
       ["Make it super comfy! Just don't turn off my cat-hat commentary, compa! 🐾", "最高に快適にしろよ！ただ俺の猫帽子トークだけはミュートすんなよ、相棒！", "Make it super comfy! Just do not turn off my cat hat commentary, compa!"],
       ["Customizing the rig? Qué chido! Pick whatever keeps your brain humming! ★", "環境カスタムか？ケチード！頭が一番冴える設定を選んでくれよな！", "Customizing the setup? Que chido! Pick whatever keeps your brain humming!"],
-      ["Check out the skins tab too—my light pink hoodie and jeans are elite! ✦", "スキン画面も覗いてみろよ！俺の薄ピンクパーカーとジーンズ、マジ最高だぜ！", "Check out the skins tab too, my light pink hoodie and jeans are elite!"],
+      ["Check out the skins tab too—my light pink hoodie and jeans are elite! ✦", "スキン画面も覗いてみろよ！俺の薄ピンクパーカーとジーンズ、マジ最高だぜ！", "Check out the skins tab too, my light pink hoodie and jeans are elite!", ['default', 'beach', 'christmas']],
       ["Optimizing the UX! Pushing my glasses up—respect the clean config! ⚡", "操作性の最適化だな！メガネをクイッと…綺麗な設定にリスペクトだぜ！", "Optimizing the setup! Pushing my glasses up, respect the clean config!"],
       ["All tuned up? ¡Ándale! Let's get back to cracking this deck! ▶", "調整終わったか？アンダレ！さっそく山札攻略に戻ろうぜ！", "All tuned up? Andale! Let us get back to cracking this deck!"],
     ],
@@ -263,7 +263,7 @@
       ["THIRTY STRAIGHT!! ¡ÓRALE!! 3.0x TRIPLE APEX!! Legendary yolo swag!! 🔥", "三十連続！！オラレ！！三倍エイペックスだ！！伝説のヨロスワッグ！！", "Thirty straight! Orale! Three times triple apex! Legendary yolo swag!"],
       ["NO MANCHES!! 30+ COMBO!! Hand over the million-dollar Millennium Prize!! ★", "ノマンチェス！！三十連オーバー！！ミレニアム懸賞の百万ドルを今すぐよこせ！！", "No manches! Thirty plus combo! Hand over the million dollar Millennium Prize!"],
       ["GOLDEN APEX!! My brown eyes have NEVER witnessed math this pure!! ◈", "ゴールデンエイペックス！！こんな純粋な数学の奇跡、俺の茶色い目でも初めて見たぜ！！", "Golden apex! My brown eyes have never witnessed math this pure!"],
-      ["UNSTOPPABLE 30x!! My cat hat, glasses, and hoodie are all glowing!! 🐾", "無敵の三十コンボ！！猫帽子もメガネもパーカーも全部光り輝いてるぜ！！", "Unstoppable thirty! My cat hat, glasses, and hoodie are all glowing!"],
+      ["UNSTOPPABLE 30x!! My cat hat, glasses, and hoodie are all glowing!! 🐾", "無敵の三十コンボ！！猫帽子もメガネもパーカーも全部光り輝いてるぜ！！", "Unstoppable thirty! My cat hat, glasses, and hoodie are all glowing!", ['casual']],
       ["TRIPLE MULTIPLIER!! Q.E.D. on the entire universe—vamos!! ✦", "倍率三倍！！全宇宙に対してキューイーディー宣言だ、バモス！！", "Triple multiplier! Q E D on the entire universe, vamos!"],
       ["30x GOD TIER!! You're not playing solitaire, you're rewriting complexity theory!! ♡", "神域三十コンボ！！お前もうソリティアじゃなくて計算量理論を書き換えてるぞ！！", "Thirty god tier! You are not playing solitaire, you are rewriting complexity theory!"],
     ],
@@ -338,13 +338,13 @@
     musicChange: [
       ["Ooh, new track?! ¡Órale, this beat makes my cat ears bob! ♪", "おっ、新しい曲か！？オラレ、このビートで猫耳が揺れちまうぜ！", "Ooh, new track?! Orale, this beat makes my cat ears bob!"],
       ["Qué chido playlist!! Perfect study music for cracking P = NP! ★", "ケチードな選曲だな！！ピーイコールエヌピー攻略に最高の作業用ビージーエムだぜ！", "Que chido playlist! Perfect study music for cracking P equals N P!"],
-      ["Fresh BGM! My sneakers are already tapping along—vamos! ✦", "新しいビージーエムだ！スニーカーが勝手にリズム刻んでるぜ、バモス！", "Fresh music! My sneakers are already tapping along, vamos!"],
+      ["Fresh BGM! My sneakers are already tapping along—vamos! ✦", "新しいビージーエムだ！スニーカーが勝手にリズム刻んでるぜ、バモス！", "Fresh music! My sneakers are already tapping along, vamos!", ['casual']],
       ["Nice audio swap, compa! Nothing beats solving cards to a banger! ⚡", "いい選曲チェンジだな相棒！最高な曲聴きながら解くカードは格別だぜ！", "Nice audio swap, compa! Nothing beats solving cards to a banger!"],
       ["Ooh, groovy vibes! Let's sync our combos straight to the tempo! ◈", "おお、ノリノリの雰囲気だな！曲のテンポに合わせてコンボ繋ごうぜ！", "Ooh, groovy vibes! Let us sync our combos straight to the tempo!"],
       ["DJ compa on the decks! Crank it up and keep dealing! 🔥", "ディージェイ相棒のお出ましだな！ノリを上げてどんどん配ろうぜ！", "D J compa on the decks! Crank it up and keep dealing!"],
     ],
     themeChange: [
-      ["¡Órale, fresh look!! Does my light pink hoodie pop against this vibe?! ✦", "オラレ、新しい見た目だな！！この背景に俺の薄ピンクパーカー映えてるか！？", "Orale, fresh look! Does my light pink hoodie pop against this vibe?!"],
+      ["¡Órale, fresh look!! Does my light pink hoodie pop against this vibe?! ✦", "オラレ、新しい見た目だな！！この背景に俺の薄ピンクパーカー映えてるか！？", "Orale, fresh look! Does my light pink hoodie pop against this vibe?!", ['casual']],
       ["New palette! My brown cat hat matches EVERYTHING—it's a mathematical theorem! 🐾", "新しい配色だ！俺の茶色い猫帽子は何にでも合うって数学の定理で決まってるぜ！", "New palette! My brown cat hat matches everything, it is a mathematical theorem!"],
       ["Qué chido theme!! Cozy lighting makes the card ranks super crisp! ★", "ケチードなテーマだな！！いい照明のおかげで数字もくっきり見やすいぜ！", "Que chido theme! Cozy lighting makes the card ranks super crisp!"],
       ["Redecorating mid-proof?! Love the style—pure aesthetic yolo swag! ◈", "証明の途中で模様替えか！？センス最高だな、美的ヨロスワッグだぜ！", "Redecorating mid proof?! Love the style, pure aesthetic yolo swag!"],
@@ -352,7 +352,7 @@
       ["Fresh stage mood, compa! Now let's paint it with combos! ▶", "ステージの空気変わったな相棒！さあコンボで彩っていこうぜ！", "Fresh stage mood, compa! Now let us paint it with combos!"],
     ],
     touchHead: [
-      ["Haha, hands on the brown cat hat!! Softest lucky charm on campus, right?! 🐾", "ハハ、茶色の猫帽子に触ったな！！キャンパスで一番フワフワな幸運アイテムだろ！？", "Haha, hands on the brown cat hat! Softest lucky charm on campus, right?!"],
+      ["Haha, hands on the brown cat hat!! Softest lucky charm on campus, right?! 🐾", "ハハ、茶色の猫帽子に触ったな！！キャンパスで一番フワフワな幸運アイテムだろ！？", "Haha, hands on the brown cat hat! Softest lucky charm on campus, right?!", ['default', 'casual', 'christmas']],
       ["¡Órale, careful of the cat ears! They're antennas for P = NP inspiration!! ★", "オラレ、猫耳に気をつけろよ！ピーイコールエヌピーのひらめき受信アンテナなんだぜ！！", "Orale, careful of the cat ears! They are antennas for P equals N P inspiration!"],
       ["Boop the hat, get good RNG—that's Joel's First Law of Solitaire! ◈", "帽子をポンポンすれば引き運アップ！これがジョエルのソリティア第一法則だぜ！", "Tap the hat, get good luck, that is Joel's First Law of Solitaire!"],
       ["No manches, you love the cat hat, don't you?! Honestly, same—it's peak drip! ⚡", "ノマンチェス、お前もこの猫帽子気に入ったろ！？正直俺も最高にイカしてると思うぜ！", "No manches, you love the cat hat, do you not?! Honestly, same, it is peak style!"],
@@ -379,18 +379,18 @@
     ],
     touchTorso: [
       ["WHOA, haha—ticklish!! Aguas with the pokes, compa!! ⚡", "うおっ、ハハ、くすぐったいって！！ツンツンはアグアスだぜ相棒！！", "Whoa, haha, ticklish! Aguas with the pokes, compa!"],
-      ["Hey, feeling the fabric? Nothing beats a cozy light pink hoodie, right?! ✦", "おっ、生地チェックか？やっぱり薄ピンクのパーカーが一番落ち着くよな！？", "Hey, feeling the fabric? Nothing beats a cozy light pink hoodie, right?!"],
+      ["Hey, feeling the fabric? Nothing beats a cozy light pink hoodie, right?! ✦", "おっ、生地チェックか？やっぱり薄ピンクのパーカーが一番落ち着くよな！？", "Hey, feeling the fabric? Nothing beats a cozy light pink hoodie, right?!", ['casual']],
       ["Careful of my pockets—I've got like twelve crumpled P = NP napkins in there! ◈", "ポケット気をつけろよ、くしゃくしゃのピーイコールエヌピー証明ナプキンが十二枚入ってるぜ！", "Careful of my pockets, I have like twelve crumpled P equals N P napkins in there!"],
-      ["No manches, don't mess up my drip! Cat hat plus pink hoodie is sacred mathwear! 🐾", "ノマンチェス、コーデ崩すなよ！猫帽子にピンクパーカーは神聖な数学ウェアなんだぜ！", "No manches, do not mess up my style! Cat hat plus pink hoodie is sacred mathwear!"],
+      ["No manches, don't mess up my drip! Cat hat plus pink hoodie is sacred mathwear! 🐾", "ノマンチェス、コーデ崩すなよ！猫帽子にピンクパーカーは神聖な数学ウェアなんだぜ！", "No manches, do not mess up my style! Cat hat plus pink hoodie is sacred mathwear!", ['casual']],
       ["Haha, poking my chest? Heart's beating in steady O(1) rhythm—totally chill! ★", "ハハ、胸元ツンツンか？心臓はオーワンの安定ビートだぜ、余裕余裕！", "Haha, poking my chest? Heart is beating in steady rhythm, totally chill!"],
       ["Oof—surprise poke! Alright, focus up, the cards are over THERE! ▶", "おわっ、不意打ちかよ！ほらほら集中だ、カードはあっちだぜ！", "Oof, surprise poke! Alright, focus up, the cards are over there!"],
     ],
     touchLegs: [
-      ["WHOA, eyes up here, compa!! The cards aren't hiding down by my jeans!! ⚡", "うおっ、目線は上だ上、相棒！！カードは俺のジーンズの下に隠れてねえぜ！！", "Whoa, eyes up here, compa! The cards are not hiding down by my jeans!"],
-      ["No manches, checking out my comfy jeans and kicks?! Peak campus style! 🐾", "ノマンチェス、自慢のジーンズと靴をチェックしてるのか！？キャンパス最強コーデだろ！", "No manches, checking out my comfy jeans and sneakers?! Peak campus style!"],
+      ["WHOA, eyes up here, compa!! The cards aren't hiding down by my jeans!! ⚡", "うおっ、目線は上だ上、相棒！！カードは俺のジーンズの下に隠れてねえぜ！！", "Whoa, eyes up here, compa! The cards are not hiding down by my jeans!", ['casual']],
+      ["No manches, checking out my comfy jeans and kicks?! Peak campus style! 🐾", "ノマンチェス、自慢のジーンズと靴をチェックしてるのか！？キャンパス最強コーデだろ！", "No manches, checking out my comfy jeans and sneakers?! Peak campus style!", ['casual']],
       ["Aguas!! Tickle my knee and I'll drop my whole stack of algorithm notes!! 🔥", "アグアス！！膝くすぐったらアルゴリズムのノート全部ぶちまけるぞ！！", "Aguas! Tickle my knee and I will drop my whole stack of algorithm notes!"],
       ["Haha, lost cursor?! Foundations are way up north, genius! ★", "ハハ、カーソル迷子か！？組札はずっと北のほうだぜ、天才くん！", "Haha, lost cursor?! Foundations are way up north, genius!"],
-      ["Hey, these pants survived three all-nighters trying to crack NP-completeness! ◈", "おい、このズボンはエヌピー完全問題と戦った徹夜三回を生き抜いた相棒なんだぜ！", "Hey, these pants survived three all nighters trying to crack N P completeness!"],
+      ["Hey, these pants survived three all-nighters trying to crack NP-completeness! ◈", "おい、このズボンはエヌピー完全問題と戦った徹夜三回を生き抜いた相棒なんだぜ！", "Hey, these pants survived three all nighters trying to crack N P completeness!", ['default', 'casual', 'christmas']],
       ["Eek—jumped a little! Haha, good reflexes though—now aim 'em at the felt! ✦", "うわっ、ちょっとビクッとしたぜ！ハハ、その素早い手はテーブルに向けてくれよ！", "Jumped a little! Haha, good reflexes though, now aim them at the table!"],
       ["Zero moves down by my shoes! Scroll that pointer back up—¡ándale! ▶", "靴のあたりに合法手はないぜ！ポインタ上へ戻せ、アンダレ！", "Zero moves down by my shoes! Move that pointer back up, andale!"],
     ],
@@ -425,7 +425,7 @@
       ["TriPeaks!! Up one, down one—longest path problem, here we come!! ⛰", "トライピークス！！一つ上か下へ繋ぐ最長パス問題だ、いくぜ！！", "TriPeaks! Up one, down one, longest path problem, here we come!"],
       ["Three mountains to conquer! Remember Kings and Aces wrap around, compa! ★", "三つの山を制覇するぞ！キングとエースは繋がるって忘れんなよ、相棒！", "Three mountains to conquer! Remember Kings and Aces wrap around, compa!"],
       ["¡Ándale! Chain big runs before drawing—multiplier sky's the limit! ⚡", "アンダレ！引く前にデカいランを繋げ、倍率は青天井だぜ！", "Andale! Chain big runs before drawing, multiplier sky is the limit!"],
-      ["Qué chido, mountain hiking in my cozy pink hoodie and cat hat! 🐾", "ケチード、薄ピンクパーカーと猫帽子で三山ハイキングといこうぜ！", "Que chido, mountain hiking in my cozy pink hoodie and cat hat!"],
+      ["Qué chido, mountain hiking in my cozy pink hoodie and cat hat! 🐾", "ケチード、薄ピンクパーカーと猫帽子で三山ハイキングといこうぜ！", "Que chido, mountain hiking in my cozy pink hoodie and cat hat!", ['casual']],
       ["Let's flatten all three peaks with pure combo yolo swag! ◈", "コンボのヨロスワッグ全開で三つの山頂ぜんぶ制覇してやろうぜ！", "Let us flatten all three peaks with pure combo yolo swag!"],
     ],
     spiderRun: [
@@ -516,6 +516,64 @@
       ["Wrap play!! My glasses glinted—didn't even break stride! 🐾", "ラッププレイだ！！メガネがキランと光ったぜ、勢いそのままいけ！", "Wrap play! My glasses glinted, did not even break stride!"],
     ],
   });
+
+  // Lines about one outfit, said only while that skin is equipped (js/cast/cast.js merges them into the event pools).
+  const OUTFIT = {
+    default: {
+      themeChange: [
+        ["Schoolboy Uniform! Blazer, tie, cat hat—dress code technically satisfied! ✦", "スクールボーイ制服だ！ブレザーにネクタイに猫帽子、服装規定は一応クリアだぜ！", "Schoolboy uniform! Blazer, tie, cat hat, dress code technically satisfied!"],
+        ["Formal mode! This tie is striped like a well-ordered proof, compa! ◈", "フォーマルモードだ！このネクタイの縞は整った証明みたいだろ、相棒！", "Formal mode! This tie is striped like a well ordered proof, compa!"],
+      ],
+      touchTorso: [
+        ["Whoa, don't loosen the tie! It took me O(n²) tries to knot it! ⚡", "うおっ、ネクタイ緩めんなよ！結ぶのにエヌ二乗回かかったんだぜ！", "Whoa, don't loosen the tie! It took me n squared tries to knot it!"],
+      ],
+      touchHands: [
+        ["Blazer-cuff dap! Very professional, very yolo swag! ✦", "ブレザーの袖口でダップだ！超プロっぽくて、超ヨロスワッグ！", "Blazer cuff dap! Very professional, very yolo swag!"],
+      ],
+      touchLegs: [
+        ["Loafers polished for the math olympiad—no moves hiding down there, compa! ▶", "数学オリンピック用に磨いたローファーだぜ…下に合法手は隠れてねえぞ、相棒！", "Loafers polished for the math olympiad, no moves hiding down there, compa!"],
+      ],
+      idle: [
+        ["Straightening my tie while you search the tree—no rush! ★", "お前が探索木を調べてる間、ネクタイ直しとくぜ…急がなくていいからな！", "Straightening my tie while you search the tree, no rush!"],
+      ],
+    },
+    beach: {
+      themeChange: [
+        ["Boardwalk mode! Hibiscus shirt, board shorts, and a surfboard full of proofs! 🐾", "ボードウォークモードだ！ハイビスカスシャツにボードショーツ、証明だらけのサーフボード！", "Boardwalk mode! Hibiscus shirt, board shorts, and a surfboard full of proofs!"],
+        ["Straw cat hat for summer! Same ears, way more ventilation, compa! ✦", "夏用の麦わら猫帽子だ！耳はそのまま、通気性は段違いだぜ相棒！", "Straw cat hat for summer! Same ears, way more ventilation, compa!"],
+      ],
+      touchHead: [
+        ["Careful, the straw cat hat's woven tight—each ear's a perfect cone! ◈", "気をつけろ、麦わら猫帽子はきっちり編んであるんだ…耳はどっちも完璧な円錐だぜ！", "Careful, the straw cat hat is woven tight, each ear is a perfect cone!"],
+      ],
+      touchTorso: [
+        ["Ooh, feeling the hibiscus print? Loud shirt, louder theorems! 🔥", "おっ、ハイビスカス柄が気になるか？派手なシャツに、もっと派手な定理だぜ！", "Ooh, feeling the hibiscus print? Loud shirt, louder theorems!"],
+      ],
+      touchHands: [
+        ["Hands off the surfboard, compa—Euler's identity is load-bearing! ⚡", "サーフボードには触んなよ相棒、オイラーの等式が強度を支えてるんだ！", "Hands off the surfboard, compa, Euler's identity is load bearing!"],
+      ],
+      touchLegs: [
+        ["Board shorts and flip-flops! Peak beach-campus style—no cards down here! 🐾", "ボードショーツにビーサン！ビーチキャンパス最強コーデ、カードは下にないぜ！", "Board shorts and flip flops! Peak beach campus style, no cards down here!"],
+      ],
+    },
+    christmas: {
+      themeChange: [
+        ["Fireside Cheer! Ugly sweater, plaid scarf, and the cat hat, obviously! 🐾", "ファイアサイド・チアだ！ダサかわセーターにチェックのマフラー、もちろん猫帽子もな！", "Fireside cheer! Ugly sweater, plaid scarf, and the cat hat, obviously!"],
+        ["This sweater's snowflakes have perfect six-fold symmetry—I checked! ✦", "このセーターの雪の結晶、完璧な六回対称なんだぜ…確認済みだ！", "This sweater's snowflakes have perfect six fold symmetry, I checked!"],
+      ],
+      touchTorso: [
+        ["Ugly sweater? Nah, it's a beautiful sweater with ugly-sweater energy, compa! ◈", "ダサいセーター？いや、ダサセーターの魂を持った美しいセーターだぜ相棒！", "Ugly sweater? Nah, it is a beautiful sweater with ugly sweater energy, compa!"],
+      ],
+      touchFace: [
+        ["Careful, the scarf's tucked in just right—don't fog my glasses! ⚡", "マフラーちょうどいい感じに巻いてるんだ、メガネ曇らせんなよ！", "Careful, the scarf is tucked in just right, don't fog my glasses!"],
+      ],
+      touchHands: [
+        ["Cold hands? Stick 'em in my coat pockets—hand warmers AND napkin proofs in there! ✦", "手が冷たいか？コートのポケットに入れろよ…カイロもナプキン証明も入ってるぜ！", "Cold hands? Stick them in my coat pockets, hand warmers and napkin proofs in there!"],
+      ],
+      touchLegs: [
+        ["Winter shoes, wool socks—toes cozy, brain cozy, let's keep solving! ▶", "冬靴にウールの靴下…つま先もポカポカ、頭もポカポカ、解き続けようぜ！", "Winter shoes, wool socks, toes cozy, brain cozy, let's keep solving!"],
+      ],
+    },
+  };
 
   (window.CastRoster = window.CastRoster || {}).joel = {
     name: 'Joel', title: 'P=NP Dreamer', kind: 'girl', gender: 'male',
@@ -684,6 +742,7 @@
       },
     },
     lines: JOEL,
+    outfitLines: OUTFIT,
     moods: {
       hello: 'cheer', start: 'hype', startEasy: 'wink', welcome: 'happy', restart: 'wink',
       draw: 'normal', pick: 'thinking', place: 'happy', reveal: 'wink', clearCol: 'cheer', foundation: 'smug',

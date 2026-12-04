@@ -1,5 +1,5 @@
-/* Slopitaire — the companion cast: the roster (js/cast/characters/*.js), picking voice lines without repeats, and
- * fallbacks for events a companion has no lines for. */
+/* Slopitaire — the companion cast: the roster (js/cast/characters/*.js), picking voice lines without repeats (and only
+ * the outfit lines that fit the equipped skin), and fallbacks for events a companion has no lines for. */
 const Cast = (() => {
   'use strict';
   const { MOODS, deferPreload, preloadUrls, queuePreload, spriteHTML } = CastSprites;
@@ -114,11 +114,34 @@ const Cast = (() => {
       const secondary = Object.values(sp[activeMode === 'full' ? 'corner' : 'full'] || {});
       queuePreload([...primary, ...secondary], true);
     };
+    // Outfit lines: a line whose 4th element lists skin keys (['default', 'casual']) is only said while one of those
+    // skins is equipped, so lines about clothes match the sprite on screen. c.outfitLines groups lines written for
+    // one skin ({ casual: { touchTorso: [...] } }); they join the event pools here, tagged with that skin.
+    if (c.outfitLines && c.lines) {
+      Object.entries(c.outfitLines).forEach(([sk, evs]) => {
+        Object.entries(evs).forEach(([ev, items]) => {
+          c.lines[ev] = (c.lines[ev] || []).concat(items.map((l) => [l[0], l[1], l[2], [sk]]));
+        });
+      });
+    }
+    const poolCache = new Map();
+    const poolFor = (key, skin) => {
+      if (!key || !c.lines[key]) return null;
+      const ck = skin + '|' + key;
+      let pool = poolCache.get(ck);
+      if (!pool) {
+        pool = c.lines[key].filter((l) => !Array.isArray(l) || !Array.isArray(l[3]) || l[3].includes(skin));
+        poolCache.set(ck, pool);
+      }
+      return pool;
+    };
     const recentGlobal = [];
     const recentByEv = Object.create(null);
     c.line = (ev) => {
-      const key = c.lines[ev] ? ev : FALLBACK[ev];
-      const pool = key ? c.lines[key] : null;
+      const skin = (c.getSkin() || {}).key || 'default';
+      let key = ev;
+      let pool = poolFor(key, skin);
+      if (!pool || !pool.length) { key = FALLBACK[ev]; pool = poolFor(key, skin); }
       if (!pool || !pool.length) return null;
       const evHist = recentByEv[key] || (recentByEv[key] = []);
       const evCap = Math.min(RING_SIZE, Math.max(0, pool.length - 1));

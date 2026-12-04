@@ -232,7 +232,7 @@
       ['Planning a 30-combo galaxy brain line? ☆', 'ひょっとして、超大コンボのルートを計算中かな？', 'Planning a giant combo route right now?'],
       ['Take a breath! The prism glow looks pretty, right? ◈', 'ひと休み？プリズムの輝き、きれいだよね！', 'Taking a breath? The prism glow looks so pretty!'],
       ['Psst… press H if you want Sakura’s spotlight! ✨', 'もし迷ったら、エイチキーでさくらが案内するよ！', 'Press H anytime if you want my spotlight!'],
-      ['Tapping my loafers to the BPM~ ♪', 'リズムに合わせてコツコツ足踏みしちゃうな〜！', 'Tapping my shoes to the beat!'],
+      ['Tapping my loafers to the BPM~ ♪', 'リズムに合わせてコツコツ足踏みしちゃうな〜！', 'Tapping my shoes to the beat!', ['default']],
       ['Whenever you’re ready, superstar! ♡', 'いつでもどうぞ、スーパースターさん！', 'Whenever you are ready, superstar!'],
     ],
     pet: [
@@ -401,17 +401,17 @@
       ["Ehehe, pinky promise we clear this whole deck together! ♡", "えへへ、指切りげんまん！この山札、ぜったい一緒にクリアしようね！", "Hehe, pinky promise we clear this whole deck together!"],
     ],
     touchTorso: [
-      ["Kyaa~?! H-hey, that is my stage ribbon right over my heart! ♡", "きゃあっ！？そ、そこは胸元のステージリボンだよぉ！ドキッとしたぁ！", "Kyaa?! Hey, that is my stage ribbon right over my heart!"],
+      ["Kyaa~?! H-hey, that is my stage ribbon right over my heart! ♡", "きゃあっ！？そ、そこは胸元のステージリボンだよぉ！ドキッとしたぁ！", "Kyaa?! Hey, that is my stage ribbon right over my heart!", ['default', 'christmas']],
       ["Eep!! My heart is already racing from the beat—do not poke there~! ⚡", "ひゃうっ！！ビートでただでさえドキドキしてるのに、突っついちゃダメ！", "Eep! My heart is already racing from the beat, do not poke there!"],
-      ["W-wait, straightening my idol bow? Warn a girl first—my face is red! ✿", "ま、待って、リボン直してくれるの？びっくりして顔真っ赤になっちゃうよ！", "Wait, straightening my idol bow? Warn a girl first, my face is red!"],
+      ["W-wait, straightening my idol bow? Warn a girl first—my face is red! ✿", "ま、待って、リボン直してくれるの？びっくりして顔真っ赤になっちゃうよ！", "Wait, straightening my idol bow? Warn a girl first, my face is red!", ['default', 'christmas']],
       ["Doki-doki overload~!! You made me skip a whole lyric just now! ♡", "ドキドキ止まらないよぉ！いま一瞬、歌詞飛びそうになっちゃった！", "Heartbeat overload! You made me skip a whole lyric just now!"],
       ["H-hey~! Eyes on the playing cards, mister sneaky-clicks! ✨", "もーっ！いたずらクリックしないで、ちゃんとカード見てよねっ！", "Hey! Eyes on the playing cards, sneaky clicks!"],
-      ["Uwaa, ticklish! My stage outfit has super sensitive frills~! ♪", "うわぁん、くすぐったいよ！ステージ衣装のフリルに当たってるー！", "Uwaa, ticklish! My stage outfit has super sensitive frills!"],
+      ["Uwaa, ticklish! My stage outfit has super sensitive frills~! ♪", "うわぁん、くすぐったいよ！ステージ衣装のフリルに当たってるー！", "Uwaa, ticklish! My stage outfit has super sensitive frills!", ['beach']],
       ["M-my chest mic almost picked up how loud my heart just jumped! ♡", "む、胸元のマイクに今のドキッて音が入っちゃうところだったよぉ！", "My chest mic almost picked up how loud my heart just jumped!"],
     ],
     touchLegs: [
-      ["W-wah?! Careful of my stage skirt~! Eyes up here, please! ⚡", "わわっ！？ステージスカート気をつけてよぉ！目線は上にお願いしまーす！", "Wah?! Careful of my stage skirt! Eyes up here, please!"],
-      ["Hyaa!! Checking my idol boots, or are you being cheeky?! ✿", "ひゃあっ！！ブーツのチェック？それともいたずらっ子なのかな！？", "Hyaa! Checking my idol boots, or are you being cheeky?!"],
+      ["W-wah?! Careful of my stage skirt~! Eyes up here, please! ⚡", "わわっ！？ステージスカート気をつけてよぉ！目線は上にお願いしまーす！", "Wah?! Careful of my stage skirt! Eyes up here, please!", ['default', 'beach', 'christmas']],
+      ["Hyaa!! Checking my idol boots, or are you being cheeky?! ✿", "ひゃあっ！！ブーツのチェック？それともいたずらっ子なのかな！？", "Hyaa! Checking my idol boots, or are you being cheeky?!", ['christmas']],
       ["No low-angle camera shots without backstage VIP clearance~! ☆", "ローアングルは禁止でーす！ちゃんと正面からさくらを見てね！", "No low-angle shots! Look at me from the front, please!"],
       ["Eek! You startled me so much I nearly hopped out of my shoes! ✨", "きゃんっ！びっくりして靴から飛び跳ねちゃうかと思ったよぉ！", "Eek! You startled me so much I nearly hopped out of my shoes!"],
       ["Hey, hey! The Aces and Kings are up on the table, not down by my hem! ♪", "こらこらっ！エースもキングも足元じゃなくてテーブルの上だよー！", "Hey, hey! The Aces and Kings are up on the table, not down there!"],
@@ -537,6 +537,64 @@
       ["Round and round the ranks we go~! ♡", "ランクをぐるっと一周！", "Round and round the ranks we go!"],
     ],
   });
+
+  // Lines about one outfit, said only while that skin is equipped (js/cast/cast.js merges them into the event pools).
+  const OUTFIT = {
+    casual: {
+      themeChange: [
+        ["Day-off hoodie mode! Comfy idol Sakura, reporting in~! ♡", "オフの日パーカーモード！ゆるふわアイドルさくら、参上だよ！", "Day off hoodie mode! Comfy idol Sakura, reporting in!"],
+        ["Does my star tee peek out cute under the hoodie? ☆", "パーカーから星のTシャツ、かわいく見えてるかな？", "Does my star tee peek out cute under the hoodie?"],
+      ],
+      touchHead: [
+        ["Ehehe, no hood up today~ my ribbons get to breathe! ✿", "えへへ、今日はフードかぶらないよ！リボンも伸び伸びだね！", "Hehe, no hood up today, my ribbons get to breathe!"],
+      ],
+      touchTorso: [
+        ["Kyaa! D-don't tug my hoodie strings, they'll come out uneven~! ♡", "きゃっ！パーカーの紐引っぱらないで〜、長さがズレちゃうよぉ！", "Kyaa! Don't tug my hoodie strings, they will come out uneven!"],
+      ],
+      touchLegs: [
+        ["Hey! My denim skirt and sneakers are off-duty—eyes on the cards~! ⚡", "こらっ！デニムスカートもスニーカーもお休み中！カードを見てね！", "Hey! My denim skirt and sneakers are off duty, eyes on the cards!"],
+      ],
+      idle: [
+        ["Playing with the heart charm on my skirt… take your time~ ♪", "スカートのハートチャームいじって待ってるから、ゆっくり考えてね！", "Playing with the heart charm on my skirt, take your time!"],
+      ],
+    },
+    beach: {
+      themeChange: [
+        ["Summer Stage, swimsuit edition! Glow bracelets on, mic in hand~! ✨", "サマーステージ水着バージョン！光るブレスもマイクも準備オッケー！", "Summer stage, swimsuit edition! Glow bracelets on, mic in hand!"],
+        ["Frills, stars, and sunshine! Does this swimsuit sparkle enough? ♡", "フリルに星にお日さま！この水着、キラキラしてるかな？", "Frills, stars, and sunshine! Does this swimsuit sparkle enough?"],
+      ],
+      touchHands: [
+        ["Wanna hold the mic with me? Let us sing the win together~! ♪", "一緒にマイク持つ？勝利の歌をデュエットしよっ！", "Want to hold the mic with me? Let us sing the win together!"],
+      ],
+      touchTorso: [
+        ["Kyaa~! Hands off the star on my swimsuit, it's my lucky charm! ★", "きゃあっ！水着の星はさくらのお守りなんだから触っちゃダメ！", "Kyaa! Hands off the star on my swimsuit, it is my lucky charm!"],
+      ],
+      touchLegs: [
+        ["Eep! These sandal bows took forever to tie—eyes up, please~! ✿", "ひゃっ！サンダルのリボン結ぶの大変だったんだから！目線は上ね！", "Eep! These sandal bows took forever to tie, eyes up, please!"],
+      ],
+      idle: [
+        ["Waving my glow bracelets to the beat while you think~ ♪", "考えてる間、光るブレスでリズム取ってるね！", "Waving my glow bracelets to the beat while you think!"],
+      ],
+    },
+    christmas: {
+      themeChange: [
+        ["Snowlight Stage! Santa hat on, jingle bells ready~! ♡", "スノーライトステージ！サンタ帽もジングルベルも準備完了！", "Snowlight stage! Santa hat on, jingle bells ready!"],
+        ["Red dress, fluffy trim… am I your Christmas present? ✨", "赤いドレスにふわふわファー…さくらがクリスマスプレゼントかな？", "Red dress, fluffy trim, am I your Christmas present?"],
+      ],
+      touchHead: [
+        ["Careful~! My little Santa hat is pinned on super tight! ♪", "気をつけて！ちっちゃいサンタ帽、ピンでしっかり留めてるの！", "Careful! My little Santa hat is pinned on super tight!"],
+      ],
+      touchTorso: [
+        ["Jingle-jingle! You rang the bell on my bow~ that's my solo cue! ★", "ジングルジングル！リボンの鈴を鳴らしたね、ソロの合図だよ！", "Jingle jingle! You rang the bell on my bow, that is my solo cue!"],
+      ],
+      touchLegs: [
+        ["W-wah! The bows on my stockings are for the audience, not for pokes~! ✿", "わわっ！ニーハイのリボンは観客向けだよ、ツンツン用じゃないの！", "Wah! The bows on my stockings are for the audience, not for pokes!"],
+      ],
+      idle: [
+        ["Tapping my fluffy boots to a jingle-bell beat~ ♪", "ふわふわブーツでジングルベルのリズム取ってるよ！", "Tapping my fluffy boots to a jingle bell beat!"],
+      ],
+    },
+  };
 
   (window.CastRoster = window.CastRoster || {}).sakura = {
     name: 'Sakura', title: 'Prism Stage Idol', kind: 'girl', voice: { pitch: 1.14, rate: 1.0, slot: 1 },
@@ -704,6 +762,7 @@
       },
     },
     lines: SAKURA,
+    outfitLines: OUTFIT,
     moods: {
       reveal: 'special', clearCol: 'special', combo: 'hype', pet: 'special', hello: 'happy', win: 'cheer',
       suitDone: 'cheer', halfway: 'cheer', aceFound: 'cheer', musicChange: 'cheer',
