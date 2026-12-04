@@ -228,7 +228,7 @@
     settings: [
       ["Tweaking the config? Maşallah, a clean settings menu—unlike Windows Registry! ◈", "設定いじってるのか？マシャッラー、Windowsレジストリより百倍綺麗なメニューだな！", "Tweaking the config? Mashallah, a clean settings menu, unlike Windows Registry!"],
       ["Make yourself comfy, dostum! Just don't mute my silky Turkish commentary! ★", "最高に快適にしろよ相棒！ただ俺の渋いトルコ流トークだけはミュートすんなよ！", "Make yourself comfy, dostum! Just do not mute my silky Turkish commentary!"],
-      ["Check out my skins too—Default, Tea-House Casual, and Antalya Beach! ✦", "俺のスキンも覗いてみろよ！デフォルトにティーハウス、それにアンタルヤのビーチもあるぜ！", "Check out my skins too, Default, Tea House Casual, and Antalya Beach!"],
+      ["Check out my skins too—Default, Tea-House Casual, Antalya Beach, and Winter Lounge! ✦", "俺のスキンも覗いてみろよ！デフォルトにティーハウス、アンタルヤのビーチ、それに冬のラウンジもあるぜ！", "Check out my skins too, Default, Tea House Casual, Antalya Beach, and Winter Lounge!"],
       ["Tuning the rig? Zero kernel drivers needed to adjust volume here! ⚡", "環境調整か？ここは音量変えるのにカーネルドライバ不要だから最高だな！", "Tuning the setup? Zero kernel drivers needed to adjust volume here!"],
       ["Pick whatever feels best—like finding the perfect pair of open-toe sandals! ♪", "一番しっくりくるのを選べよ、最高のサンダルを見つけた時みたいにな！", "Pick whatever feels best, like finding the perfect pair of open toe sandals!"],
       ["All set? Haydi, let's jump right back into the cards! ▶", "準備オッケーか？ハイディ、さっそくカードに戻ろうぜ！", "All set? Haydi, let us jump right back into the cards!"],
