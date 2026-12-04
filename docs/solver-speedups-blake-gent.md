@@ -3,8 +3,9 @@
 Source: Charlie Blake & Ian Gent, "The Winnability of Klondike Solitaire and Many Other Patience Games"
 (arXiv 1906.12314, v5, Aug 2024). Their solver is called Solvitaire.
 
-Status: the Klondike parts of changes 1–4 are implemented in `js/solver/klondike-solver.js` (see "Klondike results
-in slopitaire" below). The FreeCell and Pyramid items are not done yet.
+Status: everything proposed here is implemented. The Klondike parts of changes 1–4 are in
+`js/solver/klondike-solver.js`. The FreeCell and Pyramid parts, the Pyramid king rule and the FreeCell typed-array
+search are in `js/solver/variant-solver.js`. See the two results sections below.
 
 ## Klondike results in slopitaire
 
@@ -37,19 +38,59 @@ Notes on what was built:
   back into the game's `[4]` draw and `[5]` recycle-and-draw steps.
 
 
+## FreeCell and Pyramid results in slopitaire
+
+Checked against the previous solver on 3,600 mid-game positions: random lines of play, and points 15%, 35% and 60%
+along a winning line with and without a few random moves. Pyramid was checked with unlimited, 3 and 2 passes.
+
+| | FreeCell | Pyramid |
+|---|---|---|
+| Wrong verdicts (`analyze()` or `progress()`) | 0 of 600 | 0 of 3,000 |
+| `analyze()` time, random-play positions (250k-position cap) | 27.5 s → 4.0 s | about the same |
+| `progress()` time, same positions | 3.4 s → 0.5 s | about the same |
+| Positions newly decided at a 250k-position cap | 2 | 318 (unknowns 435 → 117) |
+| Exhaustive search speed | 178k → 1.2M positions/s | 6.6M → 3.2M positions/s, but ~3.5× fewer positions |
+| `rate()` per deal | 16.6 → 6.0 ms | 12.1 → 11.1 ms (unlimited passes) |
+| Fresh deals `rate()` proves winnable | 966 → 997 of 1,000 | 783 → 853 of 1,500 (2 passes: 367 → 471) |
+
+- At the game's own Pyramid loss-check budget (4M positions), unknowns fell 12 → 1 of 160 positions and total time
+  16.9 s → 10.1 s.
+- The typed-array FreeCell search was also run against the generic search with the same rules: identical verdict and
+  identical node count on every position, so it walks the same tree.
+- 3,373 `plan()` lines replayed step by step with a separate rules checker: all legal.
+- Node counts changed, so thresholds were re-tuned to keep the same share of deals:
+  - `DEAL_NODES.freecell` 200 / 1500 → 160 / 750 (gentle 33.3%, tricky 17.7% of random deals).
+  - `DEAL_NODES.pyramid` 80 / 300 → 68 / 1200 (gentle ~13% at unlimited passes, tricky 12.9% at 2 passes).
+- FreeCell's search is ~7× faster, so its node caps went up with the time per check about the same: loss check
+  120k → 800k positions, game review 60k → 400k.
+
+Notes on what was built:
+- FreeCell autoplay (change 2) is in `FC.safe`. The typed-array search uses the same rule.
+- FreeCell suit-free keys (change 3) are used by `rate()` only: tableau and cell cards are keyed by rank and colour.
+  `rate(..., { exact: true })` turns them off.
+- Pyramid kings are removed at once everywhere: an exposed king in the pyramid or on top of the waste is the only
+  move generated.
+- Pyramid K+ (change 4) is used in the exhaustive searches only (`analyze()`, `progress()`, both exact). A talon move
+  through a redeal is only generated when no draw without a redeal reaches the same card. In the best-first search
+  (`rate()`, `plan()`) K+ made every child score the same, and `rate()` took twice as long per deal with a scrambled
+  node distribution, so that search keeps plain draws. Engine moves expand back into the game's `['d']` / `['r']`
+  steps.
+- FreeCell's new search (`FCX`) covers `analyze()` and `progress()`. `rate()` and `plan()` still use the object-based
+  engine in a best-first search; with the changes above `rate()` is 2.8× faster anyway.
+
 ## Summary
 
 | Change | Klondike | FreeCell | Spider | Pyramid | TriPeaks |
 |---|---|---|---|---|---|
 | 1. Partial-pile rule in exhaustive search | ✅ Done | No | No | No | No |
-| 2. Wider safe-autoplay rule | ✅ Done | **Yes** | No | No | No |
-| 3. Ignore suit when generating deals | ✅ Done | **Yes** | No | Already done | Already done |
-| 4. Collapse stock draws into single moves (K+) | ✅ Done | No | No | **Yes** | No |
+| 2. Wider safe-autoplay rule | ✅ Done | ✅ Done | No | No | No |
+| 3. Ignore suit when generating deals | ✅ Done | ✅ Done | No | Already done | Already done |
+| 4. Collapse stock draws into single moves (K+) | ✅ Done | No | No | ✅ Done (exhaustive search) | No |
 
 Other ideas that are not from the paper:
 
-- Pyramid: always remove exposed kings at once.
-- FreeCell: rewrite the search engine with typed arrays.
+- ✅ Pyramid: always remove exposed kings at once.
+- ✅ FreeCell: rewrite the exhaustive search engine with typed arrays.
 
 ## What the paper's solver does
 
@@ -118,7 +159,7 @@ Other ideas that are not from the paper:
   proof doesn't cover it.
 - **Effort:** 1–2 h including the check.
 
-### 2. Wider safe-autoplay rule (Klondike, FreeCell) — ✅ Klondike done, FreeCell open
+### 2. Wider safe-autoplay rule (Klondike, FreeCell) — ✅ done
 
 - ✅ **Klondike** (done) (`safeAt` `:368`, `safeObj` `:412`). Today a card of rank r goes up only if both opposite-colour
   foundations hold r-1 and the partner suit holds r-3. New rule:
@@ -126,12 +167,12 @@ Other ideas that are not from the paper:
     hold r-2 and the partner suit holds r-3.
   - Cards can't be taken back (`rate()`, pruned pass): the same, OR both opposite-colour foundations hold r-1.
   - Generalise the ace-and-2 ban: never take a card back off the foundation if it would be safe to autoplay.
-- **FreeCell** (`FC.safe`, `variant-solver.js:115`). Today it checks only that the opposite-colour foundations hold
+- ✅ **FreeCell** (done) (`FC.safe`). Today it checks only that the opposite-colour foundations hold
   r-1. FreeCell never takes cards back, so add: OR both opposite-colour foundations hold r-2 and the partner holds r-3.
 - **Expected gain:** 481 → 294 in the paper. Slopitaire already uses a narrower rule, so expect less.
 - **Effort:** about 30 min for Klondike and 15 min for FreeCell.
 
-### 3. Ignore suit when generating deals (Klondike, FreeCell) — ✅ Klondike done (incl. `GENTLE_NODES` re-tune), FreeCell open
+### 3. Ignore suit when generating deals (Klondike, FreeCell) — ✅ done (incl. threshold re-tunes)
 
 - **Change:** in `rate()` / `solve()`, hash tableau, stock and waste cards by rank and colour only. Foundations keep
   their suits. FreeCell's `rate()` can do the same.
@@ -143,7 +184,7 @@ Other ideas that are not from the paper:
 - **Not for Spider:** its runs depend on suit. In 1-suit Spider, suit is already collapsed.
 - **Effort:** about 1 h.
 
-### 4. Collapse stock draws into single moves, K+ (Klondike, Pyramid) — ✅ Klondike done, Pyramid open
+### 4. Collapse stock draws into single moves, K+ (Klondike, Pyramid) — ✅ done
 
 - **Change:** instead of one search step per draw, generate moves straight from every stock or waste card reachable by
   drawing. Searches get much shallower, especially in draw-3.
@@ -151,7 +192,7 @@ Other ideas that are not from the paper:
   - Touches the move encoding, `genMovesAt`, `applyPackedAt`, and pass counting when redeals are limited.
   - `plan()` must expand each collapsed move back into separate draw and recycle steps for hints and Auto.
   - Effort: about a day.
-- **Pyramid** (`PYX.genMoves`, `variant-solver.js:727`):
+- ✅ **Pyramid** (done, exhaustive search only) (`PYX.genMoves`, `PY.moves`):
   - A pyramid card could pair with any talon card reachable by drawing.
   - Draw-1 means removing a talon card never changes how the rest group, so this is simpler.
   - Effort: about half a day.
@@ -161,9 +202,9 @@ Other ideas that are not from the paper:
 
 ## Other ideas (not from the paper)
 
-- **Pyramid: remove exposed kings at once.** A king never pairs, so removing an exposed king (from the pyramid or the
+- ✅ **Pyramid: remove exposed kings at once.** (done) A king never pairs, so removing an exposed king (from the pyramid or the
   waste top) can't hurt. Today the search branches on it as one option among many. About 15 min.
-- **FreeCell: rewrite the search engine.** It builds a string key, a `Set` entry and fresh arrays for every position.
+- ✅ **FreeCell: rewrite the search engine.** (done for `analyze()` / `progress()` as `FCX`) It builds a string key, a `Set` entry and fresh arrays for every position.
   The Klondike solver, `SPX` (Spider) and `PYX` (Pyramid) use typed arrays and no allocation per position. Porting
   FreeCell to that style is likely a bigger speedup than anything above. About a day.
 
@@ -175,7 +216,8 @@ Other ideas that are not from the paper:
 
 ## Suggested order
 
-1. FreeCell autoplay rule (change 2) and the Pyramid king rule. About 15 min each.
+1. ✅ ~~FreeCell autoplay rule (change 2) and the Pyramid king rule. About 15 min each.~~
 2. ✅ ~~Klondike changes 1 and 2, with the verdict-comparison script.~~
-3. Change 3 for deal generation, then re-tune `GENTLE_NODES`. ✅ Klondike done; FreeCell open.
-4. K+ for Pyramid, then Klondike. ✅ Klondike done; Pyramid open.
+3. ✅ ~~Change 3 for deal generation, then re-tune `GENTLE_NODES`.~~
+4. ✅ ~~K+ for Pyramid, then Klondike.~~
+5. ✅ ~~FreeCell typed-array search.~~

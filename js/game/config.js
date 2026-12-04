@@ -68,9 +68,9 @@ const PYRAMID_PASSES = { easy: Infinity, medium: 3, hard: 2, auto: Infinity };
 
 // Solver effort (positions searched) that splits gentle / ordinary / tricky deals, calibrated per variant
 const DEAL_NODES = {
-  freecell: { gentle: 200, tricky: 1500 },
+  freecell: { gentle: 160, tricky: 750 },
   tripeaks: { gentle: 70, tricky: 400 },
-  pyramid: { gentle: 80, tricky: 300 },
+  pyramid: { gentle: 68, tricky: 1200 },
   spider1: { gentle: 160, tricky: 800 },
   spider2: { gentle: 1500, tricky: 6000 },
 };

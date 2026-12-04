@@ -12,7 +12,7 @@ const REVIEW_TIERS = {
 };
 // Solver budgets per review position: about half of a live loss check, since a review asks many of them.
 const REVIEW_BUDGET = {
-  klondike: { limit: 250000, ms: 3000 }, spider: { limit: 200000, ms: 700 }, freecell: { limit: 60000, ms: 1000 },
+  klondike: { limit: 250000, ms: 3000 }, spider: { limit: 200000, ms: 700 }, freecell: { limit: 400000, ms: 1000 },
   pyramid: { limit: 2000000, ms: 1500 }, tripeaks: { limit: 120000, ms: 1500 },
 };
 const REVIEW_PLAN = { klondike: 65000, variant: { limit: 30000, ms: 900 } };

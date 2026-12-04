@@ -101,23 +101,35 @@ function variantSolverFactory() {
 
   // ------------------------------------------------------------ FreeCell
   // state: { t: 8 columns of ids (last = top), c: 4 cells (id or -1), f: foundation height per suit }
+  // suitless (rate() only): tableau and cell cards are keyed by rank and colour, so two positions that differ only by
+  // swapping same-colour suits count as one. That can wrongly reject a winnable deal, but any win it finds is real.
+  const FC_SYM = (c) => rankOf(c) * 2 + (redSuit(suitOf(c)) ? 0 : 1);
   const FC = {
-    init(st) { return { t: st.t.map((p) => p.slice()), c: st.c.slice(), f: st.f.slice() }; },
+    suitless: false,
+    init(st, opt) {
+      FC.suitless = !!(opt && opt.suitless);
+      return { t: st.t.map((p) => p.slice()), c: st.c.slice(), f: st.f.slice() };
+    },
     clone(s) { return { t: s.t.map((p) => p.slice()), c: s.c.slice(), f: s.f.slice() }; },
     key(s) {
-      const cols = s.t.map((p) => String.fromCharCode(...p.map((c) => c + 48))).sort();
-      const cells = s.c.filter((c) => c >= 0).sort((a, b) => a - b).join(',');
+      const sym = FC.suitless ? FC_SYM : (c) => c;
+      const cols = s.t.map((p) => String.fromCharCode(...p.map((c) => sym(c) + 48))).sort();
+      const cells = s.c.filter((c) => c >= 0).map(sym).sort((a, b) => a - b).join(',');
       return s.f.join(',') + '|' + cells + '|' + cols.join('|');
     },
     won(s) { return s.f[0] + s.f[1] + s.f[2] + s.f[3] === 52; },
     fits(lo, hi) { return rankOf(hi) === rankOf(lo) + 1 && redSuit(suitOf(hi)) !== redSuit(suitOf(lo)); },
     cap(free, empty) { return (free + 1) * (1 << empty); },
+    // Blake & Gent's safe-autoplay rule for games that never take a card back off the foundation: a card of rank r
+    // goes home at once if both opposite-colour foundations hold r-1, or they hold r-2 and its partner suit (same
+    // colour) holds r-3.
     safe(s, c) {
       const r = rankOf(c);
       if (r <= 2) return true;
-      const red = redSuit(suitOf(c));
-      for (let su = 0; su < 4; su++) if (redSuit(su) !== red && s.f[su] < r - 1) return false;
-      return true;
+      const su = suitOf(c), red = redSuit(su);
+      let opp = 13;
+      for (let x = 0; x < 4; x++) if (redSuit(x) !== red && s.f[x] < opp) opp = s.f[x];
+      return opp >= r - 1 || (opp >= r - 2 && s.f[su ^ 1] >= r - 3);
     },
     homeable(s, c) { return s.f[suitOf(c)] === rankOf(c) - 1; },
     // moves sending a card to the foundation are listed first; the rest are tableau / cell shuffles
@@ -306,10 +318,21 @@ function variantSolverFactory() {
   // ------------------------------------------------------------ Pyramid
   // The talon is kept in draw order: waste cards first, then the stock from its top down. Removing a talon card only
   // ever happens to the waste top, so state = pyramid cards left, talon cards removed, how many are drawn, pass count.
+  // Moves (Blake & Gent):
+  //  - An exposed king, in the pyramid or on top of the waste, is removed at once as the only move. A king never
+  //    pairs, so taking it away can't block anything.
+  //  - K+ talon moves (Bjarnason et al.), in the exhaustive searches (analyze / progress) only: there is no plain draw
+  //    or redeal step. Instead, any talon card that some run of draws reaches can be removed (a king) or paired with
+  //    an exposed pyramid card in one move. It is reached without a redeal when it can be (the waste top, or a stock
+  //    card), else through one redeal. apply() expands the move back into the game's ['d'] draw and ['r'] redeal
+  //    steps, then ['k', -1] / ['p', a, -1] on the waste top. The best-first search (rate / plan) keeps plain draws:
+  //    with K+ every child scores the same, and it searched twice as long per deal.
+  // Internal moves: ['k', i] / ['p', i, j] for pyramid cards, ['K', k] / ['P', i, k] for talon card k, ['d'], ['r'].
   const PY = {
-    maxPasses: Infinity,
+    maxPasses: Infinity, kplus: true,
     init(st, opt) {
       PY.maxPasses = opt.maxPasses == null ? Infinity : opt.maxPasses;
+      PY.kplus = !!opt.exhaustive;
       const talon = st.w.concat(st.s.slice().reverse());
       let mask = 0;
       for (let i = 0; i < 28; i++) if (st.p[i] >= 0) mask |= (1 << i);
@@ -325,30 +348,64 @@ function variantSolverFactory() {
       return !cv.length || (!((s.m >>> cv[0]) & 1) && !((s.m >>> cv[1]) & 1));
     },
     wasteTop(s) { for (let k = s.ptr - 1; k >= 0; k--) if (!((s.r >>> k) & 1)) return k; return -1; },
-    stockLeft(s) { for (let k = s.ptr; k < PY.talon.length; k++) if (!((s.r >>> k) & 1)) return k; return -1; },
+    // talon cards some run of draws reaches: the waste top, then the stock in draw order, then (if a redeal is left)
+    // the rest of the waste in draw order
+    reach(s) {
+      const out = [], wt = PY.wasteTop(s), n = PY.talon.length;
+      if (wt >= 0) out.push(wt);
+      for (let k = s.ptr; k < n; k++) if (!((s.r >>> k) & 1)) out.push(k);
+      if (s.pass < PY.maxPasses) for (let k = 0; k < wt; k++) if (!((s.r >>> k) & 1)) out.push(k);
+      return out;
+    },
     moves(s) {
       const out = [], ex = [];
       for (let i = 27; i >= 0; i--) if (PY.exposed(s, i)) ex.push(i);
-      const wt = PY.wasteTop(s), wr = wt >= 0 ? rankOf(PY.talon[wt]) : 0;
-      for (const i of ex) if (rankOf(PY.cards[i]) === 13) out.push(['k', i]);
-      if (wr === 13) out.push(['k', -1]);
+      for (const i of ex) if (rankOf(PY.cards[i]) === 13) return [['k', i]];
+      const wt = PY.wasteTop(s);
+      if (wt >= 0 && rankOf(PY.talon[wt]) === 13) return [['K', wt]];
       for (let a = 0; a < ex.length; a++) {
         const ra = rankOf(PY.cards[ex[a]]);
         for (let b = a + 1; b < ex.length; b++) if (ra + rankOf(PY.cards[ex[b]]) === 13) out.push(['p', ex[a], ex[b]]);
-        if (wr && ra + wr === 13) out.push(['p', ex[a], -1]);
       }
-      if (PY.stockLeft(s) >= 0) out.push(['d']);
-      else if (wt >= 0 && s.pass < PY.maxPasses) out.push(['r']);
+      if (!PY.kplus) {
+        // plain talon moves: pair with the waste top, then draw or redeal
+        if (wt >= 0) { const rw = rankOf(PY.talon[wt]); for (const i of ex) if (rankOf(PY.cards[i]) + rw === 13) out.push(['P', i, wt]); }
+        if (~s.r & (2 ** PY.talon.length - 1) & ~((1 << s.ptr) - 1)) out.push(['d']);
+        else if (wt >= 0 && s.pass < PY.maxPasses) out.push(['r']);
+        return out;
+      }
+      for (const k of PY.reach(s)) {
+        const rk = rankOf(PY.talon[k]);
+        if (rk === 13) { out.push(['K', k]); continue; }
+        for (let a = 0; a < ex.length; a++) if (rankOf(PY.cards[ex[a]]) + rk === 13) out.push(['P', ex[a], k]);
+      }
       return out;
     },
     apply(s, m) {
-      const n = { m: s.m, r: s.r, ptr: s.ptr, pass: s.pass };
-      const take = (a) => { if (a < 0) n.r = (n.r | (1 << PY.wasteTop(n))) >>> 0; else n.m = (n.m & ~(1 << a)) >>> 0; };
-      if (m[0] === 'k') take(m[1]);
-      else if (m[0] === 'p') { take(m[1]); take(m[2]); }
-      else if (m[0] === 'd') n.ptr = PY.stockLeft(n) + 1;
-      else if (m[0] === 'r') { n.ptr = 0; n.pass++; }
-      return { s: n, seq: [m], prog: m[0] === 'k' || m[0] === 'p' };
+      const n = { m: s.m, r: s.r, ptr: s.ptr, pass: s.pass }, seq = [];
+      const kind = m[0];
+      if (kind === 'd') {
+        while ((n.r >>> n.ptr) & 1) n.ptr++;
+        n.ptr++;
+        return { s: n, seq: [m], prog: false };
+      }
+      if (kind === 'r') { n.ptr = 0; n.pass++; return { s: n, seq: [m], prog: false }; }
+      if (kind === 'k') { n.m = (n.m & ~(1 << m[1])) >>> 0; seq.push(m); }
+      else if (kind === 'p') { n.m = (n.m & ~(1 << m[1]) & ~(1 << m[2])) >>> 0; seq.push(m); }
+      else {
+        // bring talon card k to the waste top with the game's own draw / redeal steps, then remove it
+        const k = kind === 'K' ? m[1] : m[2], wt = PY.wasteTop(s);
+        const draws = (from, to) => { for (let x = from; x < to; x++) if (!((n.r >>> x) & 1)) seq.push(['d']); };
+        if (k !== wt) {
+          if (k < n.ptr) { draws(n.ptr, PY.talon.length); seq.push(['r']); n.pass++; draws(0, k + 1); }
+          else draws(n.ptr, k + 1);
+          n.ptr = k + 1;
+        }
+        n.r = (n.r | (1 << k)) >>> 0;
+        if (kind === 'K') seq.push(['k', -1]);
+        else { n.m = (n.m & ~(1 << m[1])) >>> 0; seq.push(['p', m[1], -1]); }
+      }
+      return { s: n, seq, prog: true };
     },
     score(s) {
       let left = 0;
@@ -415,6 +472,7 @@ function variantSolverFactory() {
   function dfs(variant, st, opt) {
     if (variant === 'spider' && st) return spiderDfs(st, opt);
     if (variant === 'pyramid' && st) { const r = PYX.run(st, opt); if (r) return r; }
+    if (variant === 'freecell' && st) { const r = FCX.run(st, opt); if (r) return r; }
     const E = ENGINES[variant];
     if (!E || !st) return { result: 'unknown', nodes: 0 };
     const limit = opt.limit || 250000, ms = opt.ms || 4000, goal = opt.goal || 'win';
@@ -672,6 +730,220 @@ function variantSolverFactory() {
   })();
   function spiderDfs(st, opt) { return SPX.run(st, opt); }
 
+  // ------------------------------------------------------------ FreeCell exhaustive search
+  // The same search as dfs() over the FC engine (same moves in the same order, same safe autoplay, same 'win' /
+  // 'progress' goals) without allocating per position: depth d's position lives in slot d of typed arrays (columns,
+  // then lengths / cells / foundations, then per-column hashes), and a move writes its result into slot d + 1. The key
+  // is a 64-bit hash (two 32-bit halves) that adds up per-column and per-cell hashes, so column and cell order don't
+  // matter (FC.key sorts them). Foundations are left out: they hold exactly the cards that are nowhere else. Returns
+  // null for a layout it cannot hold (dfs() then falls back to the generic search).
+  const FCX = (() => {
+    const imul = Math.imul;
+    const CS = 32, CB = 8 * CS;                       // column stride; a column never grows past its start + 13
+    const RANK = new Uint8Array(52), SUIT = new Uint8Array(52), RED = new Uint8Array(52);
+    const CH1 = new Int32Array(52), CH2 = new Int32Array(52);
+    for (let c = 0; c < 52; c++) {
+      RANK[c] = rankOf(c); SUIT[c] = suitOf(c); RED[c] = redSuit(SUIT[c]) ? 1 : 0;
+      let a = imul(c + 101, 0x9e3779b1), b = imul(c + 211, 0x85ebca6b);
+      a ^= a >>> 15; a = imul(a, 0x2c1b3c6d); a ^= a >>> 12;
+      b ^= b >>> 13; b = imul(b, 0x297a2d39); b ^= b >>> 15;
+      CH1[c] = a; CH2[c] = b;
+    }
+    let col = new Uint8Array(CB * 128), meta = new Int8Array(16 * 128), hc = new Int32Array(16 * 128);
+    let fEnd = new Int32Array(128), fCur = new Int32Array(128), moveBuf = new Int32Array(8192);
+    let seenKeys = new Int32Array(1 << 17), seenMask = (1 << 16) - 1, seenSize = 0;
+    let h1 = 0, h2 = 0;
+
+    function ensureDepth(d) {
+      if (d < fEnd.length) return;
+      const grow = (a, k) => { const nb = new a.constructor(a.length * 2); nb.set(a); return nb; };
+      col = grow(col); meta = grow(meta); hc = grow(hc); fEnd = grow(fEnd); fCur = grow(fCur);
+    }
+    // meta of slot d: [16d + i] column i's length, [16d + 8 + k] cell k (-1 = free), [16d + 12 + s] foundation height
+    function colHash(d, i) {
+      let a = 0x243f6a88, b = 0x13198a2e;
+      const base = d * CB + i * CS, n = meta[d * 16 + i];
+      for (let k = 0; k < n; k++) {
+        const v = col[base + k] + 1;
+        a = imul(a ^ v, 0x85ebca6b); a ^= a >>> 13;
+        b = imul(b + v, 0xc2b2ae35); b ^= b >>> 16;
+      }
+      a = imul(a ^ (a >>> 16), 0x7feb352d); a ^= a >>> 15;
+      b = imul(b ^ (b >>> 15), 0x846ca68b); b ^= b >>> 16;
+      hc[d * 16 + i] = a; hc[d * 16 + 8 + i] = b;
+    }
+    function posHash(d) {
+      let a = 0, b = 0;
+      const hb = d * 16, mb = d * 16 + 8;
+      for (let i = 0; i < 8; i++) { a = (a + hc[hb + i]) | 0; b = (b + hc[hb + 8 + i]) | 0; }
+      for (let k = 0; k < 4; k++) { const c = meta[mb + k]; if (c >= 0) { a = (a + CH1[c]) | 0; b = (b + CH2[c]) | 0; } }
+      h1 = imul(a ^ (a >>> 16), 0x85ebca6b) ^ (b >>> 7);
+      h2 = imul(b ^ (b >>> 15), 0x27d4eb2f) ^ (a >>> 11);
+      if (!(h1 | h2)) h1 = 1;                         // 0,0 marks an empty slot
+    }
+    // true when the position was new (and is now recorded)
+    function seenInsert() {
+      if (seenSize * 3 >= (seenMask + 1) * 2) {
+        const old = seenKeys, cap = (seenMask + 1) << 1;
+        seenKeys = new Int32Array(cap * 2); seenMask = cap - 1;
+        for (let s = 0; s < old.length; s += 2) {
+          const a = old[s], b = old[s + 1];
+          if (!(a | b)) continue;
+          let k = a & seenMask;
+          while (seenKeys[k * 2] | seenKeys[k * 2 + 1]) k = (k + 1) & seenMask;
+          seenKeys[k * 2] = a; seenKeys[k * 2 + 1] = b;
+        }
+      }
+      let k = h1 & seenMask;
+      for (;;) {
+        const a = seenKeys[k * 2], b = seenKeys[k * 2 + 1];
+        if (!(a | b)) break;
+        if (a === h1 && b === h2) return false;
+        k = (k + 1) & seenMask;
+      }
+      seenKeys[k * 2] = h1; seenKeys[k * 2 + 1] = h2;
+      seenSize++;
+      return true;
+    }
+    const fits = (lo, hi) => RANK[hi] === RANK[lo] + 1 && RED[hi] !== RED[lo];
+    // FC.safe
+    function safe(d, c) {
+      const r = RANK[c];
+      if (r <= 2) return true;
+      const fb = d * 16 + 12, su = SUIT[c];
+      const opp = su < 2 ? Math.min(meta[fb + 2], meta[fb + 3]) : Math.min(meta[fb], meta[fb + 1]);
+      return opp >= r - 1 || (opp >= r - 2 && meta[fb + (su ^ 1)] >= r - 3);
+    }
+    // FC.moves, in the same order. Encoding: type | x << 3 | y << 8 | count << 13, with types
+    // 0 tf (column x home), 1 cf (cell x home), 2 tt (count cards from column x to column y), 3 ct (cell x to column y),
+    // 4 tc (column x to cell y)
+    function genMoves(d, start) {
+      if (moveBuf.length < start + 400) { const nb = new Int32Array(moveBuf.length * 2 + 400); nb.set(moveBuf); moveBuf = nb; }
+      const mb = d * 16, cb = d * CB, fb = mb + 12;
+      let out = start, free = 0, firstFree = -1, empty = 0, firstEmpty = -1;
+      for (let k = 0; k < 4; k++) if (meta[mb + 8 + k] < 0) { free++; if (firstFree < 0) firstFree = k; }
+      for (let i = 0; i < 8; i++) if (!meta[mb + i]) { empty++; if (firstEmpty < 0) firstEmpty = i; }
+      for (let i = 0; i < 8; i++) {
+        const n = meta[mb + i];
+        if (n) { const c = col[cb + i * CS + n - 1]; if (meta[fb + SUIT[c]] === RANK[c] - 1) moveBuf[out++] = i << 3; }
+      }
+      for (let k = 0; k < 4; k++) {
+        const c = meta[mb + 8 + k];
+        if (c >= 0 && meta[fb + SUIT[c]] === RANK[c] - 1) moveBuf[out++] = 1 | (k << 3);
+      }
+      const cap = (free + 1) << empty, capE = empty ? (free + 1) << (empty - 1) : 0;
+      for (let i = 0; i < 8; i++) {
+        const n = meta[mb + i];
+        if (!n) continue;
+        const base = cb + i * CS, topC = col[base + n - 1];
+        let run = 1;
+        while (run < n && fits(col[base + n - run], col[base + n - run - 1])) run++;
+        for (let j = 0; j < 8; j++) {
+          if (j === i) continue;
+          const q = meta[mb + j];
+          if (q) {
+            const dstTop = col[cb + j * CS + q - 1], need = RANK[dstTop] - RANK[topC];
+            if (need >= 1 && need <= run && need <= cap && fits(col[base + n - need], dstTop)) moveBuf[out++] = 2 | (i << 3) | (j << 8) | (need << 13);
+          } else if (j === firstEmpty) {
+            const most = Math.min(run, capE);
+            for (let m = most; m >= 1; m--) if (m < n) moveBuf[out++] = 2 | (i << 3) | (j << 8) | (m << 13);
+          }
+        }
+      }
+      for (let k = 0; k < 4; k++) {
+        const c = meta[mb + 8 + k];
+        if (c < 0) continue;
+        for (let j = 0; j < 8; j++) {
+          const q = meta[mb + j];
+          if (q ? fits(c, col[cb + j * CS + q - 1]) : j === firstEmpty) moveBuf[out++] = 3 | (k << 3) | (j << 8);
+        }
+      }
+      if (firstFree >= 0) for (let i = 0; i < 8; i++) if (meta[mb + i]) moveBuf[out++] = 4 | (i << 3) | (firstFree << 8);
+      return out;
+    }
+    // FC.apply: writes the position after mv (played from slot d), plus every safe trip home, into slot d + 1.
+    // Returns 1 when a card went home.
+    function apply(mv, d) {
+      const c = d + 1, mb = c * 16, cb = c * CB, fb = mb + 12;
+      col.copyWithin(cb, d * CB, d * CB + CB);
+      meta.copyWithin(mb, d * 16, d * 16 + 16);
+      hc.copyWithin(c * 16, d * 16, d * 16 + 16);
+      const type = mv & 7, x = (mv >> 3) & 31, y = (mv >> 8) & 31;
+      let dirty = 0, prog = 0;
+      if (type === 0) { const card = col[cb + x * CS + --meta[mb + x]]; meta[fb + SUIT[card]]++; dirty |= 1 << x; prog = 1; }
+      else if (type === 1) { const card = meta[mb + 8 + x]; meta[mb + 8 + x] = -1; meta[fb + SUIT[card]]++; prog = 1; }
+      else if (type === 2) {
+        const cnt = mv >> 13, src = cb + x * CS + meta[mb + x] - cnt;
+        col.copyWithin(cb + y * CS + meta[mb + y], src, src + cnt);
+        meta[mb + x] -= cnt; meta[mb + y] += cnt;
+        dirty |= (1 << x) | (1 << y);
+      } else if (type === 3) { col[cb + y * CS + meta[mb + y]++] = meta[mb + 8 + x]; meta[mb + 8 + x] = -1; dirty |= 1 << y; }
+      else { meta[mb + 8 + y] = col[cb + x * CS + --meta[mb + x]]; dirty |= 1 << x; }
+      for (let again = true; again;) {
+        again = false;
+        for (let i = 0; i < 8; i++) {
+          const n = meta[mb + i];
+          if (!n) continue;
+          const card = col[cb + i * CS + n - 1];
+          if (meta[fb + SUIT[card]] === RANK[card] - 1 && safe(c, card)) {
+            meta[mb + i] = n - 1; meta[fb + SUIT[card]]++; dirty |= 1 << i; prog = 1; again = true;
+          }
+        }
+        for (let k = 0; k < 4; k++) {
+          const card = meta[mb + 8 + k];
+          if (card >= 0 && meta[fb + SUIT[card]] === RANK[card] - 1 && safe(c, card)) {
+            meta[mb + 8 + k] = -1; meta[fb + SUIT[card]]++; prog = 1; again = true;
+          }
+        }
+      }
+      for (let i = 0; dirty; i++, dirty >>= 1) if (dirty & 1) colHash(c, i);
+      return prog;
+    }
+
+    function run(st, opt) {
+      if (st.t.length !== 8 || st.c.length !== 4 || st.t.some((p) => p.length + 13 > CS)) return null;
+      const limit = opt.limit || 250000, ms = opt.ms || 4000, goal = opt.goal || 'win';
+      const t0 = now();
+      for (let i = 0; i < 8; i++) {
+        const p = st.t[i];
+        meta[i] = p.length;
+        for (let k = 0; k < p.length; k++) col[i * CS + k] = p[k];
+        colHash(0, i);
+      }
+      for (let k = 0; k < 4; k++) meta[8 + k] = st.c[k] < 0 ? -1 : st.c[k];
+      for (let s = 0; s < 4; s++) meta[12 + s] = st.f[s];
+      if (goal === 'win' && st.f[0] + st.f[1] + st.f[2] + st.f[3] === 52) return { result: 'win', nodes: 0 };
+      if (seenKeys.length > (1 << 19)) { seenKeys = new Int32Array(1 << 17); seenMask = (1 << 16) - 1; }
+      else seenKeys.fill(0);
+      seenSize = 0;
+      posHash(0); seenInsert();
+      let nodes = 0, steps = 0, top = 0;
+      fCur[0] = 0; fEnd[0] = genMoves(0, 0);
+      for (;;) {
+        if (nodes >= limit || ((++steps & 255) === 0 && now() - t0 > ms)) return { result: 'unknown', nodes };
+        const cur = fCur[top];
+        if (cur >= fEnd[top]) {
+          if (!top) return { result: 'lose', nodes };
+          top--;
+          continue;
+        }
+        fCur[top] = cur + 1;
+        ensureDepth(top + 1);
+        const prog = apply(moveBuf[cur], top);
+        if (goal === 'progress' && prog) return { result: 'win', nodes };
+        posHash(top + 1);
+        if (!seenInsert()) continue;
+        nodes++;
+        const fb = (top + 1) * 16 + 12;
+        if (goal === 'win' && meta[fb] + meta[fb + 1] + meta[fb + 2] + meta[fb + 3] === 52) return { result: 'win', nodes };
+        top++;
+        fCur[top] = fEnd[top - 1];
+        fEnd[top] = genMoves(top, fCur[top]);
+      }
+    }
+    return { run };
+  })();
+
   // ------------------------------------------------------------ Pyramid exhaustive search
   // The same search as dfs() over the PY engine (same moves in the same order, same 'win' / 'progress' goals), with
   // the whole position packed into two ints: hi = pyramid mask | pass << 28 (pass only when passes are limited),
@@ -686,7 +958,7 @@ function variantSolverFactory() {
     let fEnd = new Int32Array(256), fCur = new Int32Array(256), moveBuf = new Int32Array(4096);
     let keys = new Int32Array(1 << 17), mask = (1 << 16) - 1, size = 0;
     let tMask = 0, maxP = Infinity, withPass = false;
-    const WASTE = 28;                                 // stands for the waste top in a move
+    const TALON = 32;                                 // talon card k is TALON + k in a move
 
     const slot = (hi, lo) => {
       let h = imul(hi ^ (lo >>> 13), 0x9e3779b1) ^ imul(lo ^ (hi >>> 16), 0x85ebca6b);
@@ -723,42 +995,45 @@ function variantSolverFactory() {
       const grow = (a) => { const nb = new Int32Array(a.length * 2); nb.set(a); return nb; };
       sm = grow(sm); sr = grow(sr); sp = grow(sp); sq = grow(sq); fEnd = grow(fEnd); fCur = grow(fCur);
     }
-    // PY.moves: kings, the waste king, pairs (each with the waste), then draw or redeal. kind | a << 2 | b << 8
+    // PY.moves, in the same order: a lone exposed king (pyramid, then waste top), else pyramid pairs, then each
+    // reachable talon card (PY.reach order) as a king or paired with an exposed pyramid card.
+    // Encoding: kind (0 king, 1 pair) | a << 2 | b << 8, where a talon card k is TALON + k.
     function genMoves(d, start) {
       if (moveBuf.length < start + 512) { const nb = new Int32Array(moveBuf.length * 2 + 512); nb.set(moveBuf); moveBuf = nb; }
       const m = sm[d], r = sr[d], ptr = sp[d];
       let out = start, ne = 0;
       for (let i = 27; i >= 0; i--) if (((m >>> i) & 1) && !(m & COV[i])) ex[ne++] = i;
-      const wt = wasteTop(r, ptr), wr = wt >= 0 ? TR[wt] : 0;
-      for (let a = 0; a < ne; a++) if (PR[ex[a]] === 13) moveBuf[out++] = ex[a] << 2;
-      if (wr === 13) moveBuf[out++] = WASTE << 2;
+      for (let a = 0; a < ne; a++) if (PR[ex[a]] === 13) { moveBuf[out++] = ex[a] << 2; return out; }
+      const wt = wasteTop(r, ptr);
+      if (wt >= 0 && TR[wt] === 13) { moveBuf[out++] = (TALON + wt) << 2; return out; }
       for (let a = 0; a < ne; a++) {
         const ra = PR[ex[a]];
         for (let b = a + 1; b < ne; b++) if (ra + PR[ex[b]] === 13) moveBuf[out++] = 1 | (ex[a] << 2) | (ex[b] << 8);
-        if (wr && ra + wr === 13) moveBuf[out++] = 1 | (ex[a] << 2) | (WASTE << 8);
       }
-      if (~r & tMask & ~((1 << ptr) - 1)) moveBuf[out++] = 2;
-      else if (wt >= 0 && sq[d] < maxP) moveBuf[out++] = 3;
+      const talonCard = (k) => {
+        const rk = TR[k];
+        if (rk === 13) { moveBuf[out++] = (TALON + k) << 2; return; }
+        for (let a = 0; a < ne; a++) if (PR[ex[a]] + rk === 13) moveBuf[out++] = 1 | (ex[a] << 2) | ((TALON + k) << 8);
+      };
+      if (wt >= 0) talonCard(wt);
+      for (let left = ~r & tMask & ~((1 << ptr) - 1); left; left &= left - 1) talonCard(31 - clz(left & -left));
+      if (sq[d] < maxP && wt > 0) for (let left = ~r & ((1 << wt) - 1); left; left &= left - 1) talonCard(31 - clz(left & -left));
       return out;
     }
-    // writes the position after mv (played from depth d) into depth d + 1; returns 1 when a card was removed
+    // writes the position after mv (played from depth d) into depth d + 1; every move removes a card
     function apply(mv, d) {
       const c = d + 1;
       let m = sm[d], r = sr[d], ptr = sp[d], pass = sq[d];
-      const kind = mv & 3;
-      if (kind < 2) {
-        const a = (mv >> 2) & 63;
-        if (a === WASTE) r |= 1 << wasteTop(r, ptr); else m &= ~(1 << a);
-        if (kind === 1) {
-          const b = mv >> 8;
-          if (b === WASTE) r |= 1 << wasteTop(r, ptr); else m &= ~(1 << b);
-        }
-      } else if (kind === 2) {
-        const s = ~r & tMask & ~((1 << ptr) - 1);
-        ptr = 32 - clz(s & -s);                       // just past the lowest stock card still there
-      } else { ptr = 0; pass++; }
+      const take = (x) => {
+        if (x < TALON) { m &= ~(1 << x); return; }
+        const k = x - TALON;
+        if (k !== wasteTop(r, ptr)) { if (k < ptr) pass++; ptr = k + 1; }
+        r |= 1 << k;
+      };
+      take((mv >> 2) & 63);
+      if (mv & 1) take(mv >> 8);
       sm[c] = m; sr[c] = r; sp[c] = ptr; sq[c] = pass;
-      return kind < 2 ? 1 : 0;
+      return 1;
     }
 
     function run(st, opt) {
@@ -857,7 +1132,8 @@ function variantSolverFactory() {
 
   function rate(variant, deck, opt = {}) {
     const st = deal(variant, deck);
-    const r = search(variant, st, Object.assign({ limit: 25000, ms: 3000 }, opt, { goal: 'win' }));
+    // FreeCell keys positions without suits here (see FC.key); opt.exact keeps them
+    const r = search(variant, st, Object.assign({ limit: 25000, ms: 3000 }, opt, { goal: 'win', suitless: !opt.exact }));
     return { won: r.result === 'win' ? true : r.result === 'lose' ? false : null, nodes: r.nodes };
   }
   function analyze(variant, st, opt = {}) {
