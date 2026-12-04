@@ -76,7 +76,7 @@ const DEAL_NODES = {
 };
 // Klondike's equivalent: gentle = solved within GENTLE_NODES with aces/2s buried at most GENTLE_BURY deep,
 // tricky = needs more than OBVIOUS_NODES (see js/game/analysis/deal-finder.js)
-const GENTLE_NODES = 300, GENTLE_BURY = 5, OBVIOUS_NODES = 150;
+const GENTLE_NODES = 110, GENTLE_BURY = 5, OBVIOUS_NODES = 100;
 
 // stats are kept per variant and difficulty; Klondike keeps the bare difficulty keys it always had
 const statKey = (variant, diff) => (variant === 'klondike' ? diff : `${variant}_${diff}`);

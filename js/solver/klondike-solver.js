@@ -1,6 +1,9 @@
 /* Slopitaire — Klondike solver.
- *  - solve():   fast, move-pruned search used to hand out guaranteed-winnable deals on Easy.
+ *  - solve() / rate(): fast, pruned search used to hand out guaranteed-winnable deals.
  *  - analyze(): exhaustive search from any mid-game position, used to prove a game can no longer be won.
+ *  - plan():    an explicit winning line, for hints and the autopilot.
+ * Speedups from Blake & Gent, "The Winnability of Klondike Solitaire and Many Other Patience Games" (2019/2024):
+ * wider safe auto-play, the partial-run rule, K+ talon moves, and suit-free keys in rate(). See docs/.
  * Cards are ints 0..51: suit = c/13|0 (0♥ 1♦ 2♣ 3♠), rank = c%13 + 1.
  * Deck order: the last element is the top of the deck. Dealing must match the game's deal().
  * Written as a self-contained factory so the game can also run it inside a Web Worker (via toString()).
@@ -13,17 +16,29 @@ function solverFactory() {
   // Draw-3: a waste card is never auto-played, because removing it regroups the stock for the next pass and can
   // put a needed card out of reach. Set per search from `draw`.
   let autoWaste = true;
+  // Whether the current search may pull cards back off a foundation. Without take-backs a wider set of cards is safe
+  // to auto-play (see safeVals). Set per search.
+  let takeBack = false;
 
   // Precomputed card property tables (zero closure dependencies for Web Worker toString())
   const SUIT = new Uint8Array(52);
   const RANK = new Uint8Array(52);
   const IS_RED = new Uint8Array(52);
+  // What a tableau / stock / waste card contributes to the position key. Exact searches key on the card itself;
+  // rate() keys on rank and colour only (Blake & Gent's "suit" streamliner): two positions that differ only by
+  // swapping same-colour cards of a rank count as one. That can wrongly reject a winnable deal, never accept an
+  // unwinnable one, so it is used only to find deals. Foundations always keep their suits.
+  const KEY_EXACT = new Uint8Array(52);
+  const KEY_SUITLESS = new Uint8Array(52);
   for (let c = 0; c < 52; c++) {
     const s = (c / 13) | 0;
     SUIT[c] = s;
     RANK[c] = (c % 13) + 1;
     IS_RED[c] = s < 2 ? 1 : 0;
+    KEY_EXACT[c] = c;
+    KEY_SUITLESS[c] = (s < 2 ? 0 : 26) + (c % 13);
   }
+  let KEY = KEY_EXACT;
 
   // Deterministic SplitMix32 PRNG for 96-bit Zobrist tables
   let rngState = 0x9e3779b9;
@@ -203,14 +218,14 @@ function solverFactory() {
       const cOff = base + i * 52;
       if (len <= 21) {
         for (let k = 0; k < len; k++) {
-          const c = statePool[cOff + k];
+          const c = KEY[statePool[cOff + k]];
           c1 = imul(c1 ^ CARD_H1[c] ^ IDX_H1[k], 0x85ebca6b);
           c2 = imul(c2 ^ CARD_H2[c] ^ IDX_H2[k], 0xc2b2ae35);
           c3 = imul(c3 + (CARD_H3[c] ^ IDX_H3[k]), 0x27d4eb2f);
         }
       } else {
         for (let k = 0; k < len; k++) {
-          const c = statePool[cOff + k];
+          const c = KEY[statePool[cOff + k]];
           const ik = k < 21 ? IDX_H1[k] : imul(k + 1, 0x9e3779b1);
           const ik2 = k < 21 ? IDX_H2[k] : ik;
           const ik3 = k < 21 ? IDX_H3[k] : ik;
@@ -242,12 +257,12 @@ function solverFactory() {
     const sb = base + OFF_S;
     if (slen <= 25) {
       for (let k = 0; k < slen; k++) {
-        const off = (k << 6) | statePool[sb + k];
+        const off = (k << 6) | KEY[statePool[sb + k]];
         h1 ^= STK_H1[off]; h2 ^= STK_H2[off]; h3 ^= STK_H3[off];
       }
     } else {
       for (let k = 0; k < slen; k++) {
-        const c = statePool[sb + k];
+        const c = KEY[statePool[sb + k]];
         if (k < 25) {
           const off = (k << 6) | c;
           h1 ^= STK_H1[off]; h2 ^= STK_H2[off]; h3 ^= STK_H3[off];
@@ -264,12 +279,12 @@ function solverFactory() {
     const wb = base + OFF_W;
     if (wlen <= 25) {
       for (let k = 0; k < wlen; k++) {
-        const off = (k << 6) | statePool[wb + k];
+        const off = (k << 6) | KEY[statePool[wb + k]];
         h1 ^= WST_H1[off]; h2 ^= WST_H2[off]; h3 ^= WST_H3[off];
       }
     } else {
       for (let k = 0; k < wlen; k++) {
-        const c = statePool[wb + k];
+        const c = KEY[statePool[wb + k]];
         if (k < 25) {
           const off = (k << 6) | c;
           h1 ^= WST_H1[off]; h2 ^= WST_H2[off]; h3 ^= WST_H3[off];
@@ -362,15 +377,23 @@ function solverFactory() {
     else if (st.dn[i] >= col.length) st.dn[i] = col.length - 1;
   }
 
-  // A card is safe to auto-play when no card still in play could ever need it as a host: both opposite-colour
-  // foundations hold r-1 (nothing left to sit on it), and the same-colour partner suit holds r-3 (its r-2 card can
-  // always go straight up instead of needing a black r-1 pulled down onto this card).
-  function safeAt(base, c) {
-    const r = RANK[c];
+  // A card of rank r is safe to auto-play when no card still in play could ever need it as a host (Blake & Gent,
+  // "The Winnability of Klondike Solitaire", Corollary 3):
+  //  - both opposite-colour foundations hold r-2 (each opposite r-1 can go straight up instead of resting on it)
+  //    and the same-colour partner suit holds r-3 (its r-2 can go straight up, so no opposite r-1 must stay down
+  //    to host it);
+  //  - or, when cards can't come back off a foundation, both opposite-colour foundations hold r-1 (nothing is
+  //    left that could sit on it).
+  // `partner` is the same-colour partner suit's foundation, `opp` the lower opposite-colour foundation.
+  function safeVals(r, partner, opp) {
     if (r <= 2) return true;
-    const need = r - 1, fb = base + OFF_F;
-    if (statePool[fb + (SUIT[c] ^ 1)] < r - 3) return false;
-    return IS_RED[c] ? (statePool[fb + 2] >= need && statePool[fb + 3] >= need) : (statePool[fb] >= need && statePool[fb + 1] >= need);
+    if (!takeBack && opp >= r - 1) return true;
+    return opp >= r - 2 && partner >= r - 3;
+  }
+  function safeAt(base, c) {
+    const fb = base + OFF_F;
+    const a = statePool[fb + (IS_RED[c] ? 2 : 0)], b = statePool[fb + (IS_RED[c] ? 3 : 1)];
+    return safeVals(RANK[c], statePool[fb + (SUIT[c] ^ 1)], a < b ? a : b);
   }
 
   function autoplayAt(depth) {
@@ -410,11 +433,8 @@ function solverFactory() {
   }
 
   function safeObj(st, c) {
-    const r = RANK[c];
-    if (r <= 2) return true;
-    const need = r - 1, f = st.f;
-    if (f[SUIT[c] ^ 1] < r - 3) return false;
-    return IS_RED[c] ? (f[2] >= need && f[3] >= need) : (f[0] >= need && f[1] >= need);
+    const f = st.f, a = f[IS_RED[c] ? 2 : 0], b = f[IS_RED[c] ? 3 : 1];
+    return safeVals(RANK[c], f[SUIT[c] ^ 1], a < b ? a : b);
   }
 
   function autoplaySteps(st, out) {
@@ -498,7 +518,32 @@ function solverFactory() {
         st.f[s]--;
         break;
       }
+      case 7: {
+        const s = st.s, w = st.w, tgt = (pm >> 3) & 15;
+        const q = talonTarget(pm, w.length, s.length, draw);
+        if (pm & KP_RECYCLE) st.p++;
+        while (w.length < q) w.push(s.pop());
+        while (w.length > q) s.push(w.pop());
+        const c = w.pop();
+        if (tgt === KP_FOUND) st.f[SUIT[c]]++;
+        else st.t[tgt].push(c);
+        break;
+      }
     }
+  }
+
+  // ---------------------------------------------------------------- K+ talon moves
+  // Stock and waste are one sequence, the talon: waste bottom→top, then stock top→bottom. Drawing only moves the
+  // boundary between them (the waste length), and draws commute with every other move, so the search never draws on
+  // its own. It plays a talon card directly, drawing up to it first (Bjarnason et al. 2007, "K+"). Packed as
+  //   7 | target << 3 | draws << 7 | recycle << 13
+  // target: tableau column 0..6 or KP_FOUND; draws: draw actions taken (after the recycle, if any); recycle: draw
+  // the stock out, then turn the waste over (one pass) before drawing.
+  const KP_FOUND = 7, KP_RECYCLE = 1 << 13;
+  // the waste length right before the talon card is played
+  function talonTarget(pm, wlen, slen, draw) {
+    const q = ((pm & KP_RECYCLE) ? 0 : wlen) + ((pm >> 7) & 63) * draw, L = wlen + slen;
+    return q < L ? q : L;
   }
 
   function applyPackedAt(depth, pm, draw) {
@@ -582,7 +627,41 @@ function solverFactory() {
         statePool[base + OFF_CLEN + tc] = tlen + 1;
         break;
       }
+      case 7: {
+        let slen = statePool[base + OFF_SLEN];
+        let wlen = statePool[base + OFF_WLEN];
+        const q = talonTarget(pm, wlen, slen, draw);
+        if (pm & KP_RECYCLE) pPool[depth]++;
+        const sb = base + OFF_S, wb = base + OFF_W;
+        while (wlen < q) statePool[wb + wlen++] = statePool[sb + --slen];
+        while (wlen > q) statePool[sb + slen++] = statePool[wb + --wlen];
+        const c = statePool[wb + --wlen];
+        statePool[base + OFF_SLEN] = slen;
+        statePool[base + OFF_WLEN] = wlen;
+        const tgt = (pm >> 3) & 15;
+        if (tgt === KP_FOUND) statePool[base + OFF_F + SUIT[c]]++;
+        else {
+          const tlen = statePool[base + OFF_CLEN + tgt];
+          statePool[base + tgt * 52 + tlen] = c;
+          statePool[base + OFF_CLEN + tgt] = tlen + 1;
+        }
+        break;
+      }
     }
+  }
+
+  // Replays a K+ move as the game's own steps (draws, a recycle-and-draw, then the play), applying each to `st`.
+  function expandTalon(st, pm, draw, out) {
+    const k = (pm >> 7) & 63, tgt = (pm >> 3) & 15;
+    const push = (m) => { out.push(unpackMove(m)); applyPackedObj(st, m, draw); };
+    if (pm & KP_RECYCLE) {
+      while (st.s.length) push(4);
+      push(5);
+      for (let i = 1; i < k; i++) push(4);
+    } else {
+      for (let i = 0; i < k; i++) push(4);
+    }
+    push(tgt === KP_FOUND ? 1 : 3 | (tgt << 3));
   }
 
   function unpackMove(pm) {
@@ -598,22 +677,50 @@ function solverFactory() {
   }
 
   // ---------------------------------------------------------------- move generator
-  // When pruned=true, restricts tableau moves to those that reveal a face-down card, free a foundation play,
-  // or relocate an entire column (used by rate() and fast pass of plan()).
-  // When pruned=false, every legal move is generated with only provably harmless symmetry prunings:
-  //  - "safe" foundation autoplay (a card whose opposite-colour foundations are high enough never needs to come back),
-  //  - moving a column that already starts at the bottom into an empty column (pure symmetry),
-  //  - choosing between several empty columns (symmetric), and columns are order-independent in the state key,
-  //  - pulling an A or 2 back off a foundation (they can never usefully host anything).
-  function genMovesAt(depth, maxPasses, start, pruned) {
-    ensureMoveCap(start + 256);
+  // Move-generation flags.
+  //  GEN_PARTIAL: part of a built run moves only if the card it uncovers can go to a foundation; a whole run (every
+  //    face-up card of a column) can always move (Blake & Gent, Theorem 4).
+  //  GEN_TAKEBACK: also pull cards back off the foundations.
+  //  GEN_NOSAFEBACK: never pull back a card that would be safe to auto-play straight back up (their Corollary 2).
+  //    Without it only aces and 2s stay up, which can never usefully host anything.
+  // Always applied (pure symmetry): a column that already starts at the bottom never moves into an empty column, only
+  // one empty column is tried, and the position key ignores column order. Stock and waste are played as K+ talon moves.
+  const GEN_PARTIAL = 1, GEN_TAKEBACK = 2, GEN_NOSAFEBACK = 4;
+  const GEN_EXACT = GEN_PARTIAL | GEN_TAKEBACK | GEN_NOSAFEBACK;
+
+  // Moves for one talon card: `mv` is the packed K+ move with its target field (bits 3..6) zero.
+  // Foundation first, then a king to the first empty column, or every column that takes it.
+  function genTalonMoves(base, c, mv, sp) {
+    const clb = base + OFF_CLEN;
+    if (statePool[base + OFF_F + SUIT[c]] === RANK[c] - 1) moveBuf[sp++] = mv | (KP_FOUND << 3);
+    const r = RANK[c];
+    if (r === 13) {
+      for (let j = 0; j < 7; j++) {
+        if (!statePool[clb + j]) { moveBuf[sp++] = mv | (j << 3); break; }
+      }
+    } else {
+      const red = IS_RED[c], needR = r + 1;
+      for (let j = 0; j < 7; j++) {
+        const dlen = statePool[clb + j];
+        if (!dlen) continue;
+        const top = statePool[base + j * 52 + dlen - 1];
+        if (IS_RED[top] !== red && RANK[top] === needR) moveBuf[sp++] = mv | (j << 3);
+      }
+    }
+    return sp;
+  }
+
+  function genMovesAt(depth, maxPasses, start, gen, draw) {
+    ensureMoveCap(start + 512);
     let sp = start;
     const base = depth << 9;
     const clb = base + OFF_CLEN;
     const dnb = base + OFF_DN;
     const fb = base + OFF_F;
+    const wb = base + OFF_W, sb = base + OFF_S;
     const wlen = statePool[base + OFF_WLEN];
     const slen = statePool[base + OFF_SLEN];
+    const partial = gen & GEN_PARTIAL;
 
     for (let i = 0; i < 7; i++) {
       const len = statePool[clb + i];
@@ -623,7 +730,7 @@ function solverFactory() {
       }
     }
     if (wlen) {
-      const c = statePool[base + OFF_W + wlen - 1];
+      const c = statePool[wb + wlen - 1];
       if (statePool[fb + SUIT[c]] === RANK[c] - 1) moveBuf[sp++] = 1;
     }
     for (let i = 0; i < 7; i++) {
@@ -632,14 +739,9 @@ function solverFactory() {
       const dni = statePool[dnb + i];
       const cOff = base + i * 52;
       for (let idx = dni; idx < len; idx++) {
-        if (pruned) {
-          const reveal = idx === dni && idx > 0;
-          let frees = false;
-          if (idx > dni) {
-            const prev = statePool[cOff + idx - 1];
-            frees = statePool[fb + SUIT[prev]] === RANK[prev] - 1;
-          }
-          if (!reveal && !frees && idx !== 0) continue;
+        if (partial && idx > dni) {
+          const prev = statePool[cOff + idx - 1];
+          if (statePool[fb + SUIT[prev]] !== RANK[prev] - 1) continue;
         }
         const c = statePool[cOff + idx], r = RANK[c];
         if (r === 13) {
@@ -665,7 +767,7 @@ function solverFactory() {
       }
     }
     if (wlen) {
-      const c = statePool[base + OFF_W + wlen - 1], r = RANK[c];
+      const c = statePool[wb + wlen - 1], r = RANK[c];
       if (r === 13) {
         for (let j = 0; j < 7; j++) {
           if (!statePool[clb + j]) { moveBuf[sp++] = 3 | (j << 3); break; }
@@ -680,13 +782,33 @@ function solverFactory() {
         }
       }
     }
-    if (slen) moveBuf[sp++] = 4;
-    else if (wlen && pPool[depth] < maxPasses) moveBuf[sp++] = 5;
-    if (!pruned) {
+    // K+ talon moves: every talon card some run of draws can bring to the top of the waste. The talon card at
+    // waste length q is talon[q-1]: in the waste when q <= wlen, else stock[slen - 1 - (q - 1 - wlen)].
+    const L = wlen + slen;
+    if (L) {
+      let q = wlen, k = 0;
+      while (q < L) {
+        q += draw; if (q > L) q = L; k++;
+        sp = genTalonMoves(base, statePool[sb + slen + wlen - q], 7 | (k << 7), sp);
+      }
+      // after drawing the stock out and turning the waste over; a spot the draws above already reach (or the current
+      // waste top) is never worse without the extra pass
+      if (pPool[depth] < maxPasses) {
+        q = 0; k = 0;
+        while (q < L) {
+          q += draw; if (q > L) q = L; k++;
+          if (q === wlen || (q > wlen && (q === L || (q - wlen) % draw === 0))) continue;
+          const c = q <= wlen ? statePool[wb + q - 1] : statePool[sb + slen + wlen - q];
+          sp = genTalonMoves(base, c, 7 | (k << 7) | KP_RECYCLE, sp);
+        }
+      }
+    }
+    if (gen & GEN_TAKEBACK) {
       for (let su = 0; su < 4; su++) {
         const fVal = statePool[fb + su];
         if (fVal < 3) continue;
         const c = su * 13 + fVal - 1, r = RANK[c];
+        if ((gen & GEN_NOSAFEBACK) && safeAt(base, c)) continue;
         if (r === 13) {
           for (let j = 0; j < 7; j++) {
             if (!statePool[clb + j]) { moveBuf[sp++] = 6 | (su << 3) | (j << 7); break; }
@@ -710,9 +832,15 @@ function solverFactory() {
     return rate(deck, draw, limit, maxPasses).won;
   }
 
-  /** Same search as solve(), also reporting how many positions it had to explore (a proxy for how tricky the deal is). */
-  function rate(deck, draw = 1, limit = 25000, maxPasses = Infinity) {
+  /**
+   * Same search as solve(), also reporting how many positions it had to explore (a proxy for how tricky the deal is).
+   * Only for finding deals: it never pulls cards back off a foundation, prunes partial-run moves and keys positions
+   * without suits, so a win is always real but `won: false` can be wrong. `exact` keeps suits in the key.
+   */
+  function rate(deck, draw = 1, limit = 25000, maxPasses = Infinity, exact = false) {
     autoWaste = draw === 1;
+    takeBack = false;
+    KEY = exact ? KEY_EXACT : KEY_SUITLESS;
     seenReset();
     loadDeck(0, deck);
     const limited = maxPasses !== Infinity;
@@ -726,7 +854,7 @@ function solverFactory() {
       if (depth > 1500) return false;
       if (!seenInsertAt(depth, limited)) return false;
 
-      const end = genMovesAt(depth, maxPasses, sp, true);
+      const end = genMovesAt(depth, maxPasses, sp, GEN_PARTIAL, draw);
       const nextDepth = depth + 1;
       ensureStateDepth(nextDepth);
       for (let mi = sp; mi < end; mi++) {
@@ -750,6 +878,8 @@ function solverFactory() {
    */
   function analyze(state, draw = 1, maxPasses = Infinity, limit = 250000, ms = 4000) {
     autoWaste = draw === 1;
+    takeBack = true;
+    KEY = KEY_EXACT;
     seenReset();
     loadState(0, state);
     const limited = maxPasses !== Infinity, t0 = now();
@@ -762,7 +892,7 @@ function solverFactory() {
       if (!seenInsertAt(depth, limited)) return false;
       nodes++;
       const start = sp;
-      const end = genMovesAt(depth, maxPasses, start, false);
+      const end = genMovesAt(depth, maxPasses, start, GEN_EXACT, draw);
       sp = end;
       ensureFrameCap(fLen);
       frameStart[fLen] = start;
@@ -798,6 +928,8 @@ function solverFactory() {
    * @returns {{result: 'progress'|'stuck'|'unknown', nodes: number}}  'stuck' only when every line was tried.
    */
   function progress(state, draw = 1, maxPasses = Infinity, limit = 250000, ms = 4000) {
+    takeBack = true;
+    KEY = KEY_EXACT;
     seenReset();
     loadState(0, state);
     const limited = maxPasses !== Infinity, t0 = now();
@@ -816,7 +948,8 @@ function solverFactory() {
       if (!seenInsertAt(depth, limited)) return false;
       nodes++;
       const start = sp;
-      const end = genMovesAt(depth, maxPasses, start, false);
+      // every legal move: the winning-line prunings say nothing about whether some progress is still possible
+      const end = genMovesAt(depth, maxPasses, start, GEN_TAKEBACK, draw);
       // a foundation play is available right now -- unless it only puts back a card this line pulled off the
       // foundation (fSum < f0), which would report a deadlock as progress forever
       if (end > start && (moveBuf[start] & 7) <= 1 && fSum >= f0) return true;
@@ -894,6 +1027,9 @@ function solverFactory() {
     const limited = maxPasses !== Infinity;
 
     function search(pruned, nodeBudget, avoidList) {
+      // the fast pass never pulls cards back off a foundation, so it can auto-play more
+      takeBack = !pruned;
+      KEY = KEY_EXACT;
       seenReset();
       // avoided positions go into the seen set exactly as the search would store them (after safe autoplay)
       if (avoidList) {
@@ -916,7 +1052,7 @@ function solverFactory() {
         // the root is always expanded, even if it equals an avoided position (e.g. one differing only by autoplay)
         if (!seenInsertAt(depth, limited) && depth > 0) return false;
 
-        const end = genMovesAt(depth, maxPasses, sp, pruned);
+        const end = genMovesAt(depth, maxPasses, sp, pruned ? GEN_PARTIAL : GEN_EXACT, draw);
         const nextDepth = depth + 1;
         ensureStateDepth(nextDepth);
         for (let mi = sp; mi < end; mi++) {
@@ -939,8 +1075,11 @@ function solverFactory() {
       autoplaySteps(cur, out);
       for (let i = 0; i < chosen.length; i++) {
         const pm = chosen[i];
-        out.push(unpackMove(pm));
-        applyPackedObj(cur, pm, draw);
+        if ((pm & 7) === 7) expandTalon(cur, pm, draw, out);
+        else {
+          out.push(unpackMove(pm));
+          applyPackedObj(cur, pm, draw);
+        }
         autoplaySteps(cur, out);
       }
       return out;

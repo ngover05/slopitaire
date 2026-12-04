@@ -24,7 +24,7 @@ function findVariantDeal(j, randSeedFn, deckFn) {
 const findVariantDealSrc = findVariantDeal.toString();
 
 // Keeps dealing until the solver finds an actual winning line under this difficulty's pass limit, then checks the
-// deal fits the difficulty. The solver's effort is the difficulty signal: ~100 positions means its first, most
+// deal fits the difficulty. The solver's effort is the difficulty signal: ~50 positions means its first, most
 // natural line of play simply wins; hundreds+ means the win needs a non-obvious line.
 //  - gentle (Easy): solved within GENTLE_NODES and aces/2s not buried deep in the opening tableau (~20% of deals, ~3 ms per check)
 //  - tricky (Hard): needs more than OBVIOUS_NODES, so the obvious line does not win (~75% of 1-pass-winnable deals)
