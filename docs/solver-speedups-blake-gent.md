@@ -41,10 +41,10 @@ Notes on what was built:
 
 | Change | Klondike | FreeCell | Spider | Pyramid | TriPeaks |
 |---|---|---|---|---|---|
-| 1. Partial-pile rule in exhaustive search | **Yes** | No | No | No | No |
-| 2. Wider safe-autoplay rule | **Yes** | **Yes** | No | No | No |
-| 3. Ignore suit when generating deals | **Yes** | **Yes** | No | Already done | Already done |
-| 4. Collapse stock draws into single moves (K+) | **Yes** | No | No | **Yes** | No |
+| 1. Partial-pile rule in exhaustive search | ✅ Done | No | No | No | No |
+| 2. Wider safe-autoplay rule | ✅ Done | **Yes** | No | No | No |
+| 3. Ignore suit when generating deals | ✅ Done | **Yes** | No | Already done | Already done |
+| 4. Collapse stock draws into single moves (K+) | ✅ Done | No | No | **Yes** | No |
 
 Other ideas that are not from the paper:
 
@@ -105,7 +105,7 @@ Other ideas that are not from the paper:
 
 ## Proposed changes
 
-### 1. Partial-pile rule in exhaustive search (Klondike)
+### 1. Partial-pile rule in exhaustive search (Klondike) — ✅ done
 
 - **Change:** use the partial-pile rule in `analyze()` and in `plan()`'s full pass. Keep moves that take a card back
   off the foundation (move type 6), which the pruned path drops today.
@@ -118,9 +118,9 @@ Other ideas that are not from the paper:
   proof doesn't cover it.
 - **Effort:** 1–2 h including the check.
 
-### 2. Wider safe-autoplay rule (Klondike, FreeCell)
+### 2. Wider safe-autoplay rule (Klondike, FreeCell) — ✅ Klondike done, FreeCell open
 
-- **Klondike** (`safeAt` `:368`, `safeObj` `:412`). Today a card of rank r goes up only if both opposite-colour
+- ✅ **Klondike** (done) (`safeAt` `:368`, `safeObj` `:412`). Today a card of rank r goes up only if both opposite-colour
   foundations hold r-1 and the partner suit holds r-3. New rule:
   - Cards may be taken back off the foundation (`analyze()`, `plan()` full pass): both opposite-colour foundations
     hold r-2 and the partner suit holds r-3.
@@ -131,7 +131,7 @@ Other ideas that are not from the paper:
 - **Expected gain:** 481 → 294 in the paper. Slopitaire already uses a narrower rule, so expect less.
 - **Effort:** about 30 min for Klondike and 15 min for FreeCell.
 
-### 3. Ignore suit when generating deals (Klondike, FreeCell)
+### 3. Ignore suit when generating deals (Klondike, FreeCell) — ✅ Klondike done (incl. `GENTLE_NODES` re-tune), FreeCell open
 
 - **Change:** in `rate()` / `solve()`, hash tableau, stock and waste cards by rank and colour only. Foundations keep
   their suits. FreeCell's `rate()` can do the same.
@@ -143,11 +143,11 @@ Other ideas that are not from the paper:
 - **Not for Spider:** its runs depend on suit. In 1-suit Spider, suit is already collapsed.
 - **Effort:** about 1 h.
 
-### 4. Collapse stock draws into single moves, K+ (Klondike, Pyramid)
+### 4. Collapse stock draws into single moves, K+ (Klondike, Pyramid) — ✅ Klondike done, Pyramid open
 
 - **Change:** instead of one search step per draw, generate moves straight from every stock or waste card reachable by
   drawing. Searches get much shallower, especially in draw-3.
-- **Klondike:**
+- ✅ **Klondike** (done):
   - Touches the move encoding, `genMovesAt`, `applyPackedAt`, and pass counting when redeals are limited.
   - `plan()` must expand each collapsed move back into separate draw and recycle steps for hints and Auto.
   - Effort: about a day.
@@ -176,6 +176,6 @@ Other ideas that are not from the paper:
 ## Suggested order
 
 1. FreeCell autoplay rule (change 2) and the Pyramid king rule. About 15 min each.
-2. Klondike changes 1 and 2, with the verdict-comparison script.
-3. Change 3 for deal generation, then re-tune `GENTLE_NODES`.
-4. K+ for Pyramid, then Klondike.
+2. ✅ ~~Klondike changes 1 and 2, with the verdict-comparison script.~~
+3. Change 3 for deal generation, then re-tune `GENTLE_NODES`. ✅ Klondike done; FreeCell open.
+4. K+ for Pyramid, then Klondike. ✅ Klondike done; Pyramid open.
