@@ -144,9 +144,101 @@ function rememberPlan(game, from, plan) {
   });
   hintPlan = { game, steps };
 }
+// TriPeaks and Pyramid hints also come from a solver-found winning line. The rule-of-thumb list in
+// findVariantHints() only checks that a move is legal, and in these games one wrong play can make a deal
+// unwinnable (in TriPeaks, following those hints threw away about two winnable deals in three), which the loss check
+// then reports as a deadlock right after the player took the hint. As in Klondike the last line is kept, indexed
+// by position, and handed out step by step while the table stays on it. Every move here removes a card or turns the
+// stock, so successive plans cannot ping-pong. FreeCell and Spider still use the rule-of-thumb hints.
+const HINT_VPLAN = { tripeaks: { limit: 400000, ms: 1500 }, pyramid: { limit: 200000, ms: 1500 } };
+let vhintPlan = null;            // { game, steps: Map<position key, plan step> }
+const vposKey = (st) => JSON.stringify([st.p, st.s, st.w, st.pass || 0]);
+// The variantState() position after one solver step, made the way the game makes it.
+function vplanStep(st, m) {
+  const n = { p: st.p.slice(), s: st.s.slice(), w: st.w.slice(), pass: st.pass };
+  const take = (a) => { if (a < 0) n.w.pop(); else n.p[a] = -1; };
+  switch (m[0]) {
+    case 't': n.w.push(n.p[m[1]]); n.p[m[1]] = -1; break;
+    case 'k': take(m[1]); break;
+    case 'p': take(m[1]); take(m[2]); break;
+    case 'd': n.w.push(n.s.pop()); break;
+    case 'r': n.s = n.w.reverse(); n.w = []; n.pass++; break;
+    default: break;
+  }
+  return n;
+}
+// One TriPeaks / Pyramid solver step as a hint for the live table, or null if it does not apply.
+function variantStepHint(m) {
+  if (!m) return null;
+  const top = (p) => p[p.length - 1];
+  const ref = (a) => (a < 0 ? { t: 'waste', i: 0 } : { t: 'pyr', i: a });
+  const free = (r) => { const c = top(pileOf(r) || []); return c && pyrAvailable(c) ? c : null; };
+  switch (m[0]) {
+    case 't': {
+      const p = G.pyr[m[1]], w = top(G.waste);
+      return p && p.length && pyrExposed(m[1]) && w && tpAdjacent(p[0], w) ? { src: ref(m[1]), idx: 0, dst: ref(-1) } : null;
+    }
+    case 'k': {
+      const r = ref(m[1]), c = free(r);
+      return c && c.rank === 13 ? { src: r, idx: pileOf(r).length - 1, dst: { t: 'found', i: 0 } } : null;
+    }
+    case 'p': {
+      const a = ref(m[1]), b = ref(m[2]), ca = free(a), cb = free(b);
+      return ca && cb && ca.rank + cb.rank === 13 ? { src: a, idx: pileOf(a).length - 1, dst: b } : null;
+    }
+    case 'd': return G.stock.length ? { draw: true } : null;
+    case 'r': return !G.stock.length && G.waste.length && canRecycle() ? { draw: true } : null;
+    default: return null;
+  }
+}
+async function planVariantHint() {
+  const budget = HINT_VPLAN[G.variant];
+  if (!budget || G.difficulty === 'auto') return null;
+  const game = G, cur = variantState();
+  if (vhintPlan && vhintPlan.game === game) {
+    const h = variantStepHint(vhintPlan.steps.get(vposKey(cur)));
+    if (h) return h;
+  }
+  const bt = Analyzer.busyType();
+  if (bt && bt !== 'analyze') return null;
+  let plan = null;
+  try { plan = await Analyzer.vplan(game.variant, cur, Object.assign(variantOpt(), budget, { winOnly: true })); } catch (e) { return null; }
+  if (!Array.isArray(plan) || !plan.length) return null;
+  const steps = new Map();
+  let st = cur;
+  for (const m of plan) {
+    const k = vposKey(st);
+    if (!steps.has(k)) steps.set(k, m);
+    st = vplanStep(st, m);
+  }
+  vhintPlan = { game, steps };
+  return game === G ? variantStepHint(plan[0]) : null;
+}
+// When no winning line turns up within the hint budget (Pyramid with few redeals can need ~1M positions, too much
+// memory for a hint), the rule-of-thumb hints are checked instead: each one's resulting position goes to the fast
+// exhaustive search, and hints proven to lose are dropped (all of them are kept if every one loses).
+const HINT_SAFE = { limit: 1000000, ms: 450 };   // per candidate
+function hintAsStep(h) {
+  if (h.draw) return G.stock.length ? ['d'] : ['r'];
+  const idx = (r) => (r.t === 'waste' ? -1 : r.i);
+  if (G.variant === 'tripeaks') return ['t', h.src.i];
+  return h.dst.t === 'found' ? ['k', idx(h.src)] : ['p', idx(h.src), idx(h.dst)];
+}
+async function dropLosingHints(list) {
+  if (!HINT_VPLAN[G.variant] || G.difficulty === 'auto' || list.length < 2) return list;
+  const bt = Analyzer.busyType();
+  if (bt && bt !== 'analyze') return list;
+  const cur = variantState();
+  let res = null;
+  try { res = await Analyzer.vsafe(G.variant, list.map((h) => vplanStep(cur, hintAsStep(h))), Object.assign(variantOpt(), HINT_SAFE)); } catch (e) { return list; }
+  if (!Array.isArray(res) || res.length !== list.length) return list;
+  const keep = list.filter((_, k) => res[k] !== 'lose');
+  return keep.length ? keep : list;
+}
 // The solver's next move for the current position as a hint, or null (then the heuristics are used).
 async function planHint() {
-  if (G.variant !== 'klondike' || G.difficulty === 'auto' || !Solver.plan) return null;
+  if (G.variant !== 'klondike') return planVariantHint();
+  if (G.difficulty === 'auto' || !Solver.plan) return null;
   const game = G, cur = solverState();
   if (hintPlan && hintPlan.game === game) {
     const step = hintPlan.steps.get(posKey(cur));
@@ -257,9 +349,10 @@ async function hint() {
   }
   const tok = ++hintSeq, game = G, step = gameStepSeq;
   const planned = await planHint();
+  if (tok !== hintSeq || G !== game || step !== gameStepSeq || G.won || G.lost || busy) return;
+  const list = planned ? [planned] : G.variant === 'klondike' ? findHints() : await dropLosingHints(findHints());
   // the position changed (or the button was pressed again) while the worker searched
   if (tok !== hintSeq || G !== game || step !== gameStepSeq || G.won || G.lost || busy) return;
-  const list = planned ? [planned] : findHints();
   if (!list.length) {
     Companion.react('noMoves'); Sound.sfx.invalid();
     PopupFX?.float(DOM.btnHint, 'NO MOVES', { kind: 'warn', important: true });

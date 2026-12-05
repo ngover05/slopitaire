@@ -72,6 +72,8 @@ const Analyzer = (() => {
             postMessage(findDeal(j));
           } else if (j.type === 'vplan') {
             postMessage({ id: j.id, plan: VSolver.plan(j.variant, j.st, j.opt) });
+          } else if (j.type === 'vsafe') {
+            postMessage({ id: j.id, results: j.states.map((st) => VSolver.analyze(j.variant, st, j.opt).result) });
           } else if (j.type === 'vfindDeal') {
             postMessage(findVariantDeal(j, j.seedBase ? seedSeq(j.seedBase) : randSeed, shuffledDeck));
           } else if (j.variant) {
@@ -117,6 +119,11 @@ const Analyzer = (() => {
     // no worker support: synchronous fallback
     if (job.type === 'vplan') {
       setTimeout(() => settle({ id: job.id, plan: VSolver.plan(job.variant, job.st, Object.assign({}, job.opt, { limit: 15000, ms: 400 })) }), 0);
+    } else if (job.type === 'vsafe') {
+      setTimeout(() => {
+        const o = Object.assign({}, job.opt, { limit: 15000, ms: 60 });
+        settle({ id: job.id, results: job.states.map((st) => VSolver.analyze(job.variant, st, o).result) });
+      }, 0);
     } else if (job.type === 'vfindDeal') {
       settle({ id: job.id, fallback: true });
     } else if (job.variant) {
@@ -161,6 +168,13 @@ const Analyzer = (() => {
       run({ id, type: 'vplan', variant, st, opt }, (res) => resolve(res && res.id === id ? res.plan : null));
     });
   }
+  // exhaustive verdict ('win' | 'lose' | 'unknown') for each of several positions, e.g. the results of candidate hints
+  function vsafe(variant, states, opt) {
+    const id = ++seqId;
+    return new Promise((resolve) => {
+      run({ id, type: 'vsafe', variant, states, opt }, (res) => resolve(res && res.id === id ? res.results : null));
+    });
+  }
   function vfindDeal(variant, kind, opt, seedBase = 0) {
     const id = ++seqId;
     return new Promise((resolve) => {
@@ -169,5 +183,5 @@ const Analyzer = (() => {
   }
   const isBusy = () => running;
   const busyType = () => (running ? activeType : null);
-  return { run, stop, isBusy, busyType, plan, findDeal, vplan, vfindDeal };
+  return { run, stop, isBusy, busyType, plan, findDeal, vplan, vsafe, vfindDeal };
 })();

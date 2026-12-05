@@ -1143,9 +1143,11 @@ function variantSolverFactory() {
     const r = dfs(variant, st, Object.assign({ limit: 250000, ms: 4000 }, opt, { goal: 'progress', exhaustive: true }));
     return { result: r.result === 'win' ? 'progress' : r.result === 'lose' ? 'stuck' : 'unknown', nodes: r.nodes };
   }
+  // opt.winOnly (hints): a full winning line or null, never the best partial line, which may walk into a loss
   function plan(variant, st, opt = {}) {
     const r = search(variant, st, Object.assign({ limit: 60000, ms: 2500 }, opt, { goal: 'win' }));
     if (r.result === 'win') return r.plan;
+    if (opt.winOnly) return null;
     return r.best && r.best.length ? r.best : null;
   }
 
