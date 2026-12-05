@@ -161,12 +161,12 @@
       ['Happy to help. Try the highlighted move. ♡', 'いつでも手伝うわ。光ってる手を試してみて。', 'Happy to help. Try the highlighted move.'],
     ],
     hintNone: [
-      ['Hmm, I looked all over, and the columns are stuck for now. ✨', 'うーん、全部見たけど、今は列に手がないわ。', 'Hmm, I looked all over, and the columns are stuck for now.'],
-      ['Try the stock. A new card might wake things up. ♪', '山札をめくってみて。新しいカードで動くかも。', 'Try the stock. A new card might wake things up.'],
-      ['Nothing on the columns right now. Can the deck still turn? ✿', '今は列に手がないわ。山札はまだ回せる？', 'Nothing on the columns right now. Can the deck still turn?'],
-      ["Everything's stuck. Draw one, or start a new round. ♡", '全部詰まってるわね。一枚引くか、新しく始めましょう。', "Everything's stuck. Draw one, or start a new round."],
-      ["Don't frown. Tricky boards happen. ✨", '眉間にしわを寄せないで。難しい盤面もあるのよ。', "Don't frown. Tricky boards happen."],
-      ["All quiet. Let's peek at the stock together. ♪", '静かね。一緒に山札をのぞいてみましょう。', "All quiet. Let's peek at the stock together."],
+      ["No more hints, I'm afraid. You can do this, though. ✨", 'ごめんね、ヒントはもうないの。でも、あなたなら大丈夫。', "No more hints, I'm afraid. You can do this, though."],
+      ["I can't point this time. Take it slow. ♪", '今回は指させないの。ゆっくりね。', "I can't point this time. Take it slow."],
+      ["No hints left, dear. I'll sit right here while you think. ✿", 'ヒントはもうないわ。考えてる間、ここに座ってるわね。', "No hints left, dear. I'll sit right here while you think."],
+      ["You're on your own for now. I'm still cheering. ♡", '今はひとりでがんばる時間ね。お姉さんは応援してるわ。', "You're on your own for now. I'm still cheering."],
+      ["Don't frown. You don't need a hint to do this. ✨", '眉間にしわを寄せないで。ヒントがなくてもできるわ。', "Don't frown. You don't need a hint to do this."],
+      ['No hints. Take a breath and trust yourself. ♪', 'ヒントはなし。深呼吸して、自分を信じて。', 'No hints. Take a breath and trust yourself.'],
     ],
     noMoves: [
       ['Ara, no moves left. Come here. You tried so hard. ♡', 'あら、もう手がないわ。こっちにおいで。よくがんばったわね。', 'Ara, no moves left. Come here. You tried so hard.'],

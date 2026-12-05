@@ -161,12 +161,12 @@
       ['Anything for you. Try moving that one. ♡', 'あなたのためなら何でも。あれを動かしてみて。', 'Anything for you. Try moving that one.'],
     ],
     hintNone: [
-      ['Hm. Nothing on the columns right now.', 'ふうん。今は列の上に手がないわね。', 'Hm. Nothing on the columns right now.'],
-      ['The columns are quiet. Try the stock. ♡', '列は静かね。山札をめくってみて。', 'The columns are quiet. Try the stock.'],
-      ["A stubborn table. Hiding answers from you. I don't like that. ✦", '頑固な盤面ね。あなたから答えを隠すなんて。気に入らないわ。', "A stubborn table. Hiding answers from you. I don't like that."],
-      ['No pairs I can see. Is there anything left in the deck? ◈', '見える組み合わせはないわ。山札にまだ何か残ってる？', 'No pairs I can see. Is there anything left in the deck?'],
-      ["Even I can't find a move. Draw, or we start over together. ♡", '私でも手が見つからないわ。引くか、一緒にやり直しましょう。', "Even I can't find a move. Draw, or we start over together."],
-      ["Stuck here together. Ufufu. I don't mind. ✨", '二人で閉じ込められたわね。うふふ。悪くないわ。', "Stuck here together. I don't mind."],
+      ["No more hints. You'll have to look on your own.", 'ヒントはもうないわ。自分で探してね。', "No more hints. You'll have to look on your own."],
+      ["I'm out of hints. I'm not out of attention, though. ♡", 'ヒントは切れたわ。でも、見てるのはやめないわよ。', "I'm out of hints. I'm not out of attention, though."],
+      ["No hints left. I'll just watch your hands instead. ✦", 'ヒントはもうない。代わりにあなたの手を見てるわ。', "No hints left. I'll just watch your hands instead."],
+      ["No more pointing. Show me you don't need me. Then come back to me anyway. ◈", 'もう指さないわ。私がいなくても平気なところを見せて。それでも戻ってきてね。', "No more pointing. Show me you don't need me. Then come back to me anyway."],
+      ["I can't hint right now. Whisper your moves to me instead. ♡", '今はヒントを出せないの。代わりに、手を私に囁いて。', "I can't hint right now. Whisper your moves to me instead."],
+      ['No hints. Just you and me. Ufufu. ✨', 'ヒントなし。あなたと私だけ。うふふ。', 'No hints. Just you and me.'],
     ],
     noMoves: [
       ['Nowhere left to move. You can just look at me instead. ♡', 'もう動ける場所がないわ。代わりに私を見てて。', 'Nowhere left to move. You can just look at me instead.'],

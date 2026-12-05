@@ -165,12 +165,12 @@
       ['Boom, found one. Give that lane a nudge. ✦', 'ドン、見つけた。その列をちょっと押してみろ。', 'Boom, found one. Give that lane a nudge.'],
     ],
     hintNone: [
-      ['Hmm. Checked every column twice. Nothing. ⚡', 'うーん。全部の列を二回見た。何もない。', 'Hmm. Checked every column twice. Nothing.'],
-      ['Nothing open down here. Hit the stock, dostum. 🔥', '下には何もない。山札を引け、相棒。', 'Nothing open down here. Hit the stock, dostum.'],
-      ['No column moves. Flip a card from the deck. ★', '列に手はない。山札から一枚めくれ。', 'No column moves. Flip a card from the deck.'],
-      ['Nothing on the tableau. Check the stock. ✦', '場札には何もない。山札を見ろ。', 'Nothing on the tableau. Check the stock.'],
-      ['Tight board. Draw, or try an undo. No stress. ⚡', 'きつい盤面だな。引くか、やり直すか。気楽にな。', 'Tight board. Draw, or try an undo. No stress.'],
-      ['These columns are as stubborn as a stuck driver. 🔥', 'この列、固まったドライバ並みに頑固だな。', 'These columns are as stubborn as a stuck driver.'],
+      ["No more hints, dostum. You're on your own. ⚡", 'ヒントはもうないぞ、相棒。ここからは自力だ。', "No more hints, dostum. You're on your own."],
+      ['Hints are out. Like debugging without symbols. 🔥', 'ヒント切れだ。シンボルなしでデバッグするようなもんだな。', 'Hints are out. Like debugging without symbols.'],
+      ["Can't help this time. Trust your gut. ★", '今回は手伝えない。自分の勘を信じろ。', "Can't help this time. Trust your gut."],
+      ["Zero hints. I'll just sip my tea and watch. ✦", 'ヒントゼロ。お茶を飲みながら見てるよ。', "Zero hints. I'll just sip my tea and watch."],
+      ["No hints. No stress. You've got this. ⚡", 'ヒントなし。気楽にな。お前ならいける。', "No hints. No stress. You've got this."],
+      ["The hint driver failed to load. You're flying solo, valla. 🔥", 'ヒントのドライバが読み込めなかった。ソロ飛行だ、ヴァッラー。', "The hint driver failed to load. You're flying solo, valla."],
     ],
     noMoves: [
       ['Valla, total deadlock. Feels like an IRQL_NOT_LESS_OR_EQUAL. ★', 'ヴァッラー、完全にデッドロックだ。IRQL_NOT_LESS_OR_EQUALみたいな気分だ。', 'Valla, total deadlock. Feels like an I R Q L not less or equal.'],

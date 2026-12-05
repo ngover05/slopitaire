@@ -161,12 +161,12 @@
       ['Here! These two go together. ♡', 'ここです！このふたつ、合いますよ。', 'Here! These two go together.'],
     ],
     hintNone: [
-      ["Um… I looked everywhere and I can't find a move.", 'あの…一生けんめい探したんですけど、見つからなくて…', "Um, I looked everywhere and I can't find a move."],
-      ['Maybe drawing from the stock will help? ♪', '山札をめくったら、何か来るかもしれません。', 'Maybe drawing from the stock will help?'],
-      ["Sorry I can't be more help right now…", 'お役に立てなくてごめんなさい…', "Sorry I can't be more help right now."],
-      ['Hmm… nothing here. What about the stock? ✿', 'うーん…ここには何も。山札はどうでしょう？', 'Hmm, nothing here. What about the stock?'],
-      ["Nothing on the columns… let's check the deck. ♡", '列には動かせるところがなさそう…山札を見てみましょう。', "Nothing on the columns. Let's check the deck."],
-      ["Everything's stuck… maybe draw, or start over?", 'どの列も動きませんね…引くか、やり直しましょうか？', "Everything's stuck. Maybe draw, or start over?"],
+      ["Um… I don't have any hints left. Sorry.", 'あの…もうヒントがないんです。ごめんなさい。', "Um, I don't have any hints left. Sorry."],
+      ['No more hints… but I think you can find it. ♪', 'ヒントはもうないけど…あなたなら見つけられると思います。', 'No more hints, but I think you can find it.'],
+      ["Sorry I can't help more right now…", '今はこれ以上お手伝いできなくて、ごめんなさい…', "Sorry I can't help more right now."],
+      ["No hints this time… I'll just watch quietly. ✿", '今回はヒントなしです…静かに見てますね。', "No hints this time. I'll just watch quietly."],
+      ["You're on your own for this one… I'm still cheering, though. ♡", 'ここからはひとりで…でも、ちゃんと応援してます。', "You're on your own for this one. I'm still cheering, though."],
+      ["I can't point anymore… take your time.", 'もう指させないんです…ゆっくり考えてください。', "I can't point anymore. Take your time."],
     ],
     noMoves: [
       ['Oh no… it just sort of faded out.', 'あ、あぁ…静かに止まっちゃいました。', 'Oh no. It just sort of faded out.'],

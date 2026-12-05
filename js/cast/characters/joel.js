@@ -165,12 +165,12 @@
       ['Need a nudge? Try that card. It should open things up. ⚡', 'ちょっと助けがいる？そのカードを試せ。道が開けるはずだ。', 'Need a nudge? Try that card. It should open things up.'],
     ],
     hintNone: [
-      ['Hmm. Checked twice. The columns are quiet. 🔥', 'うーん。二回見た。列は静かだ。', 'Hmm. Checked twice. The columns are quiet.'],
-      ['No column moves. Hit the stock, compa. 🐾', '列に手はない。山札を引け、相棒。', 'No column moves. Hit the stock, compa.'],
-      ['My oracle returned null. Flip a card from the deck. ★', '俺のオラクルがヌルを返した。山札から一枚めくれ。', 'My oracle returned null. Flip a card from the deck.'],
-      ['Columns are locked. Check the stock for clues. ⚡', '列はロック状態。山札に手がかりを探せ。', 'Columns are locked. Check the stock for clues.'],
-      ['No pairs down here. Draw one and shake things up. 🔥', 'ここにペアはない。一枚引いてかき回せ。', 'No pairs down here. Draw one and shake things up.'],
-      ['Tight board. Flip the deck or try an undo. 🐾', 'きつい盤面だ。山札をめくるか、やり直すか。', 'Tight board. Flip the deck or try an undo.'],
+      ["No more hints, compa. You're on your own. 🔥", 'ヒントはもうないぞ、相棒。ここからは自力だ。', "No more hints, compa. You're on your own."],
+      ['Oracle access revoked. Time to solve it the hard way. 🐾', 'オラクルへのアクセスは剥奪だ。正攻法で解く時間だぜ。', 'Oracle access revoked. Time to solve it the hard way.'],
+      ['My oracle returned null. No hints left. ★', '俺のオラクルがヌルを返した。ヒントはもうない。', 'My oracle returned null. No hints left.'],
+      ["Zero hints. Real mathematicians don't get hints anyway. ⚡", 'ヒントゼロ。本物の数学者にヒントなんてないしな。', "Zero hints. Real mathematicians don't get hints anyway."],
+      ['No hints this time. Trust your heuristics. 🔥', '今回はヒントなし。自分のヒューリスティクスを信じろ。', 'No hints this time. Trust your heuristics.'],
+      ["Can't help on this one. Show me your proof, compa. 🐾", '今回は手伝えない。証明を見せてくれ、相棒。', "Can't help on this one. Show me your proof, compa."],
     ],
     noMoves: [
       ['No manches, total deadlock. Guess this one really was NP-hard. ★', 'ノーマンチェス、完全にデッドロック。こいつは本当にNP困難だったか。', 'No manches, total deadlock. Guess this one really was N P hard.'],

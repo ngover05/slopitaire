@@ -161,12 +161,12 @@
       ['Follow the green marker. ◈', '緑のマーカーについていけ。', 'Follow the green marker.'],
     ],
     hintNone: [
-      ['Scanned everything. Nothing on the columns right now.', '全部スキャンした。今、列には手がない。', 'Scanned everything. Nothing on the columns right now.'],
-      ['Columns are stuck. Draw from the stock. ◈', '列は詰まってる。山札から引け。', 'Columns are stuck. Draw from the stock.'],
-      ['Nothing visible. Cycle the deck if you can.', '見える手はない。回せるなら山札を回せ。', 'Nothing visible. Cycle the deck if you can.'],
-      ['All seven lanes are flat. Stock or reboot. ⚡', '七列とも動きなし。山札か、再起動だな。', 'All seven lanes are flat. Stock or reboot.', ['default', 'casual', 'beach']],
-      ['Nothing on the surface. Check the stock.', '表面には何もない。山札を見ろ。', 'Nothing on the surface. Check the stock.'],
-      ['Stalled. We need new cards or a new seed. ✦', '止まったな。新しいカードか、新しいシードが要る。', 'Stalled. We need new cards or a new seed.'],
+      ["Hint access revoked. You're flying solo.", 'ヒント権限は剥奪だ。ここからはソロでいけ。', "Hint access revoked. You're flying solo."],
+      ['No hints left. Read the board yourself. ◈', 'ヒントはもうない。自分で盤面を読め。', 'No hints left. Read the board yourself.'],
+      ["My scanner's locked out. Your call now.", 'スキャナーはロックされた。ここからはアンタの判断だ。', "My scanner's locked out. Your call now."],
+      ['Zero hints. Trust your own read. ⚡', 'ヒントゼロ。自分の読みを信じろ。', 'Zero hints. Trust your own read.', ['default', 'casual', 'beach']],
+      ["No more pings from me. You've got this.", 'アタシからのピングはもうない。アンタならいける。', "No more pings from me. You've got this."],
+      ["Hints are offline. Show me what you've got. ✦", 'ヒントはオフライン。腕を見せな。', "Hints are offline. Show me what you've got."],
     ],
     noMoves: [
       ["Deadlock confirmed. This seed's bricked.", 'デッドロック確定。このシードは詰んでる。', "Deadlock confirmed. This seed's bricked."],
