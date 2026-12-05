@@ -76,4 +76,5 @@ const OVERLAYS = {
   winModal: DOM.winModal,
   loseModal: DOM.loseModal,
   confirmModal: DOM.confirmModal,
+  questsModal: $('#questsModal'),
 };

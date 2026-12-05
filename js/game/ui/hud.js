@@ -75,8 +75,8 @@ function updateHUD() {
     if (DOM.passesIc) DOM.passesIc.textContent = ic;
     DOM.passes.textContent = val;
   }
-  DOM.chipDeal.textContent = `#${G.seed}`;
-  DOM.chipDeal.title = 'Deal number';
+  DOM.chipDeal.textContent = G.daily ? `📅 #${G.seed}` : `#${G.seed}`;
+  DOM.chipDeal.title = G.daily ? `Daily Shuffle (${G.daily.day}) · deal number` : 'Deal number';
   DOM.time.textContent = fmtTime(G.elapsed) === '—' ? '0:00' : fmtTime(G.elapsed);
   DOM.btnUndo.disabled = !d.undo || !G.history.length || G.won;
   DOM.btnHint.disabled = d.hints === 0 || G.won || !!G.lost;

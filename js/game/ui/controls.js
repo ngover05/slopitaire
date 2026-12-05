@@ -31,6 +31,10 @@ function bindControls() {
   DOM.btnHint.onclick = hint;
   const btnAcct = $('#btnAccount');
   if (btnAcct) btnAcct.onclick = () => { Sound.ensure(); openSettings(); };
+  const btnQuests = $('#btnQuests');
+  if (btnQuests) btnQuests.onclick = () => { Sound.ensure(); Sound.sfx.click?.(); openQuestsModal(); };
+  const btnStartQuests = $('#btnStartQuests');
+  if (btnStartQuests) btnStartQuests.onclick = () => { Sound.ensure(); Sound.sfx.click?.(); openQuestsModal(); };
   const btnGacha = $('#btnGacha');
   if (btnGacha) btnGacha.onclick = () => { Sound.ensure(); Sound.sfx.click?.(); window.openGachaModal?.('banner'); };
   const btnSkins = $('#btnSkins');
@@ -67,10 +71,11 @@ function bindControls() {
   const btnWinGacha = $('#btnWinGacha');
   if (btnWinGacha) btnWinGacha.onclick = () => { Sound.ensure(); Sound.sfx.click?.(); hideOverlay('winModal', true); window.openGachaModal?.('banner'); };
   document.querySelectorAll('[data-close]').forEach((b) => { b.onclick = () => { hideOverlay(b.dataset.close); }; });
-  ['settingsModal', 'skinsModal', 'gachaModal', 'winModal', 'loseModal', 'confirmModal'].forEach((id) => {
+  ['settingsModal', 'skinsModal', 'gachaModal', 'questsModal', 'winModal', 'loseModal', 'confirmModal'].forEach((id) => {
     $('#' + id)?.addEventListener('pointerdown', (e) => { if (e.target.id === id) hideOverlay(id); });
   });
   window.syncGachaBadges?.();
+  syncQuestBadges();
   const btnSprite = $('#btnSpriteMode');
   if (btnSprite) {
     btnSprite.onclick = (e) => {

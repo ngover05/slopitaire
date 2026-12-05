@@ -65,6 +65,7 @@ function saveGame() {
     // the undo history is always the tail of the line (pushHistory / undo move both together)
     histLen: G.history.length,
     lineZ: packLine(G.line), undos: G.undos || 0,
+    daily: G.daily || null,
   });
 }
 function loadGame(sv) {
@@ -93,6 +94,7 @@ function loadGame(sv) {
     G.line = Array.isArray(sv.line) ? sv.line : G.history.slice();
   }
   G.undos = sv.undos || 0;
+  G.daily = sv.daily && typeof sv.daily.day === 'string' && DIFF[sv.daily.diff] ? { day: sv.daily.day, diff: sv.daily.diff } : null;
   G.hintsLeft = sv.hintsLeft === -1 ? Infinity : sv.hintsLeft;
   G.maxChain = sv.maxChain || 0;
   G.medals = new Set(Array.isArray(sv.medals) ? sv.medals : []);

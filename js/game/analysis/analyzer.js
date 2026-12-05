@@ -8,7 +8,7 @@ const Analyzer = (() => {
   function workerSrc() {
     return `const Solver = (${solverFactory.toString()})();
         const VSolver = (${variantSolverFactory.toString()})();
-        const GENTLE_NODES = ${GENTLE_NODES}, GENTLE_BURY = ${GENTLE_BURY}, OBVIOUS_NODES = ${OBVIOUS_NODES};
+        const GENTLE_NODES = ${GENTLE_NODES}, GENTLE_BURY = ${GENTLE_BURY}, OBVIOUS_NODES = ${OBVIOUS_NODES}, KLONDIKE_PATIENCE = ${KLONDIKE_PATIENCE};
         const DEAL_NODES = ${JSON.stringify(DEAL_NODES)};
         function rng(seed) {
           let a = seed >>> 0;
@@ -20,6 +20,7 @@ const Analyzer = (() => {
           };
         }
         const randSeed = () => (1 + Math.random() * 999998) | 0;
+        function seedSeq(base) { const r = rng(base); return () => (1 + r() * 999998) | 0; }
         function shuffledDeck(seed, n = 52) {
           const r = rng(seed), d = [...Array(n).keys()];
           for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
@@ -36,17 +37,18 @@ const Analyzer = (() => {
         }
         function findDeal(j) {
           const t0 = performance.now(), draw = j.draw, maxPasses = j.maxPasses, kind = j.kind || '';
-          const patience = kind ? 6000 : 0;
-          let last = null, fallback = null;
+          const fixed = !!j.seedBase, patience = kind ? (fixed ? KLONDIKE_PATIENCE : 6000) : 0;
+          const nextSeed = fixed ? seedSeq(j.seedBase) : randSeed, waited = () => (fixed ? tries : performance.now() - t0);
+          let last = null, fallback = null, tries = 0;
           while (performance.now() - t0 < 60000) {
-            const seed = randSeed(), deck = shuffledDeck(seed);
-            last = { seed, deck };
+            const seed = nextSeed(), deck = shuffledDeck(seed);
+            last = { seed, deck }; tries++;
             if (kind === 'gentle') {
               const r = Solver.rate(deck, draw, GENTLE_NODES, maxPasses);
               if (r.won === true) {
                 if (openingBurial(deck) <= GENTLE_BURY) return { id: j.id, seed, deck, rated: { won: true, nodes: r.nodes, ok: true } };
                 fallback = fallback || { seed, deck, rated: { won: true, nodes: r.nodes, ok: true } };
-              } else if (!fallback && performance.now() - t0 > patience) {
+              } else if (!fallback && waited() > patience) {
                 const r2 = Solver.rate(deck, draw, 25000, maxPasses);
                 if (r2.won === true) fallback = { seed, deck, rated: { won: true, nodes: r2.nodes, ok: true } };
               }
@@ -57,7 +59,7 @@ const Analyzer = (() => {
                 fallback = fallback || { seed, deck, rated: { won: true, nodes: r.nodes, ok: true } };
               }
             }
-            if (fallback && performance.now() - t0 > patience) return { id: j.id, ...fallback };
+            if (fallback && waited() > patience) return { id: j.id, ...fallback };
           }
           return fallback ? { id: j.id, ...fallback } : { id: j.id, seed: last.seed, deck: last.deck, rated: { won: false, nodes: 0, ok: false } };
         }
@@ -71,7 +73,7 @@ const Analyzer = (() => {
           } else if (j.type === 'vplan') {
             postMessage({ id: j.id, plan: VSolver.plan(j.variant, j.st, j.opt) });
           } else if (j.type === 'vfindDeal') {
-            postMessage(findVariantDeal(j, randSeed, shuffledDeck));
+            postMessage(findVariantDeal(j, j.seedBase ? seedSeq(j.seedBase) : randSeed, shuffledDeck));
           } else if (j.variant) {
             const o = Object.assign({}, j.opt, { limit: j.limit, ms: j.ms });
             const r = (j.mode === 'stuck' ? VSolver.progress : VSolver.analyze)(j.variant, j.state, o);
@@ -145,10 +147,10 @@ const Analyzer = (() => {
       });
     });
   }
-  function findDeal(draw, maxPasses, kind) {
+  function findDeal(draw, maxPasses, kind, seedBase = 0) {
     const id = ++seqId;
     return new Promise((resolve) => {
-      run({ id, type: 'findDeal', draw, maxPasses, kind }, (res) => {
+      run({ id, type: 'findDeal', draw, maxPasses, kind, seedBase }, (res) => {
         resolve(res && res.id === id ? res : null);
       });
     });
@@ -159,10 +161,10 @@ const Analyzer = (() => {
       run({ id, type: 'vplan', variant, st, opt }, (res) => resolve(res && res.id === id ? res.plan : null));
     });
   }
-  function vfindDeal(variant, kind, opt) {
+  function vfindDeal(variant, kind, opt, seedBase = 0) {
     const id = ++seqId;
     return new Promise((resolve) => {
-      run({ id, type: 'vfindDeal', variant, kind, opt }, (res) => resolve(res && res.id === id ? res : null));
+      run({ id, type: 'vfindDeal', variant, kind, opt, seedBase }, (res) => resolve(res && res.id === id ? res : null));
     });
   }
   const isBusy = () => running;

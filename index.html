@@ -46,6 +46,7 @@
   <link rel="stylesheet" href="css/screens/results.css">
   <link rel="stylesheet" href="css/screens/review.css">
   <link rel="stylesheet" href="css/screens/skins.css">
+  <link rel="stylesheet" href="css/screens/quests.css">
   <link rel="stylesheet" href="css/screens/gacha.css">
   <link rel="stylesheet" href="css/screens/gacha-cinematic.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -86,6 +87,7 @@
       <button id="btnSound" class="btn" title="Mute / unmute (M)"><span class="ic" id="soundIc">♪</span></button>
       <div id="spotifyBar" class="spotify-bar"></div>
       <button id="btnAccount" class="btn btn-account" title="Google Account &amp; Cloud Sync"><span class="ic acct-ic" id="accountIc"></span><span class="lbl" id="accountLbl">Sign in</span></button>
+      <button id="btnQuests" class="btn btn-quests" title="Daily quests (Q)"><span class="ic">📅</span><span class="lbl">Quests</span><span class="badge hidden" id="questsBadge"></span></button>
       <button id="btnGacha" class="btn btn-gacha" title="Prism Gacha (G)"><span class="ic">🎰</span><span class="lbl">Gacha</span><span class="badge gacha-badge hidden" id="gachaBadge"></span></button>
       <button id="btnSkins" class="btn" title="Companion skins (O)"><span class="ic">🎀</span><span class="lbl">Skins</span></button>
       <button id="btnSettings" class="btn" title="Settings"><span class="ic">⚙</span><span class="lbl">Settings</span></button>
@@ -135,6 +137,7 @@
         <div class="start-cast-head">
           <span class="start-cast-label">Choose your partner ♡</span>
           <div class="start-cast-chips">
+            <button type="button" class="skins-open-chip quests-open-chip" id="btnStartQuests">📅 Daily Quests <span class="gacha-chip-count hidden" id="startQuestsCount"></span></button>
             <button type="button" class="skins-open-chip gacha-open-chip" id="btnStartGacha">🎰 Prism Gacha <span class="gacha-chip-count hidden" id="startGachaCount"></span></button>
             <button type="button" class="skins-open-chip" id="btnStartSkins">🎀 Outfits &amp; Skins</button>
           </div>
@@ -151,7 +154,17 @@
         <button class="btn big hidden" id="btnContinue">Continue ▶</button>
       </div>
       <button class="linkish" id="btnStartSettings">⚙ Settings &amp; stats</button>
-      <div class="kbd-help">Keys: N new · H hint · Ctrl+Z undo · Space draw · G gacha · O skins · M mute</div>
+      <div class="kbd-help">Keys: N new · H hint · Ctrl+Z undo · Space draw · Q quests · G gacha · O skins · M mute</div>
+    </div>
+  </div>
+
+  <!-- Daily Quests -->
+  <div id="questsModal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="questsTitle">
+    <div class="panel quests-panel">
+      <button class="close-x" data-close="questsModal" aria-label="Close">✕</button>
+      <h2 id="questsTitle">Daily Quests 📅</h2>
+      <div class="quests-sub" id="questsSub"></div>
+      <div id="questsBody"></div>
     </div>
   </div>
 
@@ -386,6 +399,7 @@
           </div>
           <div class="win-stats result-stats" id="winStats"></div>
           <div class="win-gacha-bar hidden" id="winGachaBar"></div>
+          <div class="win-quests hidden" id="winQuests"></div>
           <div class="start-actions result-actions">
             <button class="btn primary big" id="btnWinNew">✿ Play again</button>
             <button type="button" class="btn gacha-cta big hidden" id="btnWinGacha">🎰 Pull Skins</button>
@@ -490,6 +504,7 @@
   <!-- game: definitions, settings & state -->
   <script defer src="js/game/config.js"></script>
   <script defer src="js/game/gacha.js"></script>
+  <script defer src="js/game/quests.js"></script>
   <script defer src="js/game/settings.js"></script>
   <script defer src="js/game/dom.js"></script>
   <script defer src="js/game/table.js"></script>
@@ -544,6 +559,7 @@
   <script defer src="js/game/ui/gacha-cinematic.js"></script>
   <script defer src="js/game/ui/gacha-modal.js"></script>
   <script defer src="js/game/ui/skins-modal.js"></script>
+  <script defer src="js/game/ui/quests-modal.js"></script>
   <script defer src="js/game/ui/settings-panel.js"></script>
   <script defer src="js/game/ui/start-screen.js"></script>
   <script defer src="js/game/ui/controls.js"></script>

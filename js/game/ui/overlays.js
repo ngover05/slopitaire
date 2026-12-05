@@ -33,8 +33,8 @@ function hideOverlay(id, silent) {
   scheduleAutoStep(AUTO_STEP_MS);
   if (wasOpen) StageBG.ensureLoop();     // resume the backdrop once nothing covers it
 }
-function hideAllOverlays() { ['startScreen', 'settingsModal', 'skinsModal', 'gachaModal', 'winModal', 'loseModal', 'confirmModal'].forEach((id) => hideOverlay(id, true)); }
-function overlayOpen() { return ['startScreen', 'settingsModal', 'skinsModal', 'gachaModal', 'winModal', 'loseModal', 'confirmModal'].some((id) => !(OVERLAYS[id] || $('#' + id))?.classList.contains('hidden')); }
+function hideAllOverlays() { ['startScreen', 'settingsModal', 'skinsModal', 'gachaModal', 'questsModal', 'winModal', 'loseModal', 'confirmModal'].forEach((id) => hideOverlay(id, true)); }
+function overlayOpen() { return ['startScreen', 'settingsModal', 'skinsModal', 'gachaModal', 'questsModal', 'winModal', 'loseModal', 'confirmModal'].some((id) => !(OVERLAYS[id] || $('#' + id))?.classList.contains('hidden')); }
 
 function ask(text, buttons) {
   return new Promise((res) => {

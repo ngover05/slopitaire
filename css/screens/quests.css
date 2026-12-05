@@ -1,0 +1,98 @@
+/* Slopitaire — the Daily Quests modal, its top-bar / start-screen entry points and the win-modal quest strip. */
+
+.quests-panel { max-width: 600px; }
+.quests-sub {
+  display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin: 0 44px 4px 0;
+  font: 700 12px/1.3 'Chakra Petch', 'Nunito', sans-serif; letter-spacing: .4px;
+  color: color-mix(in srgb, var(--panel-ink) 75%, transparent);
+}
+.quests-sub b { color: var(--accent); }
+.quests-note {
+  margin: 4px 0 10px;
+  font: 600 11.5px/1.4 'Nunito', sans-serif;
+  color: color-mix(in srgb, var(--panel-ink) 70%, transparent);
+}
+
+/* Daily Shuffle: one card per difficulty */
+.qs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.qs-card {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 11px 8px 10px; border-radius: 14px; text-align: center;
+  border: 1.5px solid color-mix(in srgb, var(--beam-a) 45%, var(--hud-border));
+  background: linear-gradient(160deg, color-mix(in srgb, var(--beam-a) 12%, transparent), transparent 70%), var(--chip);
+}
+.qs-card[data-diff="medium"] { border-color: color-mix(in srgb, #ffb638 50%, var(--hud-border)); }
+.qs-card[data-diff="hard"] { border-color: color-mix(in srgb, #ff5c6c 50%, var(--hud-border)); }
+.qs-top { display: flex; align-items: center; gap: 6px; }
+.qs-ic { font-size: 18px; }
+.qs-diff { font: 900 13px/1 'Orbitron', 'Chakra Petch', sans-serif; letter-spacing: .8px; text-transform: uppercase; }
+.qs-mode { font: 700 11px/1.2 'Chakra Petch', sans-serif; opacity: .75; }
+.qs-reward { font: 800 12px/1.2 'Chakra Petch', sans-serif; color: #ffb638; }
+.qs-card .qs-play { width: 100%; margin-top: 2px; padding: 6px 8px; font-size: 13px; }
+.qs-card.is-done { opacity: .78; }
+.qs-card.is-done .qs-reward { color: var(--good, var(--accent)); }
+
+/* regular quests */
+.quest-list { display: flex; flex-direction: column; gap: 8px; }
+.quest-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 11px; border-radius: 12px;
+  border: 1.5px solid var(--hud-border); background: var(--chip);
+}
+.qr-ic {
+  flex: none; width: 34px; height: 34px; border-radius: 10px;
+  display: grid; place-items: center; font-size: 17px;
+  background: color-mix(in srgb, var(--beam-a) 16%, transparent);
+}
+.qr-main { flex: 1; min-width: 0; }
+.qr-title { font: 800 13px/1.2 'Chakra Petch', 'Nunito', sans-serif; letter-spacing: .3px; }
+.qr-desc { font: 600 12px/1.35 'Nunito', sans-serif; opacity: .82; }
+.qr-bar {
+  position: relative; height: 12px; margin-top: 5px; border-radius: 999px; overflow: hidden;
+  background: color-mix(in srgb, var(--panel-ink) 12%, transparent);
+}
+.qr-fill { height: 100%; background: linear-gradient(90deg, var(--beam-a), var(--accent)); border-radius: inherit; }
+.qr-bar span {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font: 800 9px/1 'Orbitron', sans-serif; letter-spacing: .5px;
+}
+.qr-reward { flex: none; font: 800 12px/1 'Chakra Petch', sans-serif; color: #ffb638; white-space: nowrap; }
+.quest-row .qr-go { flex: none; padding: 6px 10px; font-size: 12.5px; }
+.quest-row.is-done { opacity: .72; }
+.quest-row.is-done .qr-ic { background: color-mix(in srgb, var(--accent) 30%, transparent); color: var(--accent); font-weight: 900; }
+.quest-row.is-done .qr-title { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+
+.quest-sweep {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  margin-top: 10px; padding: 9px 12px; border-radius: 12px;
+  border: 1.5px dashed color-mix(in srgb, #ffb638 60%, var(--hud-border));
+  font: 700 12.5px/1.2 'Chakra Petch', sans-serif;
+}
+.quest-sweep b { color: #ffb638; }
+.quest-sweep.is-done { border-style: solid; opacity: .75; }
+
+/* entry points */
+.quests-open-chip { border-color: color-mix(in srgb, #ffb638 55%, var(--hud-border)); }
+
+/* win modal: quests this win cleared */
+.win-quests {
+  padding: 8px 12px 9px; border-radius: 12px;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 55%, var(--hud-border));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, transparent), transparent), var(--chip);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.wq-head {
+  display: flex; justify-content: space-between; gap: 8px;
+  font: 900 11px/1.2 'Orbitron', 'Chakra Petch', sans-serif; letter-spacing: .8px; color: var(--accent);
+}
+.wq-left { font-family: 'Chakra Petch', sans-serif; font-weight: 700; letter-spacing: .3px; opacity: .8; color: var(--panel-ink); }
+.wq-row { display: flex; justify-content: space-between; gap: 8px; font: 700 12.5px/1.3 'Chakra Petch', 'Nunito', sans-serif; }
+.wq-reward { color: #ffb638; white-space: nowrap; }
+
+@media (max-width: 520px) {
+  .qs-grid { grid-template-columns: 1fr; }
+  .qs-card { flex-direction: row; flex-wrap: wrap; justify-content: space-between; text-align: left; }
+  .qs-card .qs-play { width: auto; }
+  .quest-row { flex-wrap: wrap; }
+}

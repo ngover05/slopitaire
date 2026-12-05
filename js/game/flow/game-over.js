@@ -50,6 +50,7 @@ function win() {
   const bonus = Math.max(0, Math.round(1500 - G.elapsed * 3));
   const finalScore = Math.round((G.score + bonus) * d.mult);
   const gachaReward = (typeof Gacha !== 'undefined' && Gacha.awardWin) ? Gacha.awardWin(finalScore, G.difficulty) : null;
+  const questsDone = Quests.onWin({ variant: G.variant, difficulty: G.difficulty, elapsed: G.elapsed, finalScore, daily: G.daily });
   const st = getStats(), s = st[SK()];
   const prevBest = s.bestScore || 0;
   const recTime = !s.bestTime || G.elapsed < s.bestTime;
@@ -67,12 +68,15 @@ function win() {
   if (gachaReward && gachaReward.pullsEarned > 0) {
     PopupFX?.pill('🎰', '+' + gachaReward.pullsEarned + (gachaReward.pullsEarned === 1 ? ' PRISM PULL!' : ' PRISM PULLS!'), finalScore.toLocaleString() + ' PTS → GACHA READY', 'gold', { medal: true });
   }
+  questsDone.forEach((q, i) => setTimeout(() => {
+    PopupFX?.pill('📅', q.id === 'sweep' ? 'DAILY SWEEP!' : 'QUEST CLEAR!', `${q.title.toUpperCase()} · +${q.reward} 🎫`, 'gold', { medal: true });
+  }, 400 + i * 350));
   StageBG?.pulse('#ffe169', 1.4);
   const tops = G.variant === 'tripeaks' ? [G.waste[G.waste.length - 1]] : G.found.map((p) => p[p.length - 1]);
   tops.forEach((c, i) => setTimeout(() => c?.el.classList.add('celebrate'), i * 120));
   winModalT = setTimeout(() => {
     if (!G || !G.won) return;
     if (recTime || recScore) Sound.sfx.newRecord?.();
-    showWinModal({ bonus, finalScore, recTime, recScore, gachaReward });
+    showWinModal({ bonus, finalScore, recTime, recScore, gachaReward, questsDone });
   }, settings.anim === 'off' ? 120 : 1700);
 }

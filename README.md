@@ -229,6 +229,16 @@ Deal difficulty is measured with the solver: how much searching it needs before 
 
 > **Autopilot Mode (`◈ Auto`):** Uses the built-in DFS solver's exact move planner to play through a guaranteed-winnable deal step by step at a steady, watchable rhythm—naturally driving `COMBO` streaks, 4-layer Hyper Pop-Ups, digital SFX, and companion voice reactions. Click the `◈ Auto ▶` / `◈ Auto ⏸` HUD chip at any time to pause or resume, or jump in manually and let the planner adapt on the next tick.
 
+## 📅 Daily Quests
+
+Open **📅 Quests** in the top bar, the **Daily Quests** chip on the title screen, or press `Q`. Six goals reset at local midnight, and each one pays **Prism Pulls** the moment it is cleared (Auto / autopilot wins never count):
+
+- **Daily Shuffle:** one game type per day, rotating through Klondike → Spider → FreeCell → Pyramid → TriPeaks, with **its own deal on each of Easy, Medium and Hard** (`+1` / `+2` / `+3` 🎫). Everything is derived from the date, so every player gets the same three shuffles. Easy and Hard deals are still solver-verified: the search walks a date-seeded stream of deals and decides only by solver node counts and number of deals tried, never the clock, so every machine settles on the same deal. Klondike dailies are Draw 1; Spider dailies are 1 suit (Easy) or 2 suits (Medium / Hard).
+- **Three rotating quests:** a win quest (win a named game, or win 3 games of any kind), a score quest (win a named game with N+ points) and a time quest (win a named game in under M:SS).
+- **Daily sweep:** clear all six for a `+2` 🎫 bonus.
+
+Progress is kept in `localStorage` (`slopitaire.quests`) on each device.
+
 ## 🧠 Unwinnable-Game Detection
 
 After each move (once you've made your first), the current board state is sent to an exhaustive DFS solver running in a background **Web Worker**, so 60 FPS rendering never stutters. The solver explores legal moves—including partial-stack transfers and retreating cards off foundations—within a ~4 s / 250k-state budget. Only when every reachable line is proven unwinnable does the board lock, offering **Undo** (where difficulty allows), **Retry Deal**, or **New Game**. Settings → **End game when** picks the rule: `Unwinnable` (default, the solver proves no winning line is left), `No moves left` (keep playing until no move can send a card home or turn one face-up; shuffling cards around doesn't count), or `Never`.
@@ -261,7 +271,7 @@ Every line is **prerecorded with [Kokoro](https://huggingface.co/hexgrad/Kokoro-
 ## 🎹 Controls
 
 - **Mouse / Touch:** Drag cards/stacks, tap a card to send it to its best valid destination, or tap the stock pile to draw. Click your companion to cycle expressions, or switch framing via **Settings → Sprite style**.
-- **Keyboard:** `N` new game · `H` hint · `Ctrl+Z` / `U` undo · `Space` / `D` draw · `O` skins · `P` Spotify deck · `M` mute · `Esc` close dialogs / drawer.
+- **Keyboard:** `N` new game · `H` hint · `Ctrl+Z` / `U` undo · `Space` / `D` draw · `Q` daily quests · `O` skins · `P` Spotify deck · `M` mute · `Esc` close dialogs / drawer.
 
 ## 📁 Project Structure
 

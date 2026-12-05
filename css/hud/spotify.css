@@ -179,7 +179,7 @@
 }
 
 /* When opened from Settings while Start Screen is visible behind Settings */
-body:has(#startScreen:not(.hidden)):not(:has(#settingsModal:not(.hidden), #skinsModal:not(.hidden), #winModal:not(.hidden), #loseModal:not(.hidden), #confirmModal:not(.hidden))) .spotify-drawer:not(.is-closed) {
+body:has(#startScreen:not(.hidden)):not(:has(#settingsModal:not(.hidden), #skinsModal:not(.hidden), #questsModal:not(.hidden), #winModal:not(.hidden), #loseModal:not(.hidden), #confirmModal:not(.hidden))) .spotify-drawer:not(.is-closed) {
   z-index: 10005;
 }
 

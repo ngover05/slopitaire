@@ -11,6 +11,8 @@ function rng(seed) {
   };
 }
 const randSeed = () => (1 + Math.random() * 999998) | 0;
+// a repeatable stream of deal numbers: the same base always tries the same deals in the same order (daily shuffles)
+function seedSeq(base) { const r = rng(base); return () => (1 + r() * 999998) | 0; }
 function shuffledDeck(seed, n = 52) {
   const r = rng(seed), d = [...Array(n).keys()];
   for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }

@@ -29,25 +29,31 @@ async function newGame(opts = {}) {
   Sound.ensure();
   if (G && G.started && !G.won) { const st = getStats(); st[SK()].streak = 0; Store.set('stats', st); }
   const restart = opts.restart && G;
-  const difficulty = restart ? G.difficulty : settings.difficulty;
-  const draw = restart ? G.draw : settings.draw;
-  const variant = restart ? G.variant : settings.variant;
-  const suits = restart ? G.suits : settings.spiderSuits;
+  // a Daily Shuffle brings its own variant, difficulty and (repeatable) deal; restarting one keeps it a daily
+  const daily = restart ? G.daily : (opts.daily ? Quests.dailySetup(opts.daily) : null);
+  const difficulty = restart ? G.difficulty : daily ? daily.diff : settings.difficulty;
+  const draw = restart ? G.draw : daily ? daily.draw : settings.draw;
+  const variant = restart ? G.variant : daily ? daily.variant : settings.variant;
+  const suits = restart ? G.suits : daily ? daily.suits : settings.spiderSuits;
   let deck, seed, verified = false;
   if (restart) { deck = G.deck; seed = G.seed; verified = G.verified; }
+  else if (daily && daily.seed) { seed = daily.seed; deck = shuffledDeck(seed, VARIANTS[variant].deck); verified = daily.verified; }
   else if (variant === 'klondike' ? DIFF[difficulty].solvable : variantSolvable(variant, difficulty, suits)) {
     busy = true;
     const note = DOM.shuffleNote; const noteT = setTimeout(() => note.classList.remove('hidden'), 250);
     Sound.sfx.shuffle();
+    const seedBase = daily ? daily.seedBase : 0;
     const r = variant === 'klondike'
-      ? await findWinnable(draw, tok, DIFF[difficulty].passes[draw], DIFF[difficulty].deals)
-      : await findVariantWinnable(variant, difficulty, suits, tok);
+      ? await findWinnable(draw, tok, DIFF[difficulty].passes[draw], DIFF[difficulty].deals, seedBase)
+      : await findVariantWinnable(variant, difficulty, suits, tok, seedBase);
     clearTimeout(noteT); note.classList.add('hidden');
     if (tok !== dealToken) return;
     ({ deck, seed } = r); verified = r.ok;
+    if (daily) Quests.rememberShuffle(daily.day, daily.diff, seed, verified);
   } else { seed = randSeed(); deck = shuffledDeck(seed, VARIANTS[variant].deck); }
 
   G = newState(difficulty, draw, deck, seed, verified, variant, suits);
+  G.daily = daily ? { day: daily.day, diff: daily.diff } : null;
   pyrSel = null;
   gameStepSeq++; resetAutoPlan();
   syncComboHud(false);
@@ -58,7 +64,8 @@ async function newGame(opts = {}) {
   board.classList.remove('empty');
   updateHUD();
   animateDeal(tok);
-  PopupFX?.pill('✿', `DEAL #${G.seed} LIVE`, `${DIFF[G.difficulty].label.toUpperCase()} · ${modeText().toUpperCase()}${G.verified ? ' · VERIFIED' : ''}`, 'emerald');
+  if (G.daily) PopupFX?.pill('📅', 'DAILY SHUFFLE LIVE', `${VARIANTS[variant].label.toUpperCase()} · ${DIFF[G.difficulty].label.toUpperCase()} · DEAL #${G.seed}`, 'gold');
+  else PopupFX?.pill('✿', `DEAL #${G.seed} LIVE`, `${DIFF[G.difficulty].label.toUpperCase()} · ${modeText().toUpperCase()}${G.verified ? ' · VERIFIED' : ''}`, 'emerald');
   Companion.react(restart ? 'restart' : START_EV[variant] || (DIFF[difficulty].solvable && verified ? 'startEasy' : 'start'));
   saveGame();
 }
@@ -145,4 +152,17 @@ async function requestNewGame() {
     return;
   }
   newGame();
+}
+
+// start today's Daily Shuffle on one difficulty (from the quests modal)
+async function playDaily(diff) {
+  if (busy && !(G && G.won)) return;
+  if (G && G.started && !G.won && !G.lost) {
+    const ok = await ask('Leave your current game for the Daily Shuffle? (；ω；)', [
+      { label: 'Play the daily 📅', value: true, primary: true },
+      { label: 'Keep playing', value: null },
+    ]);
+    if (!ok) return;
+  }
+  newGame({ daily: diff });
 }

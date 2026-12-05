@@ -459,6 +459,17 @@ const Gacha = (() => {
     return false;
   }
 
+  // quest rewards: straight Prism Pulls, outside the points-per-pull meter
+  function grantPulls(count) {
+    const n = toNonNegInt(count);
+    if (!n) return state.pulls;
+    state.pulls += n;
+    if (typeof Store !== 'undefined' && Store.recordGuestGachaDelta) Store.recordGuestGachaDelta({ pullsEarned: n });
+    saveState({ immediate: true });
+    notify();
+    return state.pulls;
+  }
+
   function onChange(fn) {
     if (typeof fn !== 'function') return () => {};
     listeners.add(fn);
@@ -486,6 +497,7 @@ const Gacha = (() => {
     getItem,
     getCollectionStats,
     awardWin,
+    grantPulls,
     pull,
     craft,
     equipItem,

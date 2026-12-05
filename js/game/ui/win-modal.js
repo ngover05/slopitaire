@@ -52,7 +52,7 @@ function showWinModal(opts = {}) {
   const wg = DOM.winGrade;
   if (wg) { wg.textContent = grade; wg.dataset.grade = grade; }
 
-  DOM.winSub.innerHTML = `<b>${d.icon} ${d.label}</b> · ${modeText()}${d.mult !== 1 ? ` · ×${d.mult}` : ''} · Deal #${G.seed}`;
+  DOM.winSub.innerHTML = `${G.daily ? '<b>📅 Daily Shuffle</b> · ' : ''}<b>${d.icon} ${d.label}</b> · ${modeText()}${d.mult !== 1 ? ` · ×${d.mult}` : ''} · Deal #${G.seed}`;
 
   const wr = DOM.winRecords;
   if (wr) {
@@ -77,6 +77,7 @@ function showWinModal(opts = {}) {
   const shareBtn = $('#btnWinShare');
   if (shareBtn) { shareBtn.textContent = '📋 Share result'; shareBtn.onclick = () => shareGame(shareBtn); }
   renderWinGacha(opts);
+  renderWinQuests(opts.questsDone || []);
   $('#btnWinReview')?.classList.toggle('hidden', !canReview());
   showOverlay('winModal');
   rollWinScore(finalScore);
@@ -98,7 +99,8 @@ function renderWinGacha(opts = {}) {
   const autoExcluded = reward ? !!reward.autoExcluded : (G && G.difficulty === 'auto');
   const boostedMin = !!(reward && reward.boostedMin);
   const nextCarry = reward ? Math.max(0, Number(reward.nextCarry) || 0) : Math.max(0, Number(state?.pointCarry) || 0);
-  const totalPullsAvailable = reward ? Math.max(0, Number(reward.totalPullsAvailable) || 0) : Math.max(0, Number(state?.pulls) || 0);
+  // the live count: quest rewards land after the win's own pulls
+  const totalPullsAvailable = Math.max(0, Number(state?.pulls) || 0, reward ? Number(reward.totalPullsAvailable) || 0 : 0);
   const ratio = Math.max(0, Math.min(1, nextCarry / Math.max(1, pointsPerPull)));
 
   if (bar) {
@@ -132,4 +134,17 @@ function renderWinGacha(opts = {}) {
       btn.classList.add('hidden');
     }
   }
+}
+
+// the daily quests this win cleared, with their pull rewards
+function renderWinQuests(done) {
+  const box = $('#winQuests');
+  if (!box) return;
+  box.classList.toggle('hidden', !done.length);
+  if (!done.length) { box.innerHTML = ''; return; }
+  const left = Quests.remaining();
+  box.innerHTML =
+    `<div class="wq-head"><span>📅 QUEST${done.length > 1 ? 'S' : ''} CLEARED</span>` +
+      `<span class="wq-left">${left ? `${left} left today` : 'All done today ✓'}</span></div>` +
+    done.map((q) => `<div class="wq-row"><span class="wq-title">${esc(q.title)}</span><b class="wq-reward">+${q.reward} 🎫</b></div>`).join('');
 }
