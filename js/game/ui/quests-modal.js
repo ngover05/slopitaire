@@ -20,7 +20,7 @@ function renderQuestsModal() {
     return `<div class="qs-card${s.done ? ' is-done' : ''}" data-diff="${s.diff}">` +
       `<div class="qs-top"><span class="qs-ic">${d.icon}</span><span class="qs-diff">${d.label}</span></div>` +
       `<div class="qs-mode">${esc(modeOf(s))}${DIFF[s.diff].solvable ? ' · verified' : ''}</div>` +
-      `<div class="qs-reward">${s.done ? '✓ Cleared' : `+${s.reward} 🎫`}</div>` +
+      `<div class="qs-reward">${s.done ? '✓ Cleared' : `+${s.reward} 💎`}</div>` +
       `<button type="button" class="btn${s.done ? '' : ' primary'} qs-play" data-daily="${s.diff}">${s.done ? 'Replay' : 'Play ▶'}</button>` +
     `</div>`;
   }).join('');
@@ -33,7 +33,7 @@ function renderQuestsModal() {
         `<div class="qr-desc">${esc(q.desc)}</div>` +
         (q.need > 1 ? `<div class="qr-bar"><div class="qr-fill" style="width:${pct}%"></div><span>${q.progress} / ${q.need}</span></div>` : '') +
       `</div>` +
-      `<span class="qr-reward">+${q.reward} 🎫</span>` +
+      `<span class="qr-reward">+${q.reward} 💎</span>` +
       (q.done ? '' : `<button type="button" class="btn qr-go" data-variant="${q.variant || ''}">Go ▶</button>`) +
     `</div>`;
   }).join('');
@@ -45,9 +45,9 @@ function renderQuestsModal() {
     `<div class="quest-list">${rows}</div>` +
     `<div class="quest-sweep${t.sweep ? ' is-done' : ''}">` +
       `<span>${t.sweep ? '✓ Daily sweep claimed' : `Clear all ${t.total} for a bonus`}</span>` +
-      `<b>+${t.sweepReward} 🎫</b>` +
+      `<b>+${t.sweepReward} 💎</b>` +
     `</div>` +
-    `<p class="quests-note">Rewards are Prism Pulls, paid the moment you clear a quest. Auto (autopilot) wins don't count.</p>`;
+    `<p class="quests-note">Rewards are Gems, paid the moment you clear a quest. Spend 100 💎 on a Prism Pull in the gacha. Auto (autopilot) wins don't count.</p>`;
   body.querySelectorAll('[data-daily]').forEach((b) => {
     b.onclick = () => { Sound.ensure(); Sound.sfx.click?.(); hideOverlay('questsModal', true); playDaily(b.dataset.daily); };
   });

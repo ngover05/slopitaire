@@ -16,6 +16,7 @@
   let subscribed = false;
   let prevWalletPulls = null;
   let prevWalletShards = null;
+  let prevWalletGems = null;
 
   const isAnimOff = () => (typeof settings !== 'undefined' && settings.anim === 'off')
     || !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -164,6 +165,8 @@
 
     const pulls = Math.max(0, Number(state?.pulls) || 0);
     const shards = Math.max(0, Number(state?.shards) || 0);
+    const gems = Math.max(0, Number(state?.gems) || 0);
+    const gemsPerPull = (hasGacha() && Gacha.GEMS_PER_PULL) ? Gacha.GEMS_PER_PULL : 100;
     const carry = Math.max(0, Number(state?.pointCarry) || 0);
     const perPull = (hasGacha() && Gacha.POINTS_PER_PULL) ? Gacha.POINTS_PER_PULL : 1500;
     const pitySsrMax = (hasGacha() && Gacha.PITY_SSR) ? Gacha.PITY_SSR : 100;
@@ -189,6 +192,14 @@
     if (shardsChip && prevWalletShards !== null && shards > prevWalletShards) popChip(shardsChip);
     prevWalletPulls = pulls;
     prevWalletShards = shards;
+    const gemsVal = $('#gachaGemsVal');
+    const gemsChip = $('#gachaGemsChip');
+    if (gemsVal) gemsVal.textContent = gems.toLocaleString();
+    if (gemsChip) {
+      gemsChip.classList.toggle('has-value', gems >= gemsPerPull);
+      if (prevWalletGems !== null && gems !== prevWalletGems) popChip(gemsChip);
+    }
+    prevWalletGems = gems;
 
     if (collCount) collCount.textContent = `${stats?.owned || 0} / ${stats?.total || 0}`;
     if (carryLbl) carryLbl.textContent = `Next pull: ${carry.toLocaleString()} / ${perPull.toLocaleString()} pts`;
@@ -219,6 +230,14 @@
       btnMulti.classList.toggle('is-ssr-ready', pulls >= ssrLeft);
     }
     if (btnSkip) btnSkip.classList.toggle('hidden', !isRevealing || !!GachaCinematic?.isOpen?.());
+    const btnBuy = $('#btnGachaBuy');
+    if (btnBuy) {
+      btnBuy.textContent = `💎 Buy Pull (${gemsPerPull})`;
+      btnBuy.disabled = isRevealing || gems < gemsPerPull || !hasGacha();
+      btnBuy.title = gems < gemsPerPull
+        ? `Need ${gemsPerPull - gems} more Gems · clear daily quests to earn them`
+        : `Trade ${gemsPerPull} Gems for a Prism Pull`;
+    }
   }
 
   function renderFeatured() {
@@ -587,6 +606,21 @@
       btnMulti.onclick = () => {
         const count = Number(btnMulti.dataset.count) || 10;
         runPull(count);
+      };
+    }
+
+    const btnBuy = $('#btnGachaBuy');
+    if (btnBuy) {
+      btnBuy.onclick = () => {
+        if (isRevealing || !hasGacha() || !Gacha.buyPulls) return;
+        Sound.ensure?.();
+        if (Gacha.buyPulls(1)) {
+          Sound.sfx?.click?.();
+          toast('+1 Prism Pull 🎫');
+        } else {
+          Sound.sfx?.invalid?.();
+          toast('Not enough Gems! Clear daily quests to earn more 💎');
+        }
       };
     }
 

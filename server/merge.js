@@ -152,6 +152,7 @@ function sanitizeGacha(raw) {
     v: 1,
     pulls: toNonNegInt(raw.pulls),
     shards: toNonNegInt(raw.shards),
+    gems: toNonNegInt(raw.gems),
     pointCarry: Math.min(1499, toNonNegInt(raw.pointCarry)),
     // Mirror the client's pity clamps: [0, PITY_SSR - 1] and [0, PITY_SR - 1] (js/game/gacha.js).
     pitySsr: Math.min(99, toNonNegInt(raw.pitySsr)),
@@ -335,11 +336,13 @@ function mergeProgress(existingRow, payload, now = Date.now()) {
 
     let pulls;
     let shards;
+    let gems;
     let totalPulls;
     if (canApplyGachaDelta && (cloudGacha !== null || clientGacha === null)) {
       const d = payload.gachaDelta;
       const basePulls = cloudGacha ? cloudGacha.pulls : 0;
       const baseShards = cloudGacha ? cloudGacha.shards : 0;
+      const baseGems = cloudGacha ? cloudGacha.gems : 0;
       const baseTotalPulls = cloudGacha ? cloudGacha.totalPulls : 0;
       const pullsEarned = toNonNegInt(d.pullsEarned);
       const pullsSpent = toNonNegInt(d.pullsSpent);
@@ -347,10 +350,12 @@ function mergeProgress(existingRow, payload, now = Date.now()) {
       const shardsSpent = toNonNegInt(d.shardsSpent);
       pulls = Math.max(0, basePulls + pullsEarned - pullsSpent);
       shards = Math.max(0, baseShards + shardsEarned - shardsSpent);
+      gems = Math.max(0, baseGems + toNonNegInt(d.gemsEarned) - toNonNegInt(d.gemsSpent));
       totalPulls = Math.max(baseTotalPulls + pullsSpent, clientGacha?.totalPulls || 0);
     } else {
       pulls = winner.pulls;
       shards = winner.shards;
+      gems = winner.gems;
       totalPulls = Math.max(cloudGacha?.totalPulls || 0, clientGacha?.totalPulls || 0);
     }
 
@@ -358,6 +363,7 @@ function mergeProgress(existingRow, payload, now = Date.now()) {
       v: 1,
       pulls,
       shards,
+      gems,
       pointCarry: winner ? winner.pointCarry : 0,
       pitySsr: winner ? winner.pitySsr : 0,
       pitySr: winner ? winner.pitySr : 0,

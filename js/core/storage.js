@@ -39,7 +39,9 @@ const Store = {
     const pullsSpent = toNonNegInt(delta.pullsSpent);
     const shardsEarned = toNonNegInt(delta.shardsEarned);
     const shardsSpent = toNonNegInt(delta.shardsSpent);
-    if (!pullsEarned && !pullsSpent && !shardsEarned && !shardsSpent) return;
+    const gemsEarned = toNonNegInt(delta.gemsEarned);
+    const gemsSpent = toNonNegInt(delta.gemsSpent);
+    if (!pullsEarned && !pullsSpent && !shardsEarned && !shardsSpent && !gemsEarned && !gemsSpent) return;
     const meta = Store.getMeta();
     if (!meta.deltaId) meta.deltaId = newDeltaId();
     const prev = (meta.guestGachaDelta && typeof meta.guestGachaDelta === 'object') ? meta.guestGachaDelta : {};
@@ -48,6 +50,8 @@ const Store = {
       pullsSpent: toNonNegInt(prev.pullsSpent) + pullsSpent,
       shardsEarned: toNonNegInt(prev.shardsEarned) + shardsEarned,
       shardsSpent: toNonNegInt(prev.shardsSpent) + shardsSpent,
+      gemsEarned: toNonNegInt(prev.gemsEarned) + gemsEarned,
+      gemsSpent: toNonNegInt(prev.gemsSpent) + gemsSpent,
     };
     Store.setMeta(meta);
   },

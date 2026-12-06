@@ -51,9 +51,11 @@
 .gacha-chip-pulls.has-value { border-color: #ffb638; background: color-mix(in srgb, #ffb638 16%, var(--chip)); }
 .gacha-chip-pulls.has-value b { color: #ffe169; }
 .gacha-chip-shards b { color: #c4b5ff; }
+.gacha-chip-gems b { color: #7fe3ff; }
 body[data-theme-tone="light"] .gacha-chip b { color: var(--accent); }
 body[data-theme-tone="light"] .gacha-chip-pulls.has-value b { color: #9a5b00; }
 body[data-theme-tone="light"] .gacha-chip-shards b { color: #5b21b6; }
+body[data-theme-tone="light"] .gacha-chip-gems b { color: #0e6c8a; }
 
 /* Carry meter & pity telemetry */
 .gacha-telemetry {

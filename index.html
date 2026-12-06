@@ -235,6 +235,11 @@
             <span class="gc-lbl">Pulls</span>
             <b id="gachaPullsVal">0</b>
           </div>
+          <div class="gacha-chip gacha-chip-gems" id="gachaGemsChip" title="Gems from daily quests · 100 buys a pull">
+            <span class="gc-ic">💎</span>
+            <span class="gc-lbl">Gems</span>
+            <b id="gachaGemsVal">0</b>
+          </div>
           <div class="gacha-chip gacha-chip-shards" id="gachaShardsChip" title="Prism Shards from duplicates">
             <span class="gc-ic">✧</span>
             <span class="gc-lbl">Shards</span>
@@ -259,7 +264,7 @@
 
       <div class="gacha-tabs" role="tablist" aria-label="Gacha sections">
         <button type="button" class="gacha-tab on" id="btnGachaTabBanner" data-tab="banner" role="tab" aria-selected="true">✦ Warp Banner</button>
-        <button type="button" class="gacha-tab" id="btnGachaTabExchange" data-tab="exchange" role="tab" aria-selected="false">💎 Shard Exchange</button>
+        <button type="button" class="gacha-tab" id="btnGachaTabExchange" data-tab="exchange" role="tab" aria-selected="false">✧ Shard Exchange</button>
       </div>
 
       <section id="gachaBannerPanel" class="gacha-section" role="tabpanel" aria-labelledby="btnGachaTabBanner">
@@ -267,6 +272,7 @@
         <div class="gacha-pull-bar">
           <button type="button" class="btn primary gacha-pull-btn" id="btnGachaPull1">🎫 Pull ×1</button>
           <button type="button" class="btn gacha-pull-btn gacha-pull-multi" id="btnGachaPullMulti">🌟 Pull ×10</button>
+          <button type="button" class="btn gacha-pull-btn gacha-buy-btn" id="btnGachaBuy" title="Trade 100 Gems for a Prism Pull">💎 Buy Pull (100)</button>
           <button type="button" class="btn gacha-skip-btn hidden" id="btnGachaSkip">Skip ⏭</button>
         </div>
         <div class="gacha-stage" id="gachaStage" data-phase="idle">

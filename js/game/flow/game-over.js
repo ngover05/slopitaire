@@ -69,7 +69,7 @@ function win() {
     PopupFX?.pill('🎰', '+' + gachaReward.pullsEarned + (gachaReward.pullsEarned === 1 ? ' PRISM PULL!' : ' PRISM PULLS!'), finalScore.toLocaleString() + ' PTS → GACHA READY', 'gold', { medal: true });
   }
   questsDone.forEach((q, i) => setTimeout(() => {
-    PopupFX?.pill('📅', q.id === 'sweep' ? 'DAILY SWEEP!' : 'QUEST CLEAR!', `${q.title.toUpperCase()} · +${q.reward} 🎫`, 'gold', { medal: true });
+    PopupFX?.pill('📅', q.id === 'sweep' ? 'DAILY SWEEP!' : 'QUEST CLEAR!', `${q.title.toUpperCase()} · +${q.reward} 💎`, 'gold', { medal: true });
   }, 400 + i * 350));
   StageBG?.pulse('#ffe169', 1.4);
   const tops = G.variant === 'tripeaks' ? [G.waste[G.waste.length - 1]] : G.found.map((p) => p[p.length - 1]);

@@ -5,8 +5,10 @@
 // daily deals. Only progress is stored. Autopilot (Auto difficulty) wins never count.
 const Quests = (() => {
   const SHUFFLE_DIFFS = ['easy', 'medium', 'hard'];
-  const SHUFFLE_REWARD = { easy: 1, medium: 2, hard: 3 };
-  const SWEEP_REWARD = 2;
+  // rewards are Gems (100 buys a Prism Pull)
+  const QUEST_REWARD = 15;
+  const SHUFFLE_REWARD = { easy: 25, medium: 50, hard: 100 };
+  const SWEEP_REWARD = 50;
   // Spider's daily suit count per difficulty (verified deals need 1–2 suits); Klondike's daily is always Draw 1
   const SHUFFLE_SUITS = { easy: 1, medium: 2, hard: 2 };
   // score / time targets per variant: [low, high, step], drawn fresh each day
@@ -51,10 +53,10 @@ const Quests = (() => {
     const score = draw(SCORE_RANGE[sv]), time = draw(TIME_RANGE[tv]);
     return [
       winAny
-        ? { id: 'win', icon: '🏆', variant: null, need: 3, reward: 2, title: 'Triple Clear', desc: 'Win 3 games of any kind' }
-        : { id: 'win', icon: '🏆', variant: vs[0], need: 1, reward: 1, title: `${VARIANTS[vs[0]].label} Clear`, desc: `Win a game of ${vName(vs[0])}` },
-      { id: 'score', icon: '💯', variant: sv, need: 1, target: score, reward: 1, title: 'High Scorer', desc: `Win ${vName(sv)} with ${score.toLocaleString()}+ points` },
-      { id: 'time', icon: '⏱', variant: tv, need: 1, target: time, reward: 1, title: 'Speed Run', desc: `Win ${vName(tv)} in under ${clock(time)}` },
+        ? { id: 'win', icon: '🏆', variant: null, need: 3, reward: QUEST_REWARD, title: 'Triple Clear', desc: 'Win 3 games of any kind' }
+        : { id: 'win', icon: '🏆', variant: vs[0], need: 1, reward: QUEST_REWARD, title: `${VARIANTS[vs[0]].label} Clear`, desc: `Win a game of ${vName(vs[0])}` },
+      { id: 'score', icon: '💯', variant: sv, need: 1, target: score, reward: QUEST_REWARD, title: 'High Scorer', desc: `Win ${vName(sv)} with ${score.toLocaleString()}+ points` },
+      { id: 'time', icon: '⏱', variant: tv, need: 1, target: time, reward: QUEST_REWARD, title: 'Speed Run', desc: `Win ${vName(tv)} in under ${clock(time)}` },
     ];
   }
 
@@ -109,7 +111,7 @@ const Quests = (() => {
     save();
   }
 
-  // called on every win; returns the quests it completed (their pulls are already granted)
+  // called on every win; returns the quests it completed (their Gems are already granted)
   function onWin(g) {
     if (!g || g.difficulty === 'auto') return [];
     const s = load(), t = today(), out = [];
@@ -130,8 +132,8 @@ const Quests = (() => {
     }
     const all = t.quests.every((q) => s.done[q.id]) && SHUFFLE_DIFFS.every((d) => s.done['shuffle_' + d]);
     if (all && !s.sweep) { s.sweep = true; out.push({ id: 'sweep', title: 'Daily sweep: every quest cleared', reward: SWEEP_REWARD }); }
-    const pulls = out.reduce((n, q) => n + q.reward, 0);
-    if (pulls && typeof Gacha !== 'undefined' && Gacha.grantPulls) Gacha.grantPulls(pulls);
+    const gems = out.reduce((n, q) => n + q.reward, 0);
+    if (gems && typeof Gacha !== 'undefined' && Gacha.grantGems) Gacha.grantGems(gems);
     save();
     return out;
   }

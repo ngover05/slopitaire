@@ -136,7 +136,7 @@ function renderWinGacha(opts = {}) {
   }
 }
 
-// the daily quests this win cleared, with their pull rewards
+// the daily quests this win cleared, with their Gem rewards
 function renderWinQuests(done) {
   const box = $('#winQuests');
   if (!box) return;
@@ -146,5 +146,5 @@ function renderWinQuests(done) {
   box.innerHTML =
     `<div class="wq-head"><span>📅 QUEST${done.length > 1 ? 'S' : ''} CLEARED</span>` +
       `<span class="wq-left">${left ? `${left} left today` : 'All done today ✓'}</span></div>` +
-    done.map((q) => `<div class="wq-row"><span class="wq-title">${esc(q.title)}</span><b class="wq-reward">+${q.reward} 🎫</b></div>`).join('');
+    done.map((q) => `<div class="wq-row"><span class="wq-title">${esc(q.title)}</span><b class="wq-reward">+${q.reward} 💎</b></div>`).join('');
 }

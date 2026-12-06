@@ -231,11 +231,11 @@ Deal difficulty is measured with the solver: how much searching it needs before 
 
 ## 📅 Daily Quests
 
-Open **📅 Quests** in the top bar, the **Daily Quests** chip on the title screen, or press `Q`. Six goals reset at local midnight, and each one pays **Prism Pulls** the moment it is cleared (Auto / autopilot wins never count):
+Open **📅 Quests** in the top bar, the **Daily Quests** chip on the title screen, or press `Q`. Six goals reset at local midnight, and each one pays **💎 Gems** the moment it is cleared. Gems buy Prism Pulls in the gacha at **100 💎 per pull** (Auto / autopilot wins never count):
 
-- **Daily Shuffle:** one game type per day, rotating through Klondike → Spider → FreeCell → Pyramid → TriPeaks, with **its own deal on each of Easy, Medium and Hard** (`+1` / `+2` / `+3` 🎫). Everything is derived from the date, so every player gets the same three shuffles. Easy and Hard deals are still solver-verified: the search walks a date-seeded stream of deals and decides only by solver node counts and number of deals tried, never the clock, so every machine settles on the same deal. Klondike dailies are Draw 1; Spider dailies are 1 suit (Easy) or 2 suits (Medium / Hard).
-- **Three rotating quests:** a win quest (win a named game, or win 3 games of any kind), a score quest (win a named game with N+ points) and a time quest (win a named game in under M:SS).
-- **Daily sweep:** clear all six for a `+2` 🎫 bonus.
+- **Daily Shuffle:** one game type per day, rotating through Klondike → Spider → FreeCell → Pyramid → TriPeaks, with **its own deal on each of Easy, Medium and Hard** (`+25` / `+50` / `+100` 💎). Everything is derived from the date, so every player gets the same three shuffles. Easy and Hard deals are still solver-verified: the search walks a date-seeded stream of deals and decides only by solver node counts and number of deals tried, never the clock, so every machine settles on the same deal. Klondike dailies are Draw 1; Spider dailies are 1 suit (Easy) or 2 suits (Medium / Hard).
+- **Three rotating quests:** a win quest (win a named game, or win 3 games of any kind), a score quest (win a named game with N+ points) and a time quest (win a named game in under M:SS). Each pays `+15` 💎.
+- **Daily sweep:** clear all six for a `+50` 💎 bonus.
 
 Progress is kept in `localStorage` (`slopitaire.quests`) on each device.
 

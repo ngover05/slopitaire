@@ -3,6 +3,8 @@
 
 const Gacha = (() => {
   const POINTS_PER_PULL = 1500;
+  // Gems: the daily-quest currency, spent at a flat rate to buy Prism Pulls.
+  const GEMS_PER_PULL = 100;
   const RATES = { ssr: 0.008, sr: 0.06, r: 0.932 };
   const PITY_SR = 10;
   const PITY_SSR = 100;
@@ -136,6 +138,7 @@ const Gacha = (() => {
       v: 1,
       pulls: toNonNegInt(src.pulls),
       shards: toNonNegInt(src.shards),
+      gems: toNonNegInt(src.gems),
       pointCarry: clampInt(toNonNegInt(src.pointCarry), 0, POINTS_PER_PULL - 1),
       pitySsr: clampInt(toNonNegInt(src.pitySsr), 0, PITY_SSR - 1),
       pitySr: clampInt(toNonNegInt(src.pitySr), 0, PITY_SR - 1),
@@ -154,6 +157,7 @@ const Gacha = (() => {
       v: src.v,
       pulls: src.pulls,
       shards: src.shards,
+      gems: src.gems,
       pointCarry: src.pointCarry,
       pitySsr: src.pitySsr,
       pitySr: src.pitySr,
@@ -459,15 +463,30 @@ const Gacha = (() => {
     return false;
   }
 
-  // quest rewards: straight Prism Pulls, outside the points-per-pull meter
-  function grantPulls(count) {
-    const n = toNonNegInt(count);
-    if (!n) return state.pulls;
-    state.pulls += n;
-    if (typeof Store !== 'undefined' && Store.recordGuestGachaDelta) Store.recordGuestGachaDelta({ pullsEarned: n });
+  // quest rewards: Gems, outside the points-per-pull meter
+  function grantGems(amount) {
+    const n = toNonNegInt(amount);
+    if (!n) return state.gems;
+    state.gems += n;
+    if (typeof Store !== 'undefined' && Store.recordGuestGachaDelta) Store.recordGuestGachaDelta({ gemsEarned: n });
     saveState({ immediate: true });
     notify();
-    return state.pulls;
+    return state.gems;
+  }
+
+  // trade Gems for Prism Pulls at GEMS_PER_PULL each
+  function buyPulls(count = 1) {
+    if (!Number.isInteger(count) || count < 1) return null;
+    const cost = count * GEMS_PER_PULL;
+    if (state.gems < cost) return null;
+    state.gems -= cost;
+    state.pulls += count;
+    if (typeof Store !== 'undefined' && Store.recordGuestGachaDelta) {
+      Store.recordGuestGachaDelta({ gemsSpent: cost, pullsEarned: count });
+    }
+    saveState({ immediate: true });
+    notify();
+    return getState();
   }
 
   function onChange(fn) {
@@ -478,6 +497,7 @@ const Gacha = (() => {
 
   return {
     POINTS_PER_PULL,
+    GEMS_PER_PULL,
     RATES,
     PITY_SR,
     PITY_SSR,
@@ -497,7 +517,8 @@ const Gacha = (() => {
     getItem,
     getCollectionStats,
     awardWin,
-    grantPulls,
+    grantGems,
+    buyPulls,
     pull,
     craft,
     equipItem,
