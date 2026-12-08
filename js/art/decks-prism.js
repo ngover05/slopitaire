@@ -71,7 +71,7 @@
     accent: '#ffd35c',
     portraits: [
       'images/sakura/default/corner_wink.webp',
-      'images/sakura/default/corner_starry.webp',
+      'images/sakura/default/corner_special.webp',
       'images/sakura/default/corner_cheer.webp',
     ],
     frame(F, ink, isPip, suit) {

@@ -565,7 +565,7 @@
 
   (window.CastRoster = window.CastRoster || {}).kaede = {
     name: 'Kaede', title: 'Warm Onee-san', kind: 'girl', voice: { pitch: 0.93, rate: 0.91, slot: 6 },
-    faceStyle: '--fw:211.3%;--fl:-55.6%;--ft:-5.9%;--fo:50% 21.8%;--wfw:211.3%;--wfl:-55.6%;--wft:-5.9%;--wfo:50% 21.8%',
+    faceStyle: '--fw:158.8%;--fl:-22.6%;--ft:-9.2%;--fo:45.7% 19.6%;--wfw:173.2%;--wfl:-37%;--wft:-9.1%;--wfo:50.2% 19.5%',
     sprites: {
       corner: {
         normal: 'images/kaede/default/corner_normal.webp',
@@ -597,8 +597,8 @@
     skins: {
       default: {
         name: 'Default',
-        subtitle: 'Knit Uniform',
-        faceStyle: '--fw:211.3%;--fl:-55.6%;--ft:-5.9%;--fo:50% 21.8%;--wfw:211.3%;--wfl:-55.6%;--wft:-5.9%;--wfo:50% 21.8%',
+        subtitle: 'Campus Knit',
+        faceStyle: '--fw:158.8%;--fl:-22.6%;--ft:-9.2%;--fo:45.7% 19.6%;--wfw:173.2%;--wfl:-37%;--wft:-9.1%;--wfo:50.2% 19.5%',
         sprites: {
           corner: {
             normal: 'images/kaede/default/corner_normal.webp',
@@ -631,7 +631,7 @@
       casual: {
         name: 'Casual',
         subtitle: 'Autumn Cafe',
-        faceStyle: '--fw:178.5%;--fl:-38.7%;--ft:-4.5%;--fo:49.7% 21.8%;--wfw:189.3%;--wfl:-38.6%;--wft:-4.7%;--wfo:46.8% 21.9%',
+        faceStyle: '--fw:174.8%;--fl:-36.9%;--ft:-3.3%;--fo:49.7% 21.8%;--wfw:185.4%;--wfl:-36.8%;--wft:-3.5%;--wfo:46.8% 21.9%',
         sprites: {
           corner: {
             normal: 'images/kaede/casual/corner_normal.webp',
@@ -664,7 +664,7 @@
       beach: {
         name: 'Beach',
         subtitle: 'Seaside Sundress',
-        faceStyle: '--fw:208.5%;--fl:-46.4%;--ft:-15.9%;--fo:46.2% 24.9%;--wfw:213.3%;--wfl:-46.4%;--wft:-16%;--wfo:45.2% 24.9%',
+        faceStyle: '--fw:204.2%;--fl:-44.4%;--ft:-14.5%;--fo:46.2% 24.9%;--wfw:208.9%;--wfl:-44.4%;--wft:-14.6%;--wfo:45.2% 24.9%',
         sprites: {
           corner: {
             normal: 'images/kaede/beach/corner_normal.webp',
@@ -697,7 +697,7 @@
       christmas: {
         name: 'Christmas',
         subtitle: 'Yule Blossom',
-        faceStyle: '--fw:181.9%;--fl:-40.8%;--ft:-4.8%;--fo:49.9% 21.6%;--wfw:181.7%;--wfl:-41%;--wft:-4.7%;--wfo:50.1% 21.5%',
+        faceStyle: '--fw:178.2%;--fl:-39%;--ft:-3.6%;--fo:49.9% 21.6%;--wfw:178%;--wfl:-39.1%;--wft:-3.6%;--wfo:50.1% 21.5%',
         sprites: {
           corner: {
             normal: 'images/kaede/christmas/corner_normal.webp',

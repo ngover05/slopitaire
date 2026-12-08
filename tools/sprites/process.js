@@ -276,9 +276,9 @@ const RENDERER_RUNTIME = `(() => {
     if (!bbox) return 0;
     const charH = bbox.maxY - bbox.minY + 1;
     const headCenterX = findHeadCenterX(data, w, h, bbox);
-    const protectTop = bbox.minY + 0.02 * charH;
-    const protectBot = bbox.minY + 0.32 * charH;
-    const protectHalfW = 0.085 * charH;
+    const protectTop = bbox.minY + 0.03 * charH;
+    const protectBot = bbox.minY + 0.145 * charH;
+    const protectHalfW = 0.052 * charH;
 
     const n = w * h;
     const visited = new Uint8Array(n);
@@ -293,7 +293,7 @@ const RENDERER_RUNTIME = `(() => {
       const r = data[p], g = data[p + 1], b = data[p + 2];
       const mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
       const mx = r > g ? (r > b ? r : b) : (g > b ? g : b);
-      return mn >= 242 && (mx - mn) <= 14;
+      return mn >= 236 && (mx - mn) <= 18;
     };
 
     for (let i = 0; i < n; i++) {
@@ -321,9 +321,9 @@ const RENDERER_RUNTIME = `(() => {
         if (y + 1 < h) tryPush(idx + w);
       }
 
-      if (tail < 40) continue;
+      if (tail < 10) continue;
 
-      let sumX = 0, sumY = 0, sumR = 0, sumG = 0, sumB = 0, pureCount = 0;
+      let sumX = 0, sumY = 0, sumR = 0, sumG = 0, sumB = 0, pure250 = 0, maxMn = 0;
       for (let k = 0; k < tail; k++) {
         const idx = queue[k];
         const x = idx % w;
@@ -332,16 +332,18 @@ const RENDERER_RUNTIME = `(() => {
         const r = data[p], g = data[p + 1], b = data[p + 2];
         const mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
         const mx = r > g ? (r > b ? r : b) : (g > b ? g : b);
-        if (mn >= 252 && (mx - mn) <= 6) pureCount++;
+        if (mn > maxMn) maxMn = mn;
+        if (mn >= 250 && (mx - mn) <= 8) pure250++;
         sumX += x; sumY += y;
         sumR += r; sumG += g; sumB += b;
       }
-      if (pureCount / tail < 0.35) continue;
+      if (maxMn < 253) continue;
+      if (tail < 35 ? pure250 < 3 : pure250 / tail < 0.25) continue;
       const cx = sumX / tail;
       const cy = sumY / tail;
 
       // Strictly protect eye sclera, eye highlights, teeth, and central hair ornaments.
-      if (tail < 2500 && cy >= protectTop && cy <= protectBot && Math.abs(cx - headCenterX) <= protectHalfW) {
+      if (tail < 1200 && cy >= protectTop && cy <= protectBot && Math.abs(cx - headCenterX) <= protectHalfW) {
         continue;
       }
 
@@ -354,7 +356,7 @@ const RENDERER_RUNTIME = `(() => {
       }
       const varR = ssR / tail, varG = ssG / tail, varB = ssB / tail;
       const maxVar = Math.max(varR, varG, varB);
-      if (varR + varG + varB > 26.0 || maxVar > 12.0) continue;
+      if (varR + varG + varB > 110.0 || maxVar > 45.0) continue;
 
       let borderTotal = 0, borderDark = 0;
       for (let k = 0; k < tail; k++) {
@@ -379,7 +381,7 @@ const RENDERER_RUNTIME = `(() => {
             if (compId[nIdx] === cid) continue;
             const np = nIdx * 4;
             if (data[np + 3] === 0) continue;
-            if (lum(data[np], data[np + 1], data[np + 2]) < 130) {
+            if (lum(data[np], data[np + 1], data[np + 2]) < 135) {
               hasDarkOutline = true;
               break;
             }
@@ -388,7 +390,7 @@ const RENDERER_RUNTIME = `(() => {
         if (hasDarkOutline) borderDark++;
       }
 
-      if (borderTotal > 0 && (borderDark / borderTotal) >= 0.65) {
+      if (borderTotal > 0 && (borderDark / borderTotal) >= 0.60) {
         for (let k = 0; k < tail; k++) {
           const p = queue[k] * 4;
           data[p] = 0; data[p + 1] = 0; data[p + 2] = 0; data[p + 3] = 0;

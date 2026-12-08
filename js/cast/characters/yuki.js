@@ -598,7 +598,7 @@
 
   (window.CastRoster = window.CastRoster || {}).yuki = {
     name: 'Yuki', title: 'Prism Tactical AI', kind: 'girl', voice: { pitch: 1.12, rate: 0.95, slot: 0 },
-    faceStyle: '--fw:160.4%;--fl:-30.3%;--ft:-0.5%;--fo:50.1% 18.6%;--wfw:185.7%;--wfl:-30.5%;--wft:-0.6%;--wfo:43.3% 18.6%',
+    faceStyle: '--fw:157.7%;--fl:-29%;--ft:0.4%;--fo:50.1% 18.6%;--wfw:182.6%;--wfl:-29.1%;--wft:0.3%;--wfo:43.3% 18.6%',
     sprites: {
       corner: {
         normal: 'images/yuki/default/corner_normal.webp',
@@ -631,7 +631,7 @@
       default: {
         name: 'Default',
         subtitle: 'Tactical Coat',
-        faceStyle: '--fw:160.4%;--fl:-30.3%;--ft:-0.5%;--fo:50.1% 18.6%;--wfw:185.7%;--wfl:-30.5%;--wft:-0.6%;--wfo:43.3% 18.6%',
+        faceStyle: '--fw:157.7%;--fl:-29%;--ft:0.4%;--fo:50.1% 18.6%;--wfw:182.6%;--wfl:-29.1%;--wft:0.3%;--wfo:43.3% 18.6%',
         sprites: {
           corner: {
             normal: 'images/yuki/default/corner_normal.webp',
@@ -664,7 +664,7 @@
       casual: {
         name: 'Casual',
         subtitle: 'Stargazer Knit',
-        faceStyle: '--fw:160.4%;--fl:-30.3%;--ft:-0.5%;--fo:50.1% 18.6%;--wfw:176.9%;--wfl:-47%;--wft:-0.6%;--wfo:54.8% 18.6%',
+        faceStyle: '--fw:157.7%;--fl:-29%;--ft:0.4%;--fo:50.1% 18.6%;--wfw:174%;--wfl:-45.4%;--wft:0.3%;--wfo:54.8% 18.6%',
         sprites: {
           corner: {
             normal: 'images/yuki/casual/corner_normal.webp',
@@ -697,7 +697,7 @@
       christmas: {
         name: 'Christmas',
         subtitle: 'Silent Night',
-        faceStyle: '--fw:160.4%;--fl:-30.3%;--ft:-0.2%;--fo:50.1% 18.5%;--wfw:163.9%;--wfl:-34%;--wft:-0.6%;--wfo:51.2% 18.6%',
+        faceStyle: '--fw:157.7%;--fl:-29%;--ft:0.7%;--fo:50.1% 18.5%;--wfw:161.1%;--wfl:-32.6%;--wft:0.3%;--wfo:51.2% 18.6%',
         sprites: {
           corner: {
             normal: 'images/yuki/christmas/corner_normal.webp',
@@ -730,7 +730,7 @@
       beach: {
         name: 'Beach',
         subtitle: 'Tidal Recon',
-        faceStyle: '--fw:143.5%;--fl:-21.6%;--ft:2.8%;--fo:49.9% 18.8%;--wfw:143.5%;--wfl:-21.7%;--wft:2.9%;--wfo:50% 18.7%',
+        faceStyle: '--fw:150.6%;--fl:-25.5%;--ft:4.3%;--fo:50.2% 18%;--wfw:160.5%;--wfl:-25.4%;--wft:4.5%;--wfo:47% 18%',
         sprites: {
           corner: {
             normal: 'images/yuki/beach/corner_normal.webp',

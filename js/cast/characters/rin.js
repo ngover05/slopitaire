@@ -598,7 +598,7 @@
 
   (window.CastRoster = window.CastRoster || {}).rin = {
     name: 'Rin', title: 'Rival Cyber Ace', kind: 'girl', voice: { pitch: 1.08, rate: 1.0, slot: 2 },
-    faceStyle: '--fw:191.8%;--fl:-40.5%;--ft:-17.2%;--fo:47.2% 22.3%;--wfw:193.7%;--wfl:-40.6%;--wft:-17.1%;--wfo:46.8% 22.2%',
+    faceStyle: '--fw:187%;--fl:-38.3%;--ft:-15.4%;--fo:47.2% 22.3%;--wfw:187.9%;--wfl:-37.8%;--wft:-14.8%;--wfo:46.7% 22.2%',
     sprites: {
       corner: {
         normal: 'images/rin/default/corner_normal.webp',
@@ -631,7 +631,7 @@
       default: {
         name: 'Default',
         subtitle: 'Esports Captain',
-        faceStyle: '--fw:191.8%;--fl:-40.5%;--ft:-17.2%;--fo:47.2% 22.3%;--wfw:193.7%;--wfl:-40.6%;--wft:-17.1%;--wfo:46.8% 22.2%',
+        faceStyle: '--fw:187%;--fl:-38.3%;--ft:-15.4%;--fo:47.2% 22.3%;--wfw:187.9%;--wfl:-37.8%;--wft:-14.8%;--wfo:46.7% 22.2%',
         sprites: {
           corner: {
             normal: 'images/rin/default/corner_normal.webp',
@@ -664,7 +664,7 @@
       casual: {
         name: 'Casual',
         subtitle: 'Arcade Varsity',
-        faceStyle: '--fw:154.4%;--fl:-14.9%;--ft:-15.9%;--fo:42% 26.3%;--wfw:169.2%;--wfl:-29.8%;--wft:-15.7%;--wfo:47.1% 26.3%',
+        faceStyle: '--fw:195.7%;--fl:-44.2%;--ft:-16.9%;--fo:48.1% 21.7%;--wfw:201.6%;--wfl:-50.1%;--wft:-16.8%;--wfo:49.7% 21.7%',
         sprites: {
           corner: {
             normal: 'images/rin/casual/corner_normal.webp',
@@ -697,7 +697,7 @@
       beach: {
         name: 'Beach',
         subtitle: 'Volleyball Ace',
-        faceStyle: '--fw:319.7%;--fl:-104.9%;--ft:-63.7%;--fo:48.4% 36%;--wfw:272%;--wfl:-105.2%;--wft:-13.3%;--wfo:57.1% 22.3%',
+        faceStyle: '--fw:311.8%;--fl:-101.1%;--ft:-60.8%;--fo:48.4% 36%;--wfw:265.3%;--wfl:-101.3%;--wft:-11.6%;--wfo:57.1% 22.3%',
         sprites: {
           corner: {
             normal: 'images/rin/beach/corner_normal.webp',
@@ -730,7 +730,7 @@
       christmas: {
         name: 'Christmas',
         subtitle: 'Jingle Dash',
-        faceStyle: '--fw:191.1%;--fl:-49.3%;--ft:-16.9%;--fo:52% 26.5%;--wfw:175%;--wfl:-33.2%;--wft:-16.7%;--wfo:47.5% 26.4%',
+        faceStyle: '--fw:186.3%;--fl:-46.9%;--ft:-15.1%;--fo:52% 26.5%;--wfw:170.6%;--wfl:-31.1%;--wft:-15%;--wfo:47.5% 26.4%',
         sprites: {
           corner: {
             normal: 'images/rin/christmas/corner_normal.webp',

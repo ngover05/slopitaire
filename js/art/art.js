@@ -199,7 +199,7 @@ const Art = (() => {
       ink: ['#ff3d7f', '#ff6e4a', '#284b9e', '#1e2f6e'],
       tint: ['#ffe6f1', '#ffece4', '#e6eeff', '#e8ebff'],
       accent: '#ffd35c',
-      portraits: ['images/sakura/default/corner_wink.webp', 'images/sakura/default/corner_starry.webp', 'images/sakura/default/corner_cheer.webp'],
+      portraits: ['images/sakura/default/corner_wink.webp', 'images/sakura/default/corner_special.webp', 'images/sakura/default/corner_cheer.webp'],
     },
     yuki: {
       name: 'Yuki', subtitle: 'PRISM TACTICAL AI', dark: false,

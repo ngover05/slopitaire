@@ -565,7 +565,7 @@
 
   (window.CastRoster = window.CastRoster || {}).mio = {
     name: 'Mio', title: 'Shy Soundscape', kind: 'girl', voice: { pitch: 1.18, rate: 0.92, slot: 3 },
-    faceStyle: '--fw:154.4%;--fl:-26.6%;--ft:-1.4%;--fo:49.6% 18.8%;--wfw:178.6%;--wfl:-30.8%;--wft:-1.2%;--wfo:45.3% 18.8%',
+    faceStyle: '--fw:152.5%;--fl:-25.6%;--ft:-0.7%;--fo:49.6% 18.8%;--wfw:174.7%;--wfl:-28.9%;--wft:-0.1%;--wfo:45.1% 18.8%',
     sprites: {
       corner: {
         normal: 'images/mio/default/corner_normal.webp',
@@ -598,7 +598,7 @@
       default: {
         name: 'Default',
         subtitle: 'Cozy Cardigan',
-        faceStyle: '--fw:154.4%;--fl:-26.6%;--ft:-1.4%;--fo:49.6% 18.8%;--wfw:178.6%;--wfl:-30.8%;--wft:-1.2%;--wfo:45.3% 18.8%',
+        faceStyle: '--fw:152.5%;--fl:-25.6%;--ft:-0.7%;--fo:49.6% 18.8%;--wfw:174.7%;--wfl:-28.9%;--wft:-0.1%;--wfo:45.1% 18.8%',
         sprites: {
           corner: {
             normal: 'images/mio/default/corner_normal.webp',
@@ -631,7 +631,7 @@
       casual: {
         name: 'Casual',
         subtitle: 'Clover Pinafore',
-        faceStyle: '--fw:142.7%;--fl:-18.5%;--ft:-0.4%;--fo:48% 18.8%;--wfw:150.3%;--wfl:-26.9%;--wft:0.3%;--wfo:51.2% 18.8%',
+        faceStyle: '--fw:141%;--fl:-17.7%;--ft:0.2%;--fo:48% 18.8%;--wfw:148.5%;--wfl:-26%;--wft:0.9%;--wfo:51.2% 18.8%',
         sprites: {
           corner: {
             normal: 'images/mio/casual/corner_normal.webp',
@@ -664,7 +664,7 @@
       beach: {
         name: 'Beach',
         subtitle: 'Seashell Cove',
-        faceStyle: '--fw:153.3%;--fl:-20.8%;--ft:-14.8%;--fo:46.2% 27.4%;--wfw:153.3%;--wfl:-21%;--wft:-15.1%;--wfo:46.3% 27.5%',
+        faceStyle: '--fw:163.4%;--fl:-25.5%;--ft:-10.1%;--fo:46.2% 21.3%;--wfw:190.1%;--wfl:-25.6%;--wft:-10%;--wfo:39.8% 21.3%',
         sprites: {
           corner: {
             normal: 'images/mio/beach/corner_normal.webp',
@@ -697,7 +697,7 @@
       christmas: {
         name: 'Christmas',
         subtitle: 'Hearthside Eve',
-        faceStyle: '--fw:154.4%;--fl:-26.1%;--ft:-1.9%;--fo:49.3% 19%;--wfw:192.5%;--wfl:-44.4%;--wft:-1.2%;--wfo:49% 19%',
+        faceStyle: '--fw:152.5%;--fl:-25.1%;--ft:-1.2%;--fo:49.3% 19%;--wfw:190.2%;--wfl:-43.3%;--wft:-0.6%;--wfo:49% 19%',
         sprites: {
           corner: {
             normal: 'images/mio/christmas/corner_normal.webp',
