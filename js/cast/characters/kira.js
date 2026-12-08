@@ -565,7 +565,7 @@
 
   (window.CastRoster = window.CastRoster || {}).kira = {
     name: 'Kira', title: 'Aura Netrunner', kind: 'girl', voice: { pitch: 0.90, rate: 1.04, slot: 5 },
-    faceStyle: '--fw:182%;--fl:-41%;--ft:-3%',
+    faceStyle: '--fw:210.4%;--fl:-51.4%;--ft:-9.1%;--fo:48.2% 25%;--wfw:182.5%;--wfl:-37.4%;--wft:-8.5%;--wfo:47.9% 25%',
     sprites: {
       corner: {
         normal: 'images/kira/default/corner_normal.webp',
@@ -598,7 +598,7 @@
       default: {
         name: 'Default',
         subtitle: 'Netrunner Jacket',
-        faceStyle: '--fw:182%;--fl:-41%;--ft:-3%',
+        faceStyle: '--fw:210.4%;--fl:-51.4%;--ft:-9.1%;--fo:48.2% 25%;--wfw:182.5%;--wfl:-37.4%;--wft:-8.5%;--wfo:47.9% 25%',
         sprites: {
           corner: {
             normal: 'images/kira/default/corner_normal.webp',
@@ -631,7 +631,7 @@
       casual: {
         name: 'Casual',
         subtitle: 'Street Techwear',
-        faceStyle: '--fw:167%;--fl:-42%;--ft:-3%',
+        faceStyle: '--fw:189.5%;--fl:-49%;--ft:-6.2%;--fo:52.3% 23.4%;--wfw:176.1%;--wfl:-35.6%;--wft:-6%;--wfo:48.6% 23.4%',
         sprites: {
           corner: {
             normal: 'images/kira/casual/corner_normal.webp',
@@ -664,7 +664,7 @@
       beach: {
         name: 'Beach',
         subtitle: 'Neon Surf',
-        faceStyle: '--fw:167%;--fl:-42%;--ft:-3%',
+        faceStyle: '--fw:212.5%;--fl:-79.9%;--ft:-8.4%;--fo:61.1% 23.6%;--wfw:173.4%;--wfl:-40.9%;--wft:-8.4%;--wfo:52.4% 23.6%',
         sprites: {
           corner: {
             normal: 'images/kira/beach/corner_normal.webp',
@@ -697,7 +697,7 @@
       christmas: {
         name: 'Christmas',
         subtitle: 'Starlight Noel',
-        faceStyle: '--fw:150%;--fl:-27%;--ft:-3%',
+        faceStyle: '--fw:151.1%;--fl:-21.4%;--ft:-21.2%;--fo:47.3% 28.5%;--wfw:174.5%;--wfl:-44.9%;--wft:-21.3%;--wfo:54.4% 28.5%',
         sprites: {
           corner: {
             normal: 'images/kira/christmas/corner_normal.webp',

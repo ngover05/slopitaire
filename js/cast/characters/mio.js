@@ -565,7 +565,7 @@
 
   (window.CastRoster = window.CastRoster || {}).mio = {
     name: 'Mio', title: 'Shy Soundscape', kind: 'girl', voice: { pitch: 1.18, rate: 0.92, slot: 3 },
-    faceStyle: '--fw:150%;--fl:-24%;--ft:-3%',
+    faceStyle: '--fw:154.4%;--fl:-26.6%;--ft:-1.4%;--fo:49.6% 18.8%;--wfw:178.6%;--wfl:-30.8%;--wft:-1.2%;--wfo:45.3% 18.8%',
     sprites: {
       corner: {
         normal: 'images/mio/default/corner_normal.webp',
@@ -598,7 +598,7 @@
       default: {
         name: 'Default',
         subtitle: 'Cozy Cardigan',
-        faceStyle: '--fw:150%;--fl:-24%;--ft:-3%',
+        faceStyle: '--fw:154.4%;--fl:-26.6%;--ft:-1.4%;--fo:49.6% 18.8%;--wfw:178.6%;--wfl:-30.8%;--wft:-1.2%;--wfo:45.3% 18.8%',
         sprites: {
           corner: {
             normal: 'images/mio/default/corner_normal.webp',
@@ -631,7 +631,7 @@
       casual: {
         name: 'Casual',
         subtitle: 'Clover Pinafore',
-        faceStyle: '--fw:150%;--fl:-22%;--ft:-3%',
+        faceStyle: '--fw:142.7%;--fl:-18.5%;--ft:-0.4%;--fo:48% 18.8%;--wfw:150.3%;--wfl:-26.9%;--wft:0.3%;--wfo:51.2% 18.8%',
         sprites: {
           corner: {
             normal: 'images/mio/casual/corner_normal.webp',
@@ -664,7 +664,7 @@
       beach: {
         name: 'Beach',
         subtitle: 'Seashell Cove',
-        faceStyle: '--fw:150%;--fl:-27%;--ft:-3%',
+        faceStyle: '--fw:153.3%;--fl:-20.8%;--ft:-14.8%;--fo:46.2% 27.4%;--wfw:153.3%;--wfl:-21%;--wft:-15.1%;--wfo:46.3% 27.5%',
         sprites: {
           corner: {
             normal: 'images/mio/beach/corner_normal.webp',
@@ -697,7 +697,7 @@
       christmas: {
         name: 'Christmas',
         subtitle: 'Hearthside Eve',
-        faceStyle: '--fw:150%;--fl:-25%;--ft:-3%',
+        faceStyle: '--fw:154.4%;--fl:-26.1%;--ft:-1.9%;--fo:49.3% 19%;--wfw:192.5%;--wfl:-44.4%;--wft:-1.2%;--wfo:49% 19%',
         sprites: {
           corner: {
             normal: 'images/mio/christmas/corner_normal.webp',

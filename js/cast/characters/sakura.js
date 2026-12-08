@@ -598,7 +598,7 @@
 
   (window.CastRoster = window.CastRoster || {}).sakura = {
     name: 'Sakura', title: 'Prism Stage Idol', kind: 'girl', voice: { pitch: 1.14, rate: 1.0, slot: 1 },
-    faceStyle: '--fw:162%;--fl:-31%;--ft:-3%',
+    faceStyle: '--fw:191.1%;--fl:-45.7%;--ft:-3.3%;--fo:50.1% 23%;--wfw:165.8%;--wfl:-32.7%;--wft:-3.1%;--wfo:49.9% 26.3%',
     sprites: {
       corner: {
         normal: 'images/sakura/default/corner_normal.webp',
@@ -631,7 +631,7 @@
       default: {
         name: 'Default',
         subtitle: 'Prism Sailor',
-        faceStyle: '--fw:162%;--fl:-31%;--ft:-3%',
+        faceStyle: '--fw:191.1%;--fl:-45.7%;--ft:-3.3%;--fo:50.1% 23%;--wfw:165.8%;--wfl:-32.7%;--wft:-3.1%;--wfo:49.9% 26.3%',
         sprites: {
           corner: {
             normal: 'images/sakura/default/corner_normal.webp',
@@ -664,7 +664,7 @@
       casual: {
         name: 'Casual',
         subtitle: 'Day-Off Hoodie',
-        faceStyle: '--fw:203%;--fl:-54%;--ft:-3%',
+        faceStyle: '--fw:225.1%;--fl:-60.6%;--ft:-1.9%;--fo:49.1% 22.3%;--wfw:222.8%;--wfl:-58.1%;--wft:-1.8%;--wfo:48.5% 22.2%',
         sprites: {
           corner: {
             normal: 'images/sakura/casual/corner_normal.webp',
@@ -697,7 +697,7 @@
       christmas: {
         name: 'Christmas',
         subtitle: 'Snowlight Stage',
-        faceStyle: '--fw:199%;--fl:-52%;--ft:-3%',
+        faceStyle: '--fw:220.6%;--fl:-58.3%;--ft:-13.1%;--fo:49.1% 26.8%;--wfw:217.4%;--wfl:-55.1%;--wft:-12.9%;--wfo:48.4% 26.8%',
         sprites: {
           corner: {
             normal: 'images/sakura/christmas/corner_normal.webp',
@@ -730,7 +730,7 @@
       beach: {
         name: 'Beach',
         subtitle: 'Summer Stage',
-        faceStyle: '--fw:203%;--fl:-54%;--ft:-3%',
+        faceStyle: '--fw:224.5%;--fl:-57.9%;--ft:-1.5%;--fo:48.1% 22.5%;--wfw:224.5%;--wfl:-57.8%;--wft:-1.3%;--wfo:48% 22.4%',
         sprites: {
           corner: {
             normal: 'images/sakura/beach/corner_normal.webp',

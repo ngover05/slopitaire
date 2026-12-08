@@ -594,7 +594,7 @@
   (window.CastRoster = window.CastRoster || {}).serhan = {
     name: 'Serhan', title: 'Mustache Maverick', kind: 'girl', gender: 'male',
     voice: { pitch: 0.85, rate: 1.02, slot: 7, gender: 'male' },
-    faceStyle: '--fw:150%;--fl:-21%;--ft:-3%',
+    faceStyle: '--fw:138%;--fl:-11.4%;--ft:13.2%;--fo:44.5% 16.7%;--wfw:157.2%;--wfl:-30.6%;--wft:12.8%;--wfo:51.3% 16.8%',
     sprites: {
       corner: {
         normal: 'images/serhan/default/corner_normal.webp',
@@ -627,7 +627,7 @@
       default: {
         name: 'Default',
         subtitle: 'Istanbul Gentleman',
-        faceStyle: '--fw:150%;--fl:-21%;--ft:-3%',
+        faceStyle: '--fw:138%;--fl:-11.4%;--ft:13.2%;--fo:44.5% 16.7%;--wfw:157.2%;--wfl:-30.6%;--wft:12.8%;--wfo:51.3% 16.8%',
         sprites: {
           corner: {
             normal: 'images/serhan/default/corner_normal.webp',
@@ -660,7 +660,7 @@
       casual: {
         name: 'Casual',
         subtitle: 'Tea-House Lounge',
-        faceStyle: '--fw:150%;--fl:-19%;--ft:-3%',
+        faceStyle: '--fw:141.4%;--fl:-11.2%;--ft:13.2%;--fo:43.3% 16.7%;--wfw:162.2%;--wfl:-32.1%;--wft:13.3%;--wfo:50.6% 16.6%',
         sprites: {
           corner: {
             normal: 'images/serhan/casual/corner_normal.webp',
@@ -693,7 +693,7 @@
       beach: {
         name: 'Beach',
         subtitle: 'Antalya Resort',
-        faceStyle: '--fw:150%;--fl:-20%;--ft:-3%',
+        faceStyle: '--fw:140.1%;--fl:-12.2%;--ft:13.2%;--fo:44.4% 16.7%;--wfw:171.8%;--wfl:-43.6%;--wft:13.3%;--wfo:54.5% 16.6%',
         sprites: {
           corner: {
             normal: 'images/serhan/beach/corner_normal.webp',
@@ -726,7 +726,7 @@
       christmas: {
         name: 'Christmas',
         subtitle: 'Winter Lounge',
-        faceStyle: '--fw:150%;--fl:-21%;--ft:-3%',
+        faceStyle: '--fw:140.7%;--fl:-12.4%;--ft:12.1%;--fo:44.4% 16.9%;--wfw:161.1%;--wfl:-32.7%;--wft:12.8%;--wfo:51.3% 16.6%',
         sprites: {
           corner: {
             normal: 'images/serhan/christmas/corner_normal.webp',

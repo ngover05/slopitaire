@@ -578,7 +578,7 @@
   (window.CastRoster = window.CastRoster || {}).joel = {
     name: 'Joel', title: 'P=NP Dreamer', kind: 'girl', gender: 'male',
     voice: { pitch: 0.96, rate: 1.04, slot: 8, gender: 'male' },
-    faceStyle: '--fw:148%;--fl:-14%;--ft:-1%',
+    faceStyle: '--fw:138.1%;--fl:-7.9%;--ft:-2.7%;--fo:41.9% 21.3%;--wfw:178.8%;--wfl:-37.8%;--wft:-2.1%;--wfo:49.1% 21.3%',
     sprites: {
       corner: {
         normal: 'images/joel/default/corner_normal.webp',
@@ -611,7 +611,7 @@
       default: {
         name: 'Default',
         subtitle: 'Schoolboy Uniform',
-        faceStyle: '--fw:148%;--fl:-14%;--ft:-1%',
+        faceStyle: '--fw:138.1%;--fl:-7.9%;--ft:-2.7%;--fo:41.9% 21.3%;--wfw:178.8%;--wfl:-37.8%;--wft:-2.1%;--wfo:49.1% 21.3%',
         sprites: {
           corner: {
             normal: 'images/joel/default/corner_normal.webp',
@@ -644,7 +644,7 @@
       casual: {
         name: 'Casual',
         subtitle: 'Cat Hat & Pink Hoodie',
-        faceStyle: '--fw:146%;--fl:-16%;--ft:0%',
+        faceStyle: '--fw:138.2%;--fl:-8.7%;--ft:-1.6%;--fo:42.5% 21.3%;--wfw:166.7%;--wfl:-37.9%;--wft:-0.9%;--wfo:52.7% 21.3%',
         sprites: {
           corner: {
             normal: 'images/joel/casual/corner_normal.webp',
@@ -677,7 +677,7 @@
       beach: {
         name: 'Beach',
         subtitle: 'Boardwalk Shorts',
-        faceStyle: '--fw:146%;--fl:-16%;--ft:0%',
+        faceStyle: '--fw:202.8%;--fl:-75.3%;--ft:-1.1%;--fo:61.8% 21.3%;--wfw:238.2%;--wfl:-75.3%;--wft:-1.5%;--wfo:52.6% 21.5%',
         sprites: {
           corner: {
             normal: 'images/joel/beach/corner_normal.webp',
@@ -710,7 +710,7 @@
       christmas: {
         name: 'Christmas',
         subtitle: 'Fireside Cheer',
-        faceStyle: '--fw:150%;--fl:-17%;--ft:-3%',
+        faceStyle: '--fw:133.3%;--fl:-7.6%;--ft:-2.6%;--fo:43.2% 21.7%;--wfw:162.1%;--wfl:-36.5%;--wft:-2.7%;--wfo:53.3% 21.8%',
         sprites: {
           corner: {
             normal: 'images/joel/christmas/corner_normal.webp',

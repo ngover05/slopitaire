@@ -565,7 +565,7 @@
 
   (window.CastRoster = window.CastRoster || {}).ayame = {
     name: 'Ayame', title: 'Devoted Obsession', kind: 'girl', voice: { pitch: 1.02, rate: 0.93, slot: 4 },
-    faceStyle: '--fw:160%;--fl:-30%;--ft:-3%',
+    faceStyle: '--fw:174.4%;--fl:-34.6%;--ft:-8%;--fo:48.5% 23%;--wfw:174.4%;--wfl:-34.7%;--wft:-8.2%;--wfo:48.6% 23%',
     sprites: {
       corner: {
         normal: 'images/ayame/default/corner_normal.webp',
@@ -598,7 +598,7 @@
       default: {
         name: 'Default',
         subtitle: 'Velvet Uniform',
-        faceStyle: '--fw:160%;--fl:-30%;--ft:-3%',
+        faceStyle: '--fw:174.4%;--fl:-34.6%;--ft:-8%;--fo:48.5% 23%;--wfw:174.4%;--wfl:-34.7%;--wft:-8.2%;--wfo:48.6% 23%',
         sprites: {
           corner: {
             normal: 'images/ayame/default/corner_normal.webp',
@@ -631,7 +631,7 @@
       casual: {
         name: 'Casual',
         subtitle: 'Gothic Tearoom',
-        faceStyle: '--fw:150%;--fl:-23%;--ft:-3%',
+        faceStyle: '--fw:164.1%;--fl:-30.1%;--ft:-3.2%;--fo:48.8% 23%;--wfw:164.1%;--wfl:-30.1%;--wft:-3.3%;--wfo:48.8% 23.1%',
         sprites: {
           corner: {
             normal: 'images/ayame/casual/corner_normal.webp',
@@ -664,7 +664,7 @@
       beach: {
         name: 'Beach',
         subtitle: 'Moonlit Shore',
-        faceStyle: '--fw:150%;--fl:-23%;--ft:-3%',
+        faceStyle: '--fw:219.3%;--fl:-33.9%;--ft:-34.7%;--fo:38.2% 31.8%;--wfw:219.1%;--wfl:-33.9%;--wft:-34.7%;--wfo:38.3% 31.8%',
         sprites: {
           corner: {
             normal: 'images/ayame/beach/corner_normal.webp',
@@ -697,7 +697,7 @@
       christmas: {
         name: 'Christmas',
         subtitle: 'Yuletide Gala',
-        faceStyle: '--fw:150%;--fl:-28%;--ft:-3%',
+        faceStyle: '--fw:167%;--fl:-31.3%;--ft:-4%;--fo:48.7% 23%;--wfw:166.7%;--wfl:-31.2%;--wft:-4.2%;--wfo:48.7% 23.1%',
         sprites: {
           corner: {
             normal: 'images/ayame/christmas/corner_normal.webp',

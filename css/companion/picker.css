@@ -34,11 +34,17 @@
 }
 .girl-sprite.is-face .chara-img {
   position: absolute; width: var(--fw, 160%); left: var(--fl, -30%); top: var(--ft, -3%);
-  height: auto; max-width: none; object-position: 50% 0%; transform-origin: 50% 28%;
+  height: auto; max-width: none; object-position: 50% 0%; transform-origin: var(--fo, 50% 28%);
   transition: opacity .15s ease, transform .2s cubic-bezier(.3, 1.5, .5, 1);
+}
+/* the wink sprite is cropped separately from the idle one, so it gets its own placement (tools/sprites/face-align.js) */
+.girl-sprite.is-face .chara-img.face-wink {
+  width: var(--wfw, var(--fw, 160%)); left: var(--wfl, var(--fl, -30%)); top: var(--wft, var(--ft, -3%));
+  transform-origin: var(--wfo, var(--fo, 50% 28%));
 }
 .girl-sprite.is-face .chara-img.face-idle { opacity: 1; }
 .girl-sprite.is-face .chara-img.face-wink { opacity: 0; }
+.girl-sprite.is-face.is-single .chara-img { opacity: 1; }
 .cast-opt:hover .girl-sprite.is-face .chara-img.face-idle,
 .cast-opt:focus-visible .girl-sprite.is-face .chara-img.face-idle { opacity: 0; }
 .cast-opt:hover .girl-sprite.is-face .chara-img.face-wink,

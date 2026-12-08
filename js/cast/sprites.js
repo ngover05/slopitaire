@@ -80,7 +80,7 @@ const CastSprites = (() => {
       if (fixedMood) {
         const src = cornerSet[fixedMood] || cornerSet.normal;
         return `<div class="chara girl-sprite is-face is-single" style="${faceStyle || ''}" aria-hidden="true">` +
-          `<img class="chara-img face-idle is-active" src="${src}" alt="" draggable="false" decoding="async">` +
+          `<img class="chara-img ${src === cornerSet.wink ? 'face-wink' : 'face-idle'} is-active" src="${src}" alt="" draggable="false" decoding="async">` +
         `</div>`;
       }
       return `<div class="chara girl-sprite is-face" style="${faceStyle || ''}" aria-hidden="true">` +

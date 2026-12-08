@@ -565,7 +565,7 @@
 
   (window.CastRoster = window.CastRoster || {}).kaede = {
     name: 'Kaede', title: 'Warm Onee-san', kind: 'girl', voice: { pitch: 0.93, rate: 0.91, slot: 6 },
-    faceStyle: '--fw:190%;--fl:-45%;--ft:0%',
+    faceStyle: '--fw:211.3%;--fl:-55.6%;--ft:-5.9%;--fo:50% 21.8%;--wfw:211.3%;--wfl:-55.6%;--wft:-5.9%;--wfo:50% 21.8%',
     sprites: {
       corner: {
         normal: 'images/kaede/default/corner_normal.webp',
@@ -598,7 +598,7 @@
       default: {
         name: 'Default',
         subtitle: 'Knit Uniform',
-        faceStyle: '--fw:190%;--fl:-45%;--ft:0%',
+        faceStyle: '--fw:211.3%;--fl:-55.6%;--ft:-5.9%;--fo:50% 21.8%;--wfw:211.3%;--wfl:-55.6%;--wft:-5.9%;--wfo:50% 21.8%',
         sprites: {
           corner: {
             normal: 'images/kaede/default/corner_normal.webp',
@@ -631,7 +631,7 @@
       casual: {
         name: 'Casual',
         subtitle: 'Autumn Cafe',
-        faceStyle: '--fw:150%;--fl:-24%;--ft:-3%',
+        faceStyle: '--fw:178.5%;--fl:-38.7%;--ft:-4.5%;--fo:49.7% 21.8%;--wfw:189.3%;--wfl:-38.6%;--wft:-4.7%;--wfo:46.8% 21.9%',
         sprites: {
           corner: {
             normal: 'images/kaede/casual/corner_normal.webp',
@@ -664,7 +664,7 @@
       beach: {
         name: 'Beach',
         subtitle: 'Seaside Sundress',
-        faceStyle: '--fw:150%;--fl:-24%;--ft:-3%',
+        faceStyle: '--fw:208.5%;--fl:-46.4%;--ft:-15.9%;--fo:46.2% 24.9%;--wfw:213.3%;--wfl:-46.4%;--wft:-16%;--wfo:45.2% 24.9%',
         sprites: {
           corner: {
             normal: 'images/kaede/beach/corner_normal.webp',
@@ -697,7 +697,7 @@
       christmas: {
         name: 'Christmas',
         subtitle: 'Yule Blossom',
-        faceStyle: '--fw:151%;--fl:-25%;--ft:-3%',
+        faceStyle: '--fw:181.9%;--fl:-40.8%;--ft:-4.8%;--fo:49.9% 21.6%;--wfw:181.7%;--wfl:-41%;--wft:-4.7%;--wfo:50.1% 21.5%',
         sprites: {
           corner: {
             normal: 'images/kaede/christmas/corner_normal.webp',
