@@ -128,6 +128,14 @@ function parseArgs(argv) {
   return opts;
 }
 
+function resolveMoodFile(inDir, mood) {
+  for (const ext of ['.png', '.jpg', '.jpeg']) {
+    const candidate = path.join(inDir, `${mood}${ext}`);
+    if (fs.existsSync(candidate)) return candidate;
+  }
+  return null;
+}
+
 function validateOpts(opts) {
   const safeId = /^[a-zA-Z0-9_-]+$/;
   if (!opts.girl || !safeId.test(opts.girl)) {
@@ -144,9 +152,9 @@ function validateOpts(opts) {
   if (!fs.existsSync(inDir) || !fs.statSync(inDir).isDirectory()) {
     throw new Error(`input directory not found: ${inDir}`);
   }
-  const missing = MOODS.filter((m) => !fs.existsSync(path.join(inDir, `${m}.png`)));
+  const missing = MOODS.filter((m) => !resolveMoodFile(inDir, m));
   if (missing.length) {
-    throw new Error(`missing input mood PNG(s) in ${inDir}: ${missing.map((m) => `${m}.png`).join(', ')}`);
+    throw new Error(`missing input mood image(s) in ${inDir}: ${missing.map((m) => `${m}.{png,jpg,jpeg}`).join(', ')}`);
   }
   return { ...opts, inDir };
 }
@@ -285,7 +293,7 @@ const RENDERER_RUNTIME = `(() => {
       const r = data[p], g = data[p + 1], b = data[p + 2];
       const mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
       const mx = r > g ? (r > b ? r : b) : (g > b ? g : b);
-      return mn >= 246 && (mx - mn) <= 10;
+      return mn >= 242 && (mx - mn) <= 14;
     };
 
     for (let i = 0; i < n; i++) {
@@ -315,15 +323,20 @@ const RENDERER_RUNTIME = `(() => {
 
       if (tail < 40) continue;
 
-      let sumX = 0, sumY = 0, sumR = 0, sumG = 0, sumB = 0;
+      let sumX = 0, sumY = 0, sumR = 0, sumG = 0, sumB = 0, pureCount = 0;
       for (let k = 0; k < tail; k++) {
         const idx = queue[k];
         const x = idx % w;
         const y = (idx - x) / w;
         const p = idx * 4;
+        const r = data[p], g = data[p + 1], b = data[p + 2];
+        const mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
+        const mx = r > g ? (r > b ? r : b) : (g > b ? g : b);
+        if (mn >= 252 && (mx - mn) <= 6) pureCount++;
         sumX += x; sumY += y;
-        sumR += data[p]; sumG += data[p + 1]; sumB += data[p + 2];
+        sumR += r; sumG += g; sumB += b;
       }
+      if (pureCount / tail < 0.35) continue;
       const cx = sumX / tail;
       const cy = sumY / tail;
 
@@ -341,7 +354,7 @@ const RENDERER_RUNTIME = `(() => {
       }
       const varR = ssR / tail, varG = ssG / tail, varB = ssB / tail;
       const maxVar = Math.max(varR, varG, varB);
-      if (varR + varG + varB > 7.5 || maxVar > 4.0) continue;
+      if (varR + varG + varB > 26.0 || maxVar > 12.0) continue;
 
       let borderTotal = 0, borderDark = 0;
       for (let k = 0; k < tail; k++) {
@@ -895,7 +908,7 @@ async function main() {
     let faceStyleCss = '';
     for (let idx = 0; idx < MOODS.length; idx++) {
       const mood = MOODS[idx];
-      const inFile = path.join(opts.inDir, `${mood}.png`);
+      const inFile = resolveMoodFile(opts.inDir, mood);
       const job = {
         mood,
         idx,

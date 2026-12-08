@@ -598,7 +598,7 @@
 
   (window.CastRoster = window.CastRoster || {}).yuki = {
     name: 'Yuki', title: 'Prism Tactical AI', kind: 'girl', voice: { pitch: 1.12, rate: 0.95, slot: 0 },
-    faceStyle: '--fw:165%;--fl:-35%;--ft:-3%',
+    faceStyle: '--fw:150%;--fl:-25%;--ft:-3%',
     sprites: {
       corner: {
         normal: 'images/yuki/default/corner_normal.webp',
@@ -606,8 +606,8 @@
         wink: 'images/yuki/default/corner_wink.webp',
         oops: 'images/yuki/default/corner_oops.webp',
         sad: 'images/yuki/default/corner_sad.webp',
-        thinking: 'images/yuki/default/corner_wink.webp',
-        special: 'images/yuki/default/corner_shy.webp',
+        thinking: 'images/yuki/default/corner_thinking.webp',
+        special: 'images/yuki/default/corner_special.webp',
         hype: 'images/yuki/default/corner_hype.webp',
         smug: 'images/yuki/default/corner_smug.webp',
         shock: 'images/yuki/default/corner_shock.webp',
@@ -620,7 +620,7 @@
         oops: 'images/yuki/default/full_oops.webp',
         sad: 'images/yuki/default/full_sad.webp',
         thinking: 'images/yuki/default/full_thinking.webp',
-        special: 'images/yuki/default/full_happy.webp',
+        special: 'images/yuki/default/full_special.webp',
         hype: 'images/yuki/default/full_hype.webp',
         smug: 'images/yuki/default/full_smug.webp',
         shock: 'images/yuki/default/full_shock.webp',
@@ -630,8 +630,8 @@
     skins: {
       default: {
         name: 'Default',
-        subtitle: 'Tactical Uniform',
-        faceStyle: '--fw:165%;--fl:-35%;--ft:-3%',
+        subtitle: 'Tactical Coat',
+        faceStyle: '--fw:150%;--fl:-25%;--ft:-3%',
         sprites: {
           corner: {
             normal: 'images/yuki/default/corner_normal.webp',
@@ -639,8 +639,8 @@
             wink: 'images/yuki/default/corner_wink.webp',
             oops: 'images/yuki/default/corner_oops.webp',
             sad: 'images/yuki/default/corner_sad.webp',
-            thinking: 'images/yuki/default/corner_wink.webp',
-            special: 'images/yuki/default/corner_shy.webp',
+            thinking: 'images/yuki/default/corner_thinking.webp',
+            special: 'images/yuki/default/corner_special.webp',
             hype: 'images/yuki/default/corner_hype.webp',
             smug: 'images/yuki/default/corner_smug.webp',
             shock: 'images/yuki/default/corner_shock.webp',
@@ -653,7 +653,7 @@
             oops: 'images/yuki/default/full_oops.webp',
             sad: 'images/yuki/default/full_sad.webp',
             thinking: 'images/yuki/default/full_thinking.webp',
-            special: 'images/yuki/default/full_happy.webp',
+            special: 'images/yuki/default/full_special.webp',
             hype: 'images/yuki/default/full_hype.webp',
             smug: 'images/yuki/default/full_smug.webp',
             shock: 'images/yuki/default/full_shock.webp',

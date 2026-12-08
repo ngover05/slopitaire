@@ -565,7 +565,7 @@
 
   (window.CastRoster = window.CastRoster || {}).mio = {
     name: 'Mio', title: 'Shy Soundscape', kind: 'girl', voice: { pitch: 1.18, rate: 0.92, slot: 3 },
-    faceStyle: '--fw:160%;--fl:-30%;--ft:-3%',
+    faceStyle: '--fw:150%;--fl:-24%;--ft:-3%',
     sprites: {
       corner: {
         normal: 'images/mio/default/corner_normal.webp',
@@ -573,7 +573,7 @@
         wink: 'images/mio/default/corner_wink.webp',
         oops: 'images/mio/default/corner_oops.webp',
         sad: 'images/mio/default/corner_sad.webp',
-        thinking: 'images/mio/default/corner_wink.webp',
+        thinking: 'images/mio/default/corner_thinking.webp',
         special: 'images/mio/default/corner_special.webp',
         hype: 'images/mio/default/corner_hype.webp',
         smug: 'images/mio/default/corner_smug.webp',
@@ -587,7 +587,7 @@
         oops: 'images/mio/default/full_oops.webp',
         sad: 'images/mio/default/full_sad.webp',
         thinking: 'images/mio/default/full_thinking.webp',
-        special: 'images/mio/default/full_happy.webp',
+        special: 'images/mio/default/full_special.webp',
         hype: 'images/mio/default/full_hype.webp',
         smug: 'images/mio/default/full_smug.webp',
         shock: 'images/mio/default/full_shock.webp',
@@ -598,7 +598,7 @@
       default: {
         name: 'Default',
         subtitle: 'Cozy Cardigan',
-        faceStyle: '--fw:160%;--fl:-30%;--ft:-3%',
+        faceStyle: '--fw:150%;--fl:-24%;--ft:-3%',
         sprites: {
           corner: {
             normal: 'images/mio/default/corner_normal.webp',
@@ -606,7 +606,7 @@
             wink: 'images/mio/default/corner_wink.webp',
             oops: 'images/mio/default/corner_oops.webp',
             sad: 'images/mio/default/corner_sad.webp',
-            thinking: 'images/mio/default/corner_wink.webp',
+            thinking: 'images/mio/default/corner_thinking.webp',
             special: 'images/mio/default/corner_special.webp',
             hype: 'images/mio/default/corner_hype.webp',
             smug: 'images/mio/default/corner_smug.webp',
@@ -620,7 +620,7 @@
             oops: 'images/mio/default/full_oops.webp',
             sad: 'images/mio/default/full_sad.webp',
             thinking: 'images/mio/default/full_thinking.webp',
-            special: 'images/mio/default/full_happy.webp',
+            special: 'images/mio/default/full_special.webp',
             hype: 'images/mio/default/full_hype.webp',
             smug: 'images/mio/default/full_smug.webp',
             shock: 'images/mio/default/full_shock.webp',
@@ -631,7 +631,7 @@
       casual: {
         name: 'Casual',
         subtitle: 'Clover Pinafore',
-        faceStyle: '--fw:150%;--fl:-27%;--ft:-3%',
+        faceStyle: '--fw:150%;--fl:-22%;--ft:-3%',
         sprites: {
           corner: {
             normal: 'images/mio/casual/corner_normal.webp',
@@ -697,7 +697,7 @@
       christmas: {
         name: 'Christmas',
         subtitle: 'Hearthside Eve',
-        faceStyle: '--fw:150%;--fl:-31%;--ft:-3%',
+        faceStyle: '--fw:150%;--fl:-25%;--ft:-3%',
         sprites: {
           corner: {
             normal: 'images/mio/christmas/corner_normal.webp',

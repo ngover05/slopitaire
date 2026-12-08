@@ -598,16 +598,16 @@
 
   (window.CastRoster = window.CastRoster || {}).rin = {
     name: 'Rin', title: 'Rival Cyber Ace', kind: 'girl', voice: { pitch: 1.08, rate: 1.0, slot: 2 },
-    faceStyle: '--fw:152%;--fl:-14%;--ft:-3%',
+    faceStyle: '--fw:150%;--fl:-26%;--ft:-3%',
     sprites: {
       corner: {
         normal: 'images/rin/default/corner_normal.webp',
         happy: 'images/rin/default/corner_happy.webp',
         wink: 'images/rin/default/corner_wink.webp',
-        oops: 'images/rin/default/corner_flustered.webp',
+        oops: 'images/rin/default/corner_oops.webp',
         sad: 'images/rin/default/corner_sad.webp',
-        thinking: 'images/rin/default/corner_angry.webp',
-        special: 'images/rin/default/corner_angry.webp',
+        thinking: 'images/rin/default/corner_thinking.webp',
+        special: 'images/rin/default/corner_special.webp',
         hype: 'images/rin/default/corner_hype.webp',
         smug: 'images/rin/default/corner_smug.webp',
         shock: 'images/rin/default/corner_shock.webp',
@@ -620,7 +620,7 @@
         oops: 'images/rin/default/full_oops.webp',
         sad: 'images/rin/default/full_sad.webp',
         thinking: 'images/rin/default/full_thinking.webp',
-        special: 'images/rin/default/full_oops.webp',
+        special: 'images/rin/default/full_special.webp',
         hype: 'images/rin/default/full_hype.webp',
         smug: 'images/rin/default/full_smug.webp',
         shock: 'images/rin/default/full_shock.webp',
@@ -630,17 +630,17 @@
     skins: {
       default: {
         name: 'Default',
-        subtitle: 'Rival Sailor',
-        faceStyle: '--fw:152%;--fl:-14%;--ft:-3%',
+        subtitle: 'Esports Captain',
+        faceStyle: '--fw:150%;--fl:-26%;--ft:-3%',
         sprites: {
           corner: {
             normal: 'images/rin/default/corner_normal.webp',
             happy: 'images/rin/default/corner_happy.webp',
             wink: 'images/rin/default/corner_wink.webp',
-            oops: 'images/rin/default/corner_flustered.webp',
+            oops: 'images/rin/default/corner_oops.webp',
             sad: 'images/rin/default/corner_sad.webp',
-            thinking: 'images/rin/default/corner_angry.webp',
-            special: 'images/rin/default/corner_angry.webp',
+            thinking: 'images/rin/default/corner_thinking.webp',
+            special: 'images/rin/default/corner_special.webp',
             hype: 'images/rin/default/corner_hype.webp',
             smug: 'images/rin/default/corner_smug.webp',
             shock: 'images/rin/default/corner_shock.webp',
@@ -653,7 +653,7 @@
             oops: 'images/rin/default/full_oops.webp',
             sad: 'images/rin/default/full_sad.webp',
             thinking: 'images/rin/default/full_thinking.webp',
-            special: 'images/rin/default/full_oops.webp',
+            special: 'images/rin/default/full_special.webp',
             hype: 'images/rin/default/full_hype.webp',
             smug: 'images/rin/default/full_smug.webp',
             shock: 'images/rin/default/full_shock.webp',
