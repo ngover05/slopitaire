@@ -219,7 +219,7 @@ function toggleAutoPause() {
   PopupFX?.pill(
     autoPaused ? '⏸' : '▶',
     autoPaused ? 'AUTOPILOT PAUSED' : 'AUTOPILOT ACTIVE',
-    autoPaused ? 'CLICK ◈ AUTO TO RESUME' : 'STEADY PACE ENGAGED',
+    autoPaused ? 'CLICK ◈ AUTO TO RESUME' : 'PLAYING AT A STEADY PACE',
     autoPaused ? 'amber' : 'emerald',
     { always: true }
   );

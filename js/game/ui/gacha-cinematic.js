@@ -149,12 +149,12 @@ const GachaCinematic = (() => {
 
     const { counts, html } = GachaSpotlight.buildSummaryBadges(results);
     if ($('#gtSummaryKicker')) {
-      $('#gtSummaryKicker').textContent = session.replay ? '🎬 PRISM REPLAY // COMPLETE' : '◈ PRISM WARP // COMPLETE';
+      $('#gtSummaryKicker').textContent = session.replay ? '🎬 REPLAY // COMPLETE' : '◈ PRISM WARP // COMPLETE';
     }
     if ($('#gtSummaryTitle')) {
       $('#gtSummaryTitle').textContent = counts.ssr > 0
-        ? (counts.ssr > 1 ? `★ ${counts.ssr}× SSR SUPERNOVA JACKPOT!! ★` : '★ SSR PRISM JACKPOT!! ★')
-        : counts.sr > 0 ? '✦ SUPER RARE RESONANCE! ✦' : 'PRISM SIGNALS ACQUIRED';
+        ? (counts.ssr > 1 ? `★ ${counts.ssr}× SSR JACKPOT!! ★` : '★ SSR JACKPOT!! ★')
+        : counts.sr > 0 ? '✦ SUPER RARE! ✦' : 'PULL RESULTS';
     }
     if ($('#gtSummaryChips')) $('#gtSummaryChips').innerHTML = html;
 
@@ -346,12 +346,12 @@ const GachaCinematic = (() => {
     $('#btnTheaterDone')?.classList.add('hidden');
     if ($('#gtTickerTop')) {
       $('#gtTickerTop').textContent = replay
-        ? '🎬 PRISM REPLAY // DIMENSIONAL WARP RECONSTRUCTION 🎬'
-        : `◈ PRISM DIMENSIONAL WARP // ${count === 1 ? 'SOLO VECTOR' : `${count}× ORBITAL BARRAGE`} ◈`;
+        ? '🎬 PRISM WARP // REPLAY 🎬'
+        : `◈ PRISM WARP // ${count === 1 ? 'SINGLE PULL' : `${count}× PULL`} ◈`;
     }
-    if ($('#gtChargeReadout')) $('#gtChargeReadout').textContent = count === 1 ? 'LOCKING PRISM VECTOR…' : `CONVERGING ${count} PRISM SIGNALS…`;
+    if ($('#gtChargeReadout')) $('#gtChargeReadout').textContent = count === 1 ? 'PULLING…' : `PULLING ${count} CARDS…`;
     if ($('#gtSummaryKicker')) $('#gtSummaryKicker').textContent = '◈ PRISM WARP // UNSEALING';
-    if ($('#gtSummaryTitle')) $('#gtSummaryTitle').textContent = count === 1 ? 'UNSEALING PRISM CORE' : 'TAP CARDS OR WATCH REVEAL';
+    if ($('#gtSummaryTitle')) $('#gtSummaryTitle').textContent = count === 1 ? 'REVEALING…' : 'TAP CARDS OR WATCH REVEAL';
     if ($('#gtSummaryChips')) $('#gtSummaryChips').innerHTML = '';
   }
 
@@ -407,8 +407,8 @@ const GachaCinematic = (() => {
         if (arenaLaunched || !session?.inProgress) return;
         theater.dataset.phase = 'fakeout';
         theater.dataset.tier = bestRarity;
-        if ($('#gtTickerTop')) $('#gtTickerTop').textContent = '⚠ ANOMALY DETECTED // PRISM OVERLOAD — RARITY BREAK!! ⚠';
-        if ($('#gtChargeReadout')) $('#gtChargeReadout').textContent = bestRarity === 'ssr' ? '★ CRITICAL OVERLOAD // SSR DETECTED!! ★' : '✦ RESONANCE SURGE // SR+!! ✦';
+        if ($('#gtTickerTop')) $('#gtTickerTop').textContent = '⚠ WAIT // RARITY UPGRADE!! ⚠';
+        if ($('#gtChargeReadout')) $('#gtChargeReadout').textContent = bestRarity === 'ssr' ? '★ SSR INCOMING!! ★' : '✦ SR OR BETTER!! ✦';
         Sound.sfx?.cutin?.();
         Sound.sfx?.aceIgnition?.();
         FX?.supernova?.(innerWidth * 0.5, innerHeight * 0.5, bestRarity);
@@ -416,8 +416,8 @@ const GachaCinematic = (() => {
     } else {
       schedule(() => {
         if (arenaLaunched || !session?.inProgress || !$('#gtChargeReadout')) return;
-        if (bestRarity === 'ssr') $('#gtChargeReadout').textContent = '★ GOLDEN SUPERNOVA LOCKED!! ★';
-        else if (bestRarity === 'sr') $('#gtChargeReadout').textContent = '✦ HIGH-ENERGY RESONANCE! ✦';
+        if (bestRarity === 'ssr') $('#gtChargeReadout').textContent = '★ GOLD! SSR INCOMING!! ★';
+        else if (bestRarity === 'sr') $('#gtChargeReadout').textContent = '✦ SOMETHING RARE! ✦';
       }, Math.round(warpMs * 0.62));
     }
 

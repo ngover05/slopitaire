@@ -60,11 +60,11 @@ function peakPlay(i, opts = {}) {
     const ms = comboMilestones(cx.prevChain, willWin);
     const pm = progressMoments(willWin);
     if (!willWin) {
-      if (peak) PopupFX?.banner(`PEAK ${peaksDone} / 3 CONQUERED`, 'PEAK CLEARED', 'gold', true);
+      if (peak) PopupFX?.banner(`PEAK ${peaksDone} / 3 CLEARED`, 'PEAK CLEARED', 'gold', true);
       else if (comboBanner(ms)) { /* combo promotion took the banner */ }
       else if (pm.hitAlmost) PopupFX?.banner('LAST SUMMIT IN REACH', 'FINAL STRETCH', 'gold', true);
       else if (pm.hitHalfway) PopupFX?.banner(`${cleared} / 28 CLEARED`, 'HALFWAY', 'amber', true);
-      else if (cx.wasClutchPop) PopupFX?.banner('LAST-SECOND EXTENSION', 'CLUTCH SAVE', 'amber', true);
+      else if (cx.wasClutchPop) PopupFX?.banner('JUST IN TIME', 'CLUTCH SAVE', 'amber', true);
 
       if (ms.crossedHigh) PopupFX?.stamp('UNREAL!', 'hype', 'gold', true);
       else if (ms.crossed(20) || peak || pm.hitAlmost) PopupFX?.stamp("LET'S GO!", 'cheer', 'gold', true);

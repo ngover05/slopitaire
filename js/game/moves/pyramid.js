@@ -47,8 +47,8 @@ function pyramidRemove(refs, opts = {}) {
   tempoFloat(at, cx);
 
   const removed = 28 - pyrLeft();
-  PopupFX?.award('pyrFirst', '🔺', 'FIRST PAIR', 'THE PYRAMID CRACKS', 'emerald');
-  if (rows.length) PopupFX?.award('pyrRow', '⚡', 'FIRST ROW DOWN', 'BASE OF THE PYRAMID BROKEN', 'emerald');
+  PopupFX?.award('pyrFirst', '🔺', 'FIRST PAIR', 'THE PYRAMID IS OPEN', 'emerald');
+  if (rows.length) PopupFX?.award('pyrRow', '⚡', 'FIRST ROW DOWN', 'BOTTOM ROW CLEARED', 'emerald');
   if (removed >= 14) PopupFX?.award('pyrHalf', '🔺', 'HALF PYRAMID (14/28)', 'HALFWAY TO THE SUMMIT', 'amber');
   if (!willWin && pyrExposed(0) && removed === 27) PopupFX?.award('pyrSummit', '⛰', 'SUMMIT EXPOSED', 'ONE CARD TO GO', 'gold');
   if (king) PopupFX?.award('pyrKing', '♛', 'KING SOLO', 'KINGS LEAVE ALONE', 'amber');
@@ -61,11 +61,11 @@ function pyramidRemove(refs, opts = {}) {
     ms = comboMilestones(cx.prevChain, willWin);
     pm = progressMoments(willWin);
     if (!willWin) {
-      if (rows.length) PopupFX?.banner(`ROW ${7 - rows[0]} DISMANTLED`, 'ROW CLEAR', 'gold', true);
+      if (rows.length) PopupFX?.banner(`ROW ${7 - rows[0]} CLEARED`, 'ROW CLEAR', 'gold', true);
       else if (comboBanner(ms)) { /* combo promotion took the banner */ }
       else if (pm.hitAlmost) PopupFX?.banner('SUMMIT IN SIGHT', 'FINAL STRETCH', 'gold', true);
       else if (pm.hitHalfway) PopupFX?.banner(`${removed} / 28 CLEARED`, 'HALFWAY', 'amber', true);
-      else if (cx.wasClutchPop) PopupFX?.banner('LAST-SECOND EXTENSION', 'CLUTCH SAVE', 'amber', true);
+      else if (cx.wasClutchPop) PopupFX?.banner('JUST IN TIME', 'CLUTCH SAVE', 'amber', true);
       else if (king) PopupFX?.banner('THIRTEEN ON ITS OWN', 'KING SOLO', 'amber', false);
 
       if (ms.crossedHigh) PopupFX?.stamp('UNREAL!', 'hype', 'gold', true);

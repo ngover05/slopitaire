@@ -568,7 +568,7 @@ const SpotifyPKCE = (() => {
       const handlePayload = (d) => {
         if (!d || d.type !== 'slopitaire:spotify-callback') return;
         if (d.state && !constantTimeEqual(String(d.state), stateToken)) {
-          finish(new Error('Spotify OAuth state mismatch — please try again.'));
+          finish(new Error('Spotify OAuth state mismatch. Please try again.'));
           return;
         }
         if (!d.ok || d.error || !d.code) {

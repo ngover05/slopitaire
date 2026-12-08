@@ -78,7 +78,7 @@ function renderStartBar() {
     bar.innerHTML =
       `<div class="sab-left">` +
       `<span class="sab-guest-dot" aria-hidden="true"></span>` +
-      `<span class="sab-guest-text">Guest mode — local progress</span>` +
+      `<span class="sab-guest-text">Guest mode · local progress</span>` +
       `</div>` +
       `<div class="sab-right">` +
       `<button type="button" class="btn acct-mini-btn acct-setup-pill" id="sabSetup">Setup required</button>` +
@@ -90,7 +90,7 @@ function renderStartBar() {
   bar.innerHTML =
     `<div class="sab-left">` +
     `<span class="sab-guest-dot" aria-hidden="true"></span>` +
-    `<span class="sab-guest-text">Guest mode — local progress</span>` +
+    `<span class="sab-guest-text">Guest mode · local progress</span>` +
     `</div>` +
     `<div class="sab-right">` +
     `<button type="button" class="btn google-btn compact" id="sabSignIn" ${accountState.signingIn ? 'disabled' : ''}>${GOOGLE_G_SVG}<span>${accountState.signingIn ? 'Signing in…' : 'Sign in with Google'}</span></button>` +
@@ -167,7 +167,7 @@ function renderSettingsSection(container) {
   } else {
     const subtitle = unconfigured
       ? 'Google Sync not configured (.env)'
-      : (!accountState.online ? 'Sync server unreachable — guest progress saved locally' : 'Guest mode — progress saved locally on this device');
+      : (!accountState.online ? 'Sync server unreachable. Guest progress saved locally' : 'Guest mode. Progress saved locally on this device');
     topHtml =
       `<span class="acct-guest-emblem">${GOOGLE_G_SVG}</span>` +
       `<div class="acct-info">` +

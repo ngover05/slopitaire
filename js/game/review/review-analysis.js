@@ -82,7 +82,7 @@ function diffSnaps(a, b) {
 }
 function groupLabel(g, variant) {
   const n = g.ids.length;
-  const cs = n > 1 ? `${cardName(g.ids[0])}–${cardName(g.ids[n - 1])}` : cardName(g.ids[0]);
+  const cs = n > 1 ? `${cardName(g.ids[0])} to ${cardName(g.ids[n - 1])}` : cardName(g.ids[0]);
   return `${cs} → ${pileName(g.to, variant)}`;
 }
 function moveLabel(d, variant) {

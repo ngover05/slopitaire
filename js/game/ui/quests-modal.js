@@ -77,7 +77,7 @@ function syncQuestBadges() {
   const badge = $('#questsBadge');
   if (badge) { badge.textContent = left ? String(left) : ''; badge.classList.toggle('hidden', !left); }
   const btn = $('#btnQuests');
-  if (btn) btn.title = left ? `Daily quests (Q) — ${left} left today` : 'Daily quests (Q) — all cleared ✓';
+  if (btn) btn.title = left ? `Daily quests (Q): ${left} left today` : 'Daily quests (Q): all cleared ✓';
   const chip = $('#startQuestsCount');
   if (chip) { chip.textContent = left ? String(left) : '✓'; chip.classList.remove('hidden'); }
 }

@@ -36,7 +36,7 @@ const SCHEMA = [
     { key: 'voice', label: 'Voice lines', type: 'toggle', hint: () => voiceHint() },
     { key: 'voiceLang', label: 'Voice language', type: 'seg', options: [['ja', '日本語'], ['en', 'English']], hint: 'Bubbles stay readable either way.' },
     { key: 'voiceVol', label: 'Voice volume', type: 'range' },
-    { key: 'cutins', label: 'Anime cut-ins', type: 'toggle', hint: 'Dramatic splash for combo surges, full suits and victory.' },
+    { key: 'cutins', label: 'Anime cut-ins', type: 'toggle', hint: 'A big splash for combo surges, full suits and wins.' },
   ] },
   { title: 'Audio', items: [
     { key: 'muted', label: 'Mute everything', type: 'toggle' },
@@ -167,17 +167,17 @@ function themeHint() {
 
 function voiceHint() {
   if (Voice.hasClips(settings.companion) || Cast.get(settings.companion).kind === 'cat') return 'Every partner has their own recorded voice.';
-  if (!Voice.supported) return 'Your browser has no speech voices — bubbles only.';
+  if (!Voice.supported) return 'Your browser has no speech voices, so you get bubbles only.';
   if (settings.voiceLang === 'ja' && !Voice.available('ja')) return "Uses your browser's voices. No Japanese voice found, so English is used.";
   return "Uses your browser's built-in voices (Chrome & Edge sound best).";
 }
 
 function outfitHint() {
   const c = Cast.get(settings.companion);
-  if (!c || c.kind !== 'girl') return `Cyber Lucky Neko — browse outfits for all ${Cast.girlKeys.length} companions.`;
+  if (!c || c.kind !== 'girl') return `Cyber Lucky Neko. Browse outfits for all ${Cast.girlKeys.length} companions.`;
   const activeKey = skinFor(c.key);
   const s = c.getSkin ? c.getSkin(activeKey) : null;
-  return s ? `${c.name}: ${s.name}${s.subtitle ? ' — ' + s.subtitle : ''}` : `${c.name}: Default`;
+  return s ? `${c.name}: ${s.name}${s.subtitle ? ' · ' + s.subtitle : ''}` : `${c.name}: Default`;
 }
 
 function renderSettingsOutfitRow(row) {
@@ -201,7 +201,7 @@ function renderSettingsOutfitRow(row) {
       const locked = typeof Gacha !== 'undefined' && Gacha.isSkinUnlocked && !Gacha.isSkinUnlocked(c.key, sk);
       if (locked) {
         Sound.sfx.click?.();
-        toast('Locked — pull or craft in Prism Gacha! 🎰');
+        toast('Locked. Pull or craft in Prism Gacha! 🎰');
         window.openGachaModal?.('banner');
         return;
       }
@@ -319,7 +319,7 @@ function buildThemeGrid(onPick) {
     btn.className = 'theme-opt' + (active ? ' on' : '');
     btn.dataset.themeKey = k;
     btn.dataset.tone = tone;
-    btn.title = `${T.name} — ${T.tagline}`;
+    btn.title = `${T.name}: ${T.tagline}`;
     btn.setAttribute('aria-label', `Theme: ${T.name} (${toneLabel})`);
     btn.setAttribute('aria-pressed', String(active));
     btn.style.setProperty('--sw-bg1', bg1);
@@ -389,7 +389,7 @@ function makeDeckPicker(kind, map, currentKey, gridClass, optClass, buildThumb) 
     b.type = 'button';
     b.className = `deck-opt ${optClass}` + (active ? ' on' : '') + (unlocked ? '' : ' is-locked');
     b.dataset.deck = k;
-    b.title = unlocked ? item.name : `${item.name} (Locked — ${craftCost}✧)`;
+    b.title = unlocked ? item.name : `${item.name} (Locked · ${craftCost}✧)`;
     b.setAttribute('aria-label', unlocked ? `Card ${kind}: ${item.name}` : `Card ${kind}: ${item.name} (Locked, ${craftCost} Shards)`);
     b.setAttribute('aria-pressed', String(active));
     const thumb = buildThumb(k, item);
@@ -443,7 +443,7 @@ function makeDeckPicker(kind, map, currentKey, gridClass, optClass, buildThumb) 
           window.openGachaModal?.('banner');
         }
       } else {
-        toast(`Locked (${shards}/${craftCost} ✧) — pull in Prism Gacha! 🎰`);
+        toast(`Locked (${shards}/${craftCost} ✧). Pull in Prism Gacha! 🎰`);
         window.openGachaModal?.('banner');
       }
     };

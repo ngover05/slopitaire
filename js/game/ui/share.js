@@ -51,7 +51,7 @@ async function shareGame(btn) {
   if (!text) return;
   Sound.sfx.click?.();
   const ok = await copyText(text);
-  toast(ok ? 'Result copied — paste it anywhere ♡' : 'Could not copy to the clipboard');
+  toast(ok ? 'Result copied. Paste it anywhere ♡' : 'Could not copy to the clipboard');
   if (ok && btn) {
     const label = btn.dataset.label || btn.textContent;
     btn.dataset.label = label;

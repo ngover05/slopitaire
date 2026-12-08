@@ -422,7 +422,7 @@ window.SpotifyUI = (() => {
     if (webDev && webDev.id) {
       callSpotify('selectDevice', webDev.id, true);
     } else {
-      notifyToast('Web player is still connecting — try Refresh in a moment');
+      notifyToast('Web player is still connecting. Try Refresh in a moment');
     }
   }
 
@@ -430,7 +430,7 @@ window.SpotifyUI = (() => {
     if (st.auth?.configured || st.auth?.clientId) {
       callSpotify('signIn');
     } else {
-      notifyToast('Spotify is not configured — set SPOTIFY_CLIENT_ID');
+      notifyToast('Spotify is not configured. Set SPOTIFY_CLIENT_ID');
     }
   }
 
@@ -473,7 +473,7 @@ window.SpotifyUI = (() => {
     if (mode === 'account' && track) {
       label = track.name || 'Spotify';
       const artNames = formatArtists(track.artists);
-      title = `${track.name}${artNames ? ' — ' + artNames : ''} · Spotify Music Deck (P)`;
+      title = `${track.name}${artNames ? ' · ' + artNames : ''} · Spotify Music Deck (P)`;
     } else if (mode === 'embed' && embedActive) {
       label = st.embed?.title || 'Quick Embed';
       title = `${label} (Quick Embed) · Spotify Music Deck (P)`;
@@ -946,7 +946,7 @@ window.SpotifyUI = (() => {
       '<div class="sp-empty">' +
         '<div class="sp-empty-ic">🎧</div>' +
         '<div class="sp-empty-title">Bring your own soundtrack</div>' +
-        '<div class="sp-muted">Connect your Spotify account for full playback &amp; playlists, or paste any link in Quick Embed — zero setup needed.</div>' +
+        '<div class="sp-muted">Connect your Spotify account for full playback &amp; playlists, or paste any link in Quick Embed with no setup.</div>' +
         '<div class="sp-empty-actions">' +
           `<button type="button" class="btn sp-mini-btn sp-green-btn" data-sp-empty="connect" ${signingIn ? 'disabled' : ''}>${signingIn ? 'Connecting…' : 'Connect Spotify Account'}</button>` +
           '<button type="button" class="btn sp-mini-btn" data-sp-empty="embed">Paste Link / Presets</button>' +
@@ -1140,7 +1140,7 @@ window.SpotifyUI = (() => {
         '<div class="sp-empty">' +
           '<div class="sp-empty-ic">🔎</div>' +
           '<div class="sp-empty-title">Search Spotify Catalog</div>' +
-          '<div class="sp-muted">Connect your Spotify account to search songs, playlists, and albums — or drop any link in Quick Embed.</div>' +
+          '<div class="sp-muted">Connect your Spotify account to search songs, playlists, and albums, or paste any link in Quick Embed.</div>' +
           '<div class="sp-empty-actions">' +
             `<button type="button" class="btn sp-mini-btn sp-green-btn" data-sp-sr-act="connect" ${signingIn ? 'disabled' : ''}>${signingIn ? 'Connecting…' : 'Connect Spotify'}</button>` +
             '<button type="button" class="btn sp-mini-btn" data-sp-sr-act="embed">Quick Embed</button>' +
@@ -1328,7 +1328,7 @@ window.SpotifyUI = (() => {
       : '';
 
     const hintHtml = !activeUri
-      ? '<div class="sp-muted">Pick a Prism Vibe preset or paste any Spotify track, album, or playlist link above — plays free without login.</div>'
+      ? '<div class="sp-muted">Pick a Prism Vibe preset or paste any Spotify track, album, or playlist link above. It plays free without login.</div>'
       : '';
 
     // Never touch embedHost (#spEmbedHost) — only update #spEmbedMeta!
@@ -1370,7 +1370,7 @@ window.SpotifyUI = (() => {
     if (mode === 'account' && track) {
       const artists = formatArtists(track.artists);
       return {
-        hint: `${st.playback?.isPlaying ? 'Playing' : 'Paused'}: ${track.name}${artists ? ' — ' + artists : ''}`,
+        hint: `${st.playback?.isPlaying ? 'Playing' : 'Paused'}: ${track.name}${artists ? ' · ' + artists : ''}`,
         btnLabel: '🎧 Open Spotify Deck',
       };
     }
@@ -1383,7 +1383,7 @@ window.SpotifyUI = (() => {
     if (st?.auth?.signedIn) {
       const name = pickUserName(st.auth.user) || 'Spotify Account';
       return {
-        hint: `Connected as ${name} — open the deck to pick a playlist or device.`,
+        hint: `Connected as ${name}. Open the deck to pick a playlist or device.`,
         btnLabel: '🎧 Open Spotify Deck',
       };
     }

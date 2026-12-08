@@ -114,15 +114,15 @@ function moveCards(src, idx, dst, opts = {}) {
       const fTag = flippedRank === 1 || flippedRank >= 11 ? `+${flipPts}` : 'REVEAL';
       PopupFX?.float(srcEl, fMain, { kind: 'flip', tag: fTag, important: true });
     }
-    if (clearedCol) PopupFX?.float(slotEl(src), '⚡ COLUMN CLEAR!', { kind: 'clear', tag: 'OPEN LANE', important: true });
+    if (clearedCol) PopupFX?.float(slotEl(src), '⚡ COLUMN CLEAR!', { kind: 'clear', tag: 'OPEN COLUMN', important: true });
     if (wasClutchPop || !retreating) tempoFloat(dstEl, cx);
   }
 
   const totalFound = G.found.reduce((s, p) => s + p.length, 0);
-  if (totalFound >= 1) PopupFX?.award('found1', '◈', 'FIRST FOUNDATION', '1 / 52 ARCHIVED', 'emerald');
+  if (totalFound >= 1) PopupFX?.award('found1', '◈', 'FIRST FOUNDATION', '1 / 52 HOME', 'emerald');
   if (totalFound >= 13) PopupFX?.award('found13', '◈', '25% CLEARED (13/52)', 'QUARTER DECK HOME', 'emerald');
-  if (totalFound >= 26) PopupFX?.award('found26', '⚡', 'HALFWAY THERE (26/52)', '50% DECK ARCHIVED', 'amber');
-  if (totalFound >= 39) PopupFX?.award('found39', '🔥', 'FINAL STRETCH (39/52)', '75% DECK ARCHIVED', 'gold');
+  if (totalFound >= 26) PopupFX?.award('found26', '⚡', 'HALFWAY THERE (26/52)', 'HALF THE DECK HOME', 'amber');
+  if (totalFound >= 39) PopupFX?.award('found39', '🔥', 'FINAL STRETCH (39/52)', 'THREE QUARTERS HOME', 'gold');
   for (const ms of [250, 500, 1000, 2500, 5000]) {
     if (G.score >= ms) PopupFX?.award('score_' + ms, '★', 'SCORE MILESTONE', `${ms.toLocaleString()} PTS`, ms >= 1000 ? 'gold' : 'amber');
   }
@@ -136,10 +136,10 @@ function moveCards(src, idx, dst, opts = {}) {
     }
     if (mov.length >= 5) PopupFX?.award('fullStack', '❖', 'FULL STACK TRANSFER', `${mov.length} CARDS AT ONCE`, 'violet');
     if (flipped && src.t === 'tab' && sp.every((c) => c.up)) {
-      PopupFX?.award('colUnlock_' + src.i, '🔓', 'COLUMN UNLOCKED', `LANE ${src.i + 1} UNLOCKED`, 'emerald');
+      PopupFX?.award('colUnlock_' + src.i, '🔓', 'COLUMN UNLOCKED', `COLUMN ${src.i + 1} OPEN`, 'emerald');
     }
     if (G.tab.filter((p) => p.length && p[0].up && p[0].rank === 13).length >= 4) {
-      PopupFX?.award('fourKings', '♛', 'FOUR KINGS ANCHORED', 'ROYAL QUAD FORMATION', 'gold');
+      PopupFX?.award('fourKings', '♛', 'FOUR KINGS ANCHORED', 'ALL FOUR KINGS DOWN', 'gold');
     }
 
     if (dst.t === 'found' && !reHome) {
@@ -159,15 +159,15 @@ function moveCards(src, idx, dst, opts = {}) {
 
     if (!willWin) {
       // Layer 3: Sub-HUD Kinetic Callout Banner
-      if (suitCompleted) PopupFX?.banner('13 / 13 HARMONIZED', 'SUIT COMPLETE', 'gold', true);
+      if (suitCompleted) PopupFX?.banner('13 / 13 HOME', 'SUIT COMPLETE', 'gold', true);
       else if (comboBanner(ms)) { /* combo promotion took the banner */ }
-      else if (hitStretch || hitAlmost) PopupFX?.banner('ENDGAME CONVERGENCE', 'FINAL STRETCH', 'gold', true);
-      else if (hitHalfway) PopupFX?.banner('26 / 52 ARCHIVED', 'HALFWAY', 'amber', true);
-      else if (wasClutchPop) PopupFX?.banner('LAST-SECOND EXTENSION', 'CLUTCH SAVE', 'amber', true);
+      else if (hitStretch || hitAlmost) PopupFX?.banner('ALMOST THERE', 'FINAL STRETCH', 'gold', true);
+      else if (hitHalfway) PopupFX?.banner('26 / 52 HOME', 'HALFWAY', 'amber', true);
+      else if (wasClutchPop) PopupFX?.banner('JUST IN TIME', 'CLUTCH SAVE', 'amber', true);
       else if (mov.length >= 5) PopupFX?.banner(`${mov.length}-CARD SEQUENCE`, 'MEGA STACK', 'gold', true);
-      else if (acePlaced) PopupFX?.banner('FOUNDATION IGNITED', 'ACE ONLINE', 'emerald', false);
-      else if (clearedCol) PopupFX?.banner('TABLEAU LANE OPEN', 'COLUMN CLEAR', 'emerald', false);
-      else if (kingLocked) PopupFX?.banner('COLUMN SECURED', 'KING ANCHOR', 'amber', false);
+      else if (acePlaced) PopupFX?.banner('FOUNDATION STARTED', 'ACE ONLINE', 'emerald', false);
+      else if (clearedCol) PopupFX?.banner('EMPTY COLUMN', 'COLUMN CLEAR', 'emerald', false);
+      else if (kingLocked) PopupFX?.banner('KING IN PLACE', 'KING ANCHOR', 'amber', false);
 
       // Layer 4: Mini Companion Reaction Stamp
       if (crossedHigh) PopupFX?.stamp('UNREAL!', 'hype', 'gold', true);

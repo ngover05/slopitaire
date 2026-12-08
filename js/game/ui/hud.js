@@ -50,7 +50,7 @@ function updateHUD() {
   if (G.difficulty === 'auto') {
     cd.textContent = autoPaused ? '◈ Auto ⏸' : '◈ Auto ▶';
     cd.className = 'chip diff-auto is-auto' + (autoPaused ? ' is-paused' : '');
-    cd.title = autoPaused ? 'Autopilot paused — click to resume' : 'Autopilot active — click to pause';
+    cd.title = autoPaused ? 'Autopilot paused. Click to resume' : 'Autopilot active. Click to pause';
     cd.setAttribute('role', 'button');
     cd.tabIndex = 0;
   } else {

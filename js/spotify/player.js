@@ -221,7 +221,7 @@ window.Spotify = (() => {
   function announceNowPlaying(label) {
     const pfx = getPopupFX();
     if (pfx && typeof pfx.pill === 'function') {
-      pfx.pill('🎧', 'SPOTIFY // NOW PLAYING', label || 'Streaming deck active', 'emerald', { always: true });
+      pfx.pill('🎧', 'SPOTIFY // NOW PLAYING', label || 'Playing from Spotify', 'emerald', { always: true });
     }
     const comp = getCompanion();
     if (comp && typeof comp.react === 'function') {

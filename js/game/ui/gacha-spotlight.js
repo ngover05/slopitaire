@@ -138,8 +138,8 @@ const GachaSpotlight = (() => {
     const kicker = $('#gtSpotKicker');
     if (kicker) {
       kicker.textContent = crafted
-        ? '💎 PRISM FORGE // SSR OUTFIT CRAFTED!'
-        : isNew ? '★ ULTRA RARE // SSR OUTFIT UNLOCKED!' : '★ SSR PRISM RESONANCE // SHARD CONVERSION';
+        ? '💎 SSR OUTFIT CRAFTED!'
+        : isNew ? '★ ULTRA RARE // SSR OUTFIT UNLOCKED!' : '★ SSR DUPLICATE // CONVERTED TO SHARDS';
     }
     const starsEl = $('#gtSpotStars');
     if (starsEl) {
@@ -153,7 +153,7 @@ const GachaSpotlight = (() => {
     }
     if ($('#gtSpotBadges')) {
       $('#gtSpotBadges').innerHTML = crafted
-        ? `<span class="gs-pill is-ssr">💎 FORGED</span><span class="gs-pill is-new">★ COLLECTION UNLOCKED</span>`
+        ? `<span class="gs-pill is-ssr">💎 CRAFTED</span><span class="gs-pill is-new">★ ADDED TO COLLECTION</span>`
         : isNew
           ? `<span class="gs-pill is-new">★ NEW UNLOCK!</span><span class="gs-pill is-ssr">SSR OUTFIT</span>`
           : `<span class="gs-pill is-shards">DUPLICATE → +${shardsGained} ✧ SHARDS</span>`;

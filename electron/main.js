@@ -445,7 +445,7 @@ function renderCallbackPage({ ok, title, message }) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${escapeHtml(title)} — Slopitaire // PRISM</title>
+  <title>${escapeHtml(title)} · Slopitaire // PRISM</title>
   <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }

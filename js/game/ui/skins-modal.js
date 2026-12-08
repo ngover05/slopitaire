@@ -263,10 +263,10 @@
     if (quoteEl) {
       if (isPreviewLocked) {
         previewQuoteGirl = '';
-        quoteEl.textContent = `${displaySkin.name || displaySkinKey} — LOCKED PREVIEW · Unlock via Prism Gacha 🎰`;
+        quoteEl.textContent = `${displaySkin.name || displaySkinKey} · LOCKED PREVIEW · Unlock via Prism Gacha 🎰`;
       } else if (previewQuoteGirl !== selectedGirl) {
         previewQuoteGirl = selectedGirl;
-        quoteEl.textContent = `${c.title} — tap ${c.name} to interact ♡`;
+        quoteEl.textContent = `${c.title} · tap ${c.name} to interact ♡`;
       }
     }
     renderMoodBar();

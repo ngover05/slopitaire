@@ -59,7 +59,7 @@
     if (btnGacha) {
       btnGacha.classList.toggle('has-pulls', pulls > 0);
       btnGacha.title = pulls > 0
-        ? `Prism Gacha (G) — ${pulls} pull${pulls === 1 ? '' : 's'} ready`
+        ? `Prism Gacha (G): ${pulls} pull${pulls === 1 ? '' : 's'} ready`
         : 'Prism Gacha (G)';
     }
     if (badge) {
@@ -314,7 +314,7 @@
     const status = document.createElement('span');
     status.className = 'gacha-status ' + (res.isNew ? 'is-new' : 'is-dupe');
     status.textContent = res.isNew ? '★ NEW!' : `+${res.shardsGained} ✧`;
-    status.title = res.isNew ? 'New collection unlock!' : `Duplicate converted to +${res.shardsGained} Prism Shards`;
+    status.title = res.isNew ? 'New in your collection!' : `Duplicate converted to +${res.shardsGained} Prism Shards`;
     top.append(rTag, status);
 
     const art = createItemArtEl(res.item);

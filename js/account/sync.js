@@ -67,7 +67,7 @@ async function syncNow(opts = {}) {
         syncDirty = false;
         renderAccountUI();
         accountDeps.onAuthChanged?.(null);
-        if (!opts.silent) accountDeps.toast?.('Session expired — please sign in again');
+        if (!opts.silent) accountDeps.toast?.('Session expired. Please sign in again');
         return null;
       }
 
@@ -120,7 +120,7 @@ async function syncNow(opts = {}) {
       accountState.syncError = isNet ? '' : (err?.message || 'Sync failed');
       updateStatusIndicators();
       if (opts.manual) {
-        accountDeps.toast?.(isNet ? 'Offline — changes kept locally' : (accountState.syncError || 'Sync failed'));
+        accountDeps.toast?.(isNet ? 'Offline. Changes kept locally' : (accountState.syncError || 'Sync failed'));
       }
       return null;
     }

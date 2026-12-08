@@ -2,9 +2,9 @@
 'use strict';
 
 const LOSS_TEXT = {
-  solver: { banner: 'SOLVER VERIFIED', kicker: '⚠ DEADLOCK DETECTED // NO WINNING PATH', sub: 'Every legal branch was checked — no winning path remains from here.' },
-  stuck: { banner: 'NO MOVES LEFT', kicker: '⚠ DEADLOCK DETECTED // NO MOVES LEFT', sub: 'Every legal move was checked — no card can reach a foundation or turn face-up anymore.' },
-  stuckPairs: { banner: 'NO MOVES LEFT', kicker: '⚠ DEADLOCK DETECTED // NO MOVES LEFT', sub: 'Every legal move was checked — no card can be cleared from the table anymore.' },
+  solver: { banner: 'SOLVER VERIFIED', kicker: '⚠ DEADLOCK DETECTED // NO WINNING PATH', sub: 'The solver checked every line of play and found no way to win from here.' },
+  stuck: { banner: 'NO MOVES LEFT', kicker: '⚠ DEADLOCK DETECTED // NO MOVES LEFT', sub: 'Every legal move was checked. No card can reach a foundation or turn face up anymore.' },
+  stuckPairs: { banner: 'NO MOVES LEFT', kicker: '⚠ DEADLOCK DETECTED // NO MOVES LEFT', sub: 'Every legal move was checked. No card can be cleared from the table anymore.' },
 };
 function declareLost(mode = 'solver') {
   G.lost = true; G.lossMode = mode; stopAutoStep();

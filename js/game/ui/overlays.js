@@ -27,7 +27,7 @@ function hideOverlay(id, silent) {
   if (id === 'gachaModal') window.onGachaModalClosed?.();
   if (wasOpen && !silent) {
     Sound.sfx.modalClose?.();
-    if (id === 'loseModal' && G && G.lost) toast('Board locked — press New or Undo ✿', 3000);
+    if (id === 'loseModal' && G && G.lost) toast('Board locked. Press New or Undo ✿', 3000);
   }
   if (id === 'confirmModal' && askResolve) { const r = askResolve; askResolve = null; r(null); }
   scheduleAutoStep(AUTO_STEP_MS);

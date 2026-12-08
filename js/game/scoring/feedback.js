@@ -15,7 +15,7 @@ function tempoFloat(dstEl, x) {
 function comboBanner(ms) {
   if (ms.crossedHigh) PopupFX?.banner('APEX MULTIPLIER ×3.0', `${G.chain}x COMBO`, 'gold', true);
   else if (ms.crossed(20)) PopupFX?.banner('BLITZ MULTIPLIER ×2.0', '20x COMBO', 'gold', true);
-  else if (ms.crossed(15)) PopupFX?.banner('BOOST SUSTAINED', '15x COMBO', 'amber', false);
+  else if (ms.crossed(15)) PopupFX?.banner('STILL ×1.5', '15x COMBO', 'amber', false);
   else if (ms.crossed(10)) PopupFX?.banner('BOOST MULTIPLIER ×1.5', '10x COMBO', 'amber', true);
   else if (ms.crossed(5)) PopupFX?.banner('SURGE MULTIPLIER ×1.2', '5x COMBO', 'emerald', false);
   else return false;

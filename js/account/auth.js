@@ -182,6 +182,6 @@ async function signOut() {
     accountState.syncStatus = accountState.configured === false ? 'unconfigured' : 'signed_out';
     renderAccountUI();
     accountDeps.onAuthChanged?.(null);
-    accountDeps.toast?.('Signed out — local progress kept ✿');
+    accountDeps.toast?.('Signed out. Local progress kept ✿');
   }
 }

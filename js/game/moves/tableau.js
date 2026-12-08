@@ -99,16 +99,16 @@ function tabMove(src, idx, dst, opts = {}) {
       const fMain = flippedRank === 1 ? 'ACE REVEALED!' : flippedRank >= 11 ? 'ROYAL FLIP!' : `FLIP! +${flipPts}`;
       PopupFX?.float(out.flips[0].el, fMain, { kind: 'flip', tag: flippedRank === 1 || flippedRank >= 11 ? `+${flipPts}` : 'REVEAL', important: true });
     }
-    if (clearedCol) PopupFX?.float(slotEl(src), '⚡ COLUMN CLEAR!', { kind: 'clear', tag: 'OPEN LANE', important: true });
+    if (clearedCol) PopupFX?.float(slotEl(src), '⚡ COLUMN CLEAR!', { kind: 'clear', tag: 'OPEN COLUMN', important: true });
     tempoFloat(dstEl, cx);
   }
 
   const { done, total } = progressOf();
   if (!spider) {
-    if (done >= 1) PopupFX?.award('found1', '◈', 'FIRST FOUNDATION', '1 / 52 ARCHIVED', 'emerald');
+    if (done >= 1) PopupFX?.award('found1', '◈', 'FIRST FOUNDATION', '1 / 52 HOME', 'emerald');
     if (done >= 13) PopupFX?.award('found13', '◈', '25% CLEARED (13/52)', 'QUARTER DECK HOME', 'emerald');
-    if (done >= 26) PopupFX?.award('found26', '⚡', 'HALFWAY THERE (26/52)', '50% DECK ARCHIVED', 'amber');
-    if (done >= 39) PopupFX?.award('found39', '🔥', 'FINAL STRETCH (39/52)', '75% DECK ARCHIVED', 'gold');
+    if (done >= 26) PopupFX?.award('found26', '⚡', 'HALFWAY THERE (26/52)', 'HALF THE DECK HOME', 'amber');
+    if (done >= 39) PopupFX?.award('found39', '🔥', 'FINAL STRETCH (39/52)', 'THREE QUARTERS HOME', 'gold');
   }
   scoreAwards();
 
@@ -123,7 +123,7 @@ function tabMove(src, idx, dst, opts = {}) {
     if (cellsClear) PopupFX?.award('cellsClear', '✧', 'CELLS CLEARED', 'ALL FOUR CELLS FREE AGAIN', 'emerald');
     if (spider) {
       if (flipped && src.t === 'tab' && G.tab[src.i].every((c) => c.up)) {
-        PopupFX?.award('colUnlock_' + src.i, '🔓', 'COLUMN UNLOCKED', `LANE ${src.i + 1} UNLOCKED`, 'emerald');
+        PopupFX?.award('colUnlock_' + src.i, '🔓', 'COLUMN UNLOCKED', `COLUMN ${src.i + 1} OPEN`, 'emerald');
       }
       if (dst.t === 'tab' && !out.runs.length) {
         let run = 1;
@@ -142,17 +142,17 @@ function tabMove(src, idx, dst, opts = {}) {
     pm = progressMoments(willWin);
     const run = out.runs.length > 0;
     if (!willWin) {
-      if (run) PopupFX?.banner(`${G.found.filter((p) => p.length).length} / 8 RUNS LIFTED`, 'SPIDER RUN', 'gold', true);
-      else if (suitCompleted) PopupFX?.banner('13 / 13 HARMONIZED', 'SUIT COMPLETE', 'gold', true);
+      if (run) PopupFX?.banner(`${G.found.filter((p) => p.length).length} / 8 RUNS CLEARED`, 'SPIDER RUN', 'gold', true);
+      else if (suitCompleted) PopupFX?.banner('13 / 13 HOME', 'SUIT COMPLETE', 'gold', true);
       else if (comboBanner(ms)) { /* combo promotion took the banner */ }
-      else if (pm.hitAlmost) PopupFX?.banner('ENDGAME CONVERGENCE', 'FINAL STRETCH', 'gold', true);
+      else if (pm.hitAlmost) PopupFX?.banner('ALMOST THERE', 'FINAL STRETCH', 'gold', true);
       else if (pm.hitHalfway) PopupFX?.banner(`${done} / ${total} HOME`, 'HALFWAY', 'amber', true);
-      else if (cx.wasClutchPop) PopupFX?.banner('LAST-SECOND EXTENSION', 'CLUTCH SAVE', 'amber', true);
+      else if (cx.wasClutchPop) PopupFX?.banner('JUST IN TIME', 'CLUTCH SAVE', 'amber', true);
       else if (supermove) PopupFX?.banner(`${mov.length}-CARD SUPERMOVE`, 'SUPERMOVE', 'violet', mov.length >= 5);
       else if (mov.length >= 5) PopupFX?.banner(`${mov.length}-CARD SEQUENCE`, 'MEGA STACK', 'gold', true);
       else if (cellsClear) PopupFX?.banner('FOUR CELLS OPEN', 'CELLS CLEAR', 'emerald', false);
-      else if (acePlaced) PopupFX?.banner('FOUNDATION IGNITED', 'ACE ONLINE', 'emerald', false);
-      else if (clearedCol) PopupFX?.banner('TABLEAU LANE OPEN', 'COLUMN CLEAR', 'emerald', false);
+      else if (acePlaced) PopupFX?.banner('FOUNDATION STARTED', 'ACE ONLINE', 'emerald', false);
+      else if (clearedCol) PopupFX?.banner('EMPTY COLUMN', 'COLUMN CLEAR', 'emerald', false);
 
       if (ms.crossedHigh) PopupFX?.stamp('UNREAL!', 'hype', 'gold', true);
       else if (ms.crossed(20) || run || suitCompleted || pm.hitAlmost) PopupFX?.stamp("LET'S GO!", 'cheer', 'gold', true);

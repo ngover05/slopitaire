@@ -93,7 +93,7 @@ function renderReview() {
     (s && s.accuracy !== null ? `<span class="rv-acc"><b>${s.accuracy}%</b> accuracy</span>` : '') +
     chips +
     (s && s.noReturn ? `<button type="button" class="rv-chip is-blunder rv-jump" data-k="${s.noReturn}">Point of no return · move ${s.noReturn}</button>` : '') +
-    (s && s.noReturnRange ? `<button type="button" class="rv-chip is-blunder rv-jump" data-k="${s.noReturnRange[0]}">Win slipped away · moves ${s.noReturnRange[0]}–${s.noReturnRange[1]}</button>` : '') +
+    (s && s.noReturnRange ? `<button type="button" class="rv-chip is-blunder rv-jump" data-k="${s.noReturnRange[0]}">Win slipped away · moves ${s.noReturnRange[0]} to ${s.noReturnRange[1]}</button>` : '') +
     (s && s.undos ? `<span class="rv-chip">↶ ${s.undos} undo${s.undos === 1 ? '' : 's'}</span>` : '') +
     (rv.done ? '' : `<span class="rv-progress"><span style="transform:scaleX(${(rv.progress || 0).toFixed(3)})"></span><em>Analyzing ${pct}%</em></span>`);
   // current move
@@ -106,7 +106,7 @@ function renderReview() {
   // move strip
   DOM.reviewPips.innerHTML = rv.moves.map((mv) => {
     const tone = mv.rating ? REVIEW_TIERS[mv.rating].tone : 'pending';
-    const tip = `${mv.i}. ${mv.label}${mv.rating ? ' — ' + REVIEW_TIERS[mv.rating].label : ''}`;
+    const tip = `${mv.i}. ${mv.label}${mv.rating ? ' · ' + REVIEW_TIERS[mv.rating].label : ''}`;
     return `<button type="button" class="rv-pip is-${tone}${mv.i === k ? ' is-cur' : ''}" data-k="${mv.i}" title="${tip}" aria-label="${tip}"></button>`;
   }).join('');
   DOM.btnReviewPrev.disabled = DOM.btnReviewFirst.disabled = k === 0;

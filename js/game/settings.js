@@ -35,7 +35,7 @@ function tripAutoLite() {
   if (autoLiteTripped || settings.perf !== 'auto') return;
   autoLiteTripped = true;
   applySettings('perf');
-  if (typeof toast === 'function') toast('Running slowly — switched to lighter graphics (Settings → Graphics quality)', 3600);
+  if (typeof toast === 'function') toast('Running slowly, so switched to lighter graphics (Settings → Graphics quality)', 3600);
 }
 function normalizeSettings(raw) {
   const next = Object.assign({}, DEFAULTS, (raw && typeof raw === 'object') ? raw : {});
@@ -215,13 +215,13 @@ function setSetting(key, v, quiet) {
         Companion.react('musicChange');
         window.Spotify?.setDrawerOpen?.(true);
       } else {
-        PopupFX?.pill('♪', `TRACK // ${cleanOptLabel(MUSIC_OPTS, v)}`, v === 'off' ? 'BGM MUTED' : 'SYNTH ENGINE SYNCED', 'emerald', { always: true });
+        PopupFX?.pill('♪', `TRACK // ${cleanOptLabel(MUSIC_OPTS, v)}`, v === 'off' ? 'BGM MUTED' : 'NOW PLAYING', 'emerald', { always: true });
         if (settings.music !== 'off') Companion.react('musicChange');
       }
     } else if (key === 'theme') {
       Sound.sfx.modeSwitch?.();
       const T = THEME_DEFS[v] || THEME_DEFS.prism;
-      PopupFX?.pill(T.icon, `THEME // ${T.name.toUpperCase()}`, 'STAGE PALETTE ACTIVE', 'amber', { always: true });
+      PopupFX?.pill(T.icon, `THEME // ${T.name.toUpperCase()}`, 'THEME APPLIED', 'amber', { always: true });
       Companion.react('themeChange');
     } else if (key === 'spriteMode') {
       Sound.sfx.modeSwitch?.();
@@ -231,13 +231,13 @@ function setSetting(key, v, quiet) {
       Sound.sfx.modeSwitch?.();
       const F = Art.FRONTS?.[v] || Art.FRONTS?.classic;
       const fTone = DECK_TONES[v] || 'amber';
-      PopupFX?.pill('♠', `CARD FRONT // ${(F?.name || v).toUpperCase()}`, F?.subtitle || 'DECK FACE ACTIVE', fTone, { always: true });
+      PopupFX?.pill('♠', `CARD FRONT // ${(F?.name || v).toUpperCase()}`, F?.subtitle || 'CARD FRONT SET', fTone, { always: true });
       Companion.react('themeChange');
     } else if (key === 'back') {
       Sound.sfx.modeSwitch?.();
       const B = Art.BACKS?.[v] || Art.BACKS?.sakura;
       const bTone = DECK_TONES[v] || 'amber';
-      PopupFX?.pill('❖', `CARD BACK // ${(B?.name || v).toUpperCase()}`, 'CARD SLEEVE ACTIVE', bTone, { always: true });
+      PopupFX?.pill('❖', `CARD BACK // ${(B?.name || v).toUpperCase()}`, 'CARD BACK SET', bTone, { always: true });
       Companion.react('themeChange');
     } else if (key === 'muted' && v === true) {
       /* toggleOff fired right before muting */

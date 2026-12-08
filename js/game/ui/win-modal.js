@@ -108,7 +108,7 @@ function renderWinGacha(opts = {}) {
     bar.classList.toggle('is-auto', autoExcluded);
     bar.classList.toggle('is-earned', pullsEarned > 0);
     const badgeText = autoExcluded
-      ? '◈ AUTO MODE — MANUAL WINS EARN PULLS'
+      ? '◈ AUTO MODE · MANUAL WINS EARN PULLS'
       : pullsEarned > 0
         ? `+${pullsEarned} PRISM ${pullsEarned === 1 ? 'PULL' : 'PULLS'}`
         : `PRISM GACHA · ${totalPullsAvailable} READY`;
