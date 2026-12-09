@@ -565,7 +565,7 @@
 
   (window.CastRoster = window.CastRoster || {}).kira = {
     name: 'Kira', title: 'Aura Netrunner', kind: 'girl', voice: { pitch: 0.90, rate: 1.04, slot: 5 },
-    faceStyle: '--fw:177.8%;--fl:-31%;--ft:-10.4%;--fo:45.6% 19.7%;--wfw:201.8%;--wfl:-55.9%;--wft:-9.9%;--wfo:52.5% 19.8%',
+    faceStyle: '--fw:172.4%;--fl:-28.6%;--ft:-8.5%;--fo:45.6% 19.7%;--wfw:195.7%;--wfl:-52.7%;--wft:-8%;--wfo:52.5% 19.8%',
     sprites: {
       corner: {
         normal: 'images/kira/default/corner_normal.webp',
@@ -598,7 +598,7 @@
       default: {
         name: 'Default',
         subtitle: 'Netrunner Jacket',
-        faceStyle: '--fw:177.8%;--fl:-31%;--ft:-10.4%;--fo:45.6% 19.7%;--wfw:201.8%;--wfl:-55.9%;--wft:-9.9%;--wfo:52.5% 19.8%',
+        faceStyle: '--fw:172.4%;--fl:-28.6%;--ft:-8.5%;--fo:45.6% 19.7%;--wfw:195.7%;--wfl:-52.7%;--wft:-8%;--wfo:52.5% 19.8%',
         sprites: {
           corner: {
             normal: 'images/kira/default/corner_normal.webp',
@@ -631,7 +631,7 @@
       casual: {
         name: 'Casual',
         subtitle: 'Street Techwear',
-        faceStyle: '--fw:178.3%;--fl:-31%;--ft:-10.1%;--fo:45.4% 19.6%;--wfw:206.6%;--wfl:-59.8%;--wft:-10.4%;--wfo:53.2% 19.7%',
+        faceStyle: '--fw:173%;--fl:-28.6%;--ft:-8.2%;--fo:45.4% 19.6%;--wfw:200.4%;--wfl:-56.5%;--wft:-8.5%;--wfo:53.2% 19.7%',
         sprites: {
           corner: {
             normal: 'images/kira/casual/corner_normal.webp',
@@ -664,7 +664,7 @@
       beach: {
         name: 'Beach',
         subtitle: 'Neon Surf',
-        faceStyle: '--fw:190.9%;--fl:-45%;--ft:-10.9%;--fo:49.8% 19.9%;--wfw:220.1%;--wfl:-45.3%;--wft:-11%;--wfo:43.3% 19.9%',
+        faceStyle: '--fw:185.2%;--fl:-42.2%;--ft:-9%;--fo:49.8% 19.9%;--wfw:213.5%;--wfl:-42.4%;--wft:-9.1%;--wfo:43.3% 19.9%',
         sprites: {
           corner: {
             normal: 'images/kira/beach/corner_normal.webp',
@@ -697,7 +697,7 @@
       christmas: {
         name: 'Christmas',
         subtitle: 'Starlight Noel',
-        faceStyle: '--fw:141.4%;--fl:-16.9%;--ft:-16.4%;--fo:47.3% 28.5%;--wfw:163.3%;--wfl:-38.9%;--wft:-16.6%;--wfo:54.4% 28.5%',
+        faceStyle: '--fw:169.9%;--fl:-26.4%;--ft:-7.6%;--fo:45% 19.5%;--wfw:190%;--wfl:-46.7%;--wft:-8%;--wfo:50.9% 19.6%',
         sprites: {
           corner: {
             normal: 'images/kira/christmas/corner_normal.webp',

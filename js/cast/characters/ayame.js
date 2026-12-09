@@ -565,7 +565,7 @@
 
   (window.CastRoster = window.CastRoster || {}).ayame = {
     name: 'Ayame', title: 'Devoted Obsession', kind: 'girl', voice: { pitch: 1.02, rate: 0.93, slot: 4 },
-    faceStyle: '--fw:178.2%;--fl:-35.6%;--ft:-11.3%;--fo:48% 19.9%;--wfw:179.6%;--wfl:-35.5%;--wft:-11.5%;--wfo:47.6% 20%',
+    faceStyle: '--fw:165.5%;--fl:-29.5%;--ft:-6.7%;--fo:48% 19.9%;--wfw:166.8%;--wfl:-29.4%;--wft:-6.9%;--wfo:47.6% 20%',
     sprites: {
       corner: {
         normal: 'images/ayame/default/corner_normal.webp',
@@ -598,7 +598,7 @@
       default: {
         name: 'Default',
         subtitle: 'Velvet Atelier',
-        faceStyle: '--fw:178.2%;--fl:-35.6%;--ft:-11.3%;--fo:48% 19.9%;--wfw:179.6%;--wfl:-35.5%;--wft:-11.5%;--wfo:47.6% 20%',
+        faceStyle: '--fw:165.5%;--fl:-29.5%;--ft:-6.7%;--fo:48% 19.9%;--wfw:166.8%;--wfl:-29.4%;--wft:-6.9%;--wfo:47.6% 20%',
         sprites: {
           corner: {
             normal: 'images/ayame/default/corner_normal.webp',
@@ -631,7 +631,7 @@
       casual: {
         name: 'Casual',
         subtitle: 'Gothic Tearoom',
-        faceStyle: '--fw:162%;--fl:-29.1%;--ft:-2.4%;--fo:48.8% 23%;--wfw:162%;--wfl:-29.1%;--wft:-2.6%;--wfo:48.8% 23.1%',
+        faceStyle: '--fw:166.8%;--fl:-29.5%;--ft:-0.9%;--fo:47.6% 18%;--wfw:166.7%;--wfl:-28.9%;--wft:-0.1%;--wfo:47.3% 17.9%',
         sprites: {
           corner: {
             normal: 'images/ayame/casual/corner_normal.webp',
@@ -664,7 +664,7 @@
       beach: {
         name: 'Beach',
         subtitle: 'Moonlit Shore',
-        faceStyle: '--fw:216.5%;--fl:-32.8%;--ft:-33.6%;--fo:38.2% 31.8%;--wfw:216.2%;--wfl:-32.8%;--wft:-33.6%;--wfo:38.3% 31.8%',
+        faceStyle: '--fw:208.2%;--fl:-44.9%;--ft:-30.1%;--fo:45.6% 26.9%;--wfw:208.2%;--wfl:-44.9%;--wft:-30.1%;--wfo:45.6% 26.9%',
         sprites: {
           corner: {
             normal: 'images/ayame/beach/corner_normal.webp',
@@ -697,7 +697,7 @@
       christmas: {
         name: 'Christmas',
         subtitle: 'Yuletide Gala',
-        faceStyle: '--fw:164.8%;--fl:-30.3%;--ft:-3.2%;--fo:48.7% 23%;--wfw:164.6%;--wfl:-30.2%;--wft:-3.4%;--wfo:48.7% 23.1%',
+        faceStyle: '--fw:174%;--fl:-35.9%;--ft:-2%;--fo:49.4% 18.2%;--wfw:176.1%;--wfl:-35.7%;--wft:-1.9%;--wfo:48.7% 18.1%',
         sprites: {
           corner: {
             normal: 'images/ayame/christmas/corner_normal.webp',

@@ -578,7 +578,7 @@
   (window.CastRoster = window.CastRoster || {}).joel = {
     name: 'Joel', title: 'P=NP Dreamer', kind: 'girl', gender: 'male',
     voice: { pitch: 0.96, rate: 1.04, slot: 8, gender: 'male' },
-    faceStyle: '--fw:146.8%;--fl:-16.5%;--ft:-1.6%;--fo:45.3% 20.1%;--wfw:173.9%;--wfl:-43.5%;--wft:-1.7%;--wfo:53.8% 20.1%',
+    faceStyle: '--fw:160.3%;--fl:-22.6%;--ft:-6.6%;--fo:45.3% 20.1%;--wfw:189.8%;--wfl:-52.1%;--wft:-6.8%;--wfo:53.8% 20.1%',
     sprites: {
       corner: {
         normal: 'images/joel/default/corner_normal.webp',
@@ -611,7 +611,7 @@
       default: {
         name: 'Default',
         subtitle: 'Campus Blazer',
-        faceStyle: '--fw:146.8%;--fl:-16.5%;--ft:-1.6%;--fo:45.3% 20.1%;--wfw:173.9%;--wfl:-43.5%;--wft:-1.7%;--wfo:53.8% 20.1%',
+        faceStyle: '--fw:160.3%;--fl:-22.6%;--ft:-6.6%;--fo:45.3% 20.1%;--wfw:189.8%;--wfl:-52.1%;--wft:-6.8%;--wfo:53.8% 20.1%',
         sprites: {
           corner: {
             normal: 'images/joel/default/corner_normal.webp',
@@ -644,7 +644,7 @@
       casual: {
         name: 'Casual',
         subtitle: 'Cat Hat & Pink Hoodie',
-        faceStyle: '--fw:142.3%;--fl:-10.5%;--ft:-3.2%;--fo:42.5% 21.3%;--wfw:171.7%;--wfl:-40.5%;--wft:-2.5%;--wfo:52.7% 21.3%',
+        faceStyle: '--fw:158.5%;--fl:-18.8%;--ft:-5.9%;--fo:43.4% 20.2%;--wfw:182.4%;--wfl:-42.9%;--wft:-6%;--wfo:50.9% 20.3%',
         sprites: {
           corner: {
             normal: 'images/joel/casual/corner_normal.webp',
@@ -677,7 +677,7 @@
       beach: {
         name: 'Beach',
         subtitle: 'Boardwalk Shorts',
-        faceStyle: '--fw:208.8%;--fl:-79%;--ft:-2.7%;--fo:61.8% 21.3%;--wfw:245.3%;--wfl:-79%;--wft:-3.1%;--wfo:52.6% 21.5%',
+        faceStyle: '--fw:203.7%;--fl:-67%;--ft:-3.8%;--fo:57.5% 19.9%;--wfw:228.1%;--wfl:-67%;--wft:-3.8%;--wfo:51.3% 19.9%',
         sprites: {
           corner: {
             normal: 'images/joel/beach/corner_normal.webp',
@@ -710,7 +710,7 @@
       christmas: {
         name: 'Christmas',
         subtitle: 'Fireside Cheer',
-        faceStyle: '--fw:137.2%;--fl:-9.3%;--ft:-4.2%;--fo:43.2% 21.7%;--wfw:166.9%;--wfl:-39%;--wft:-4.4%;--wfo:53.3% 21.8%',
+        faceStyle: '--fw:158.5%;--fl:-18.8%;--ft:-5.9%;--fo:43.4% 20.2%;--wfw:186%;--wfl:-47%;--wft:-6%;--wfo:52.1% 20.4%',
         sprites: {
           corner: {
             normal: 'images/joel/christmas/corner_normal.webp',
