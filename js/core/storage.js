@@ -59,7 +59,11 @@ const Store = {
     try { localStorage.setItem('slopitaire.' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ }
     if (!opts?.fromRemote && META_KEYS.has(k)) {
       const meta = Store.getMeta();
-      meta[k + 'UpdatedAt'] = Date.now();
+      // Always stamp a local change later than the last timestamp seen (local or cloud). The server keeps
+      // whichever copy has the higher timestamp, so if the cloud copy was stamped by a device whose clock runs
+      // ahead of ours, a plain Date.now() would lose every sync and pulls/gems/pity would snap back.
+      const prevAt = Number(meta[k + 'UpdatedAt']) || 0;
+      meta[k + 'UpdatedAt'] = Math.max(Date.now(), prevAt + 1);
       if (opts?.resetStats) {
         meta.guestDelta = null;
         // Keep deltaId when guest gacha deltas are still pending so sign-in merge stays idempotent
