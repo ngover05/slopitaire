@@ -598,7 +598,7 @@
 
   (window.CastRoster = window.CastRoster || {}).sakura = {
     name: 'Sakura', title: 'Prism Stage Idol', kind: 'girl', voice: { pitch: 1.14, rate: 1.0, slot: 1 },
-    faceStyle: '--fw:233.5%;--fl:-65.4%;--ft:-7.5%;--fo:49.4% 18.8%;--wfw:232.4%;--wfl:-64.8%;--wft:-7.2%;--wfo:49.4% 18.8%',
+    faceStyle: '--fw:228.6%;--fl:-62.9%;--ft:-6.2%;--fo:49.4% 18.8%;--wfw:227.5%;--wfl:-62.4%;--wft:-6%;--wfo:49.4% 18.8%',
     sprites: {
       corner: {
         normal: 'images/sakura/default/corner_normal.webp',
@@ -631,7 +631,7 @@
       default: {
         name: 'Default',
         subtitle: 'Prism Encore',
-        faceStyle: '--fw:233.5%;--fl:-65.4%;--ft:-7.5%;--fo:49.4% 18.8%;--wfw:232.4%;--wfl:-64.8%;--wft:-7.2%;--wfo:49.4% 18.8%',
+        faceStyle: '--fw:228.6%;--fl:-62.9%;--ft:-6.2%;--fo:49.4% 18.8%;--wfw:227.5%;--wfl:-62.4%;--wft:-6%;--wfo:49.4% 18.8%',
         sprites: {
           corner: {
             normal: 'images/sakura/default/corner_normal.webp',
@@ -664,7 +664,7 @@
       casual: {
         name: 'Casual',
         subtitle: 'Day-Off Hoodie',
-        faceStyle: '--fw:224.3%;--fl:-60.9%;--ft:-4.1%;--fo:49.5% 18.4%;--wfw:224.3%;--wfl:-61%;--wft:-4.2%;--wfo:49.5% 18.5%',
+        faceStyle: '--fw:219.5%;--fl:-58.6%;--ft:-2.9%;--fo:49.5% 18.4%;--wfw:219.5%;--wfl:-58.7%;--wft:-3%;--wfo:49.5% 18.5%',
         sprites: {
           corner: {
             normal: 'images/sakura/casual/corner_normal.webp',
@@ -697,7 +697,7 @@
       christmas: {
         name: 'Christmas',
         subtitle: 'Snowlight Stage',
-        faceStyle: '--fw:218.8%;--fl:-57.4%;--ft:-12.5%;--fo:49.1% 26.8%;--wfw:215.6%;--wfl:-54.2%;--wft:-12.4%;--wfo:48.4% 26.8%',
+        faceStyle: '--fw:219%;--fl:-58.8%;--ft:-11.3%;--fo:49.7% 20.8%;--wfw:219%;--wfl:-58.6%;--wft:-11.2%;--wfo:49.6% 20.8%',
         sprites: {
           corner: {
             normal: 'images/sakura/christmas/corner_normal.webp',
@@ -730,7 +730,7 @@
       beach: {
         name: 'Beach',
         subtitle: 'Summer Stage',
-        faceStyle: '--fw:222.6%;--fl:-57%;--ft:-1%;--fo:48.1% 22.5%;--wfw:222.6%;--wfl:-56.9%;--wft:-0.9%;--wfo:48% 22.4%',
+        faceStyle: '--fw:224.2%;--fl:-60.5%;--ft:-2.1%;--fo:49.3% 17.8%;--wfw:221.9%;--wfl:-59.2%;--wft:-1.5%;--wfo:49.2% 17.8%',
         sprites: {
           corner: {
             normal: 'images/sakura/beach/corner_normal.webp',

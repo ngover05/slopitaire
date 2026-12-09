@@ -565,7 +565,7 @@
 
   (window.CastRoster = window.CastRoster || {}).kaede = {
     name: 'Kaede', title: 'Warm Onee-san', kind: 'girl', voice: { pitch: 0.93, rate: 0.91, slot: 6 },
-    faceStyle: '--fw:158.8%;--fl:-22.6%;--ft:-9.2%;--fo:45.7% 19.6%;--wfw:173.2%;--wfl:-37%;--wft:-9.1%;--wfo:50.2% 19.5%',
+    faceStyle: '--fw:151%;--fl:-19%;--ft:-6.1%;--fo:45.7% 19.6%;--wfw:164.7%;--wfl:-32.7%;--wft:-6%;--wfo:50.2% 19.5%',
     sprites: {
       corner: {
         normal: 'images/kaede/default/corner_normal.webp',
@@ -598,7 +598,7 @@
       default: {
         name: 'Default',
         subtitle: 'Campus Knit',
-        faceStyle: '--fw:158.8%;--fl:-22.6%;--ft:-9.2%;--fo:45.7% 19.6%;--wfw:173.2%;--wfl:-37%;--wft:-9.1%;--wfo:50.2% 19.5%',
+        faceStyle: '--fw:151%;--fl:-19%;--ft:-6.1%;--fo:45.7% 19.6%;--wfw:164.7%;--wfl:-32.7%;--wft:-6%;--wfo:50.2% 19.5%',
         sprites: {
           corner: {
             normal: 'images/kaede/default/corner_normal.webp',
@@ -631,7 +631,7 @@
       casual: {
         name: 'Casual',
         subtitle: 'Autumn Cafe',
-        faceStyle: '--fw:174.8%;--fl:-36.9%;--ft:-3.3%;--fo:49.7% 21.8%;--wfw:185.4%;--wfl:-36.8%;--wft:-3.5%;--wfo:46.8% 21.9%',
+        faceStyle: '--fw:153.9%;--fl:-20.6%;--ft:-6.1%;--fo:45.9% 19.6%;--wfw:158.6%;--wfl:-25.3%;--wft:-6%;--wfo:47.5% 19.5%',
         sprites: {
           corner: {
             normal: 'images/kaede/casual/corner_normal.webp',
@@ -664,7 +664,7 @@
       beach: {
         name: 'Beach',
         subtitle: 'Seaside Sundress',
-        faceStyle: '--fw:204.2%;--fl:-44.4%;--ft:-14.5%;--fo:46.2% 24.9%;--wfw:208.9%;--wfl:-44.4%;--wft:-14.6%;--wfo:45.2% 24.9%',
+        faceStyle: '--fw:173.7%;--fl:-23.5%;--ft:-11.6%;--fo:42.3% 20.5%;--wfw:184.8%;--wfl:-35.5%;--wft:-10.8%;--wfo:46.3% 20.5%',
         sprites: {
           corner: {
             normal: 'images/kaede/beach/corner_normal.webp',
@@ -697,7 +697,7 @@
       christmas: {
         name: 'Christmas',
         subtitle: 'Yule Blossom',
-        faceStyle: '--fw:178.2%;--fl:-39%;--ft:-3.6%;--fo:49.9% 21.6%;--wfw:178%;--wfl:-39.1%;--wft:-3.6%;--wfo:50.1% 21.5%',
+        faceStyle: '--fw:162.4%;--fl:-25%;--ft:-7.8%;--fo:46.2% 19.7%;--wfw:163.7%;--wfl:-26.8%;--wft:-7.3%;--wfo:46.9% 19.7%',
         sprites: {
           corner: {
             normal: 'images/kaede/christmas/corner_normal.webp',
